@@ -87,10 +87,10 @@ This spread is the main practical message of the paper: a certificate is not
 uniformly tight, and the ratio between certified width and true error is
 itself a quantity that must be reported.
 
-\subsection{What the filter does}
-\label{sec:filter-results}
+\medskip
 
-Figure~\ref{fig:filter}(a) shows the certified width as a function of the
+oindent\emph{What the filter does.} 
+Figure~\ref{fig:filter} shows the certified width as a function of the
 truncation order $K$ for one run per potential. The harmonic curve has the
 shape of a bias--variance trade-off: at $K=8$ the truncation discards
 legitimate structure and the width is $0.31$; the width falls by four orders
@@ -250,25 +250,68 @@ turned into an error statement without a certificate.
 
 \vspace{2pt}
 \begin{subfigure}{0.31\linewidth}
-  \includegraphics[width=\linewidth]{fig_harmonic2d_ref.png}
-  \caption{harmonic, reference}
+  \includegraphics[width=\linewidth]{fig_harmonic2d_diff.png}
+  \caption{harmonic, $|\psi_{\mathrm{net}}-\psi_{\mathrm{ref}}|$}
 \end{subfigure}\hfill
 \begin{subfigure}{0.31\linewidth}
-  \includegraphics[width=\linewidth]{fig_well2d_ref.png}
-  \caption{box, reference}
+  \includegraphics[width=\linewidth]{fig_well2d_diff.png}
+  \caption{box, $|\psi_{\mathrm{net}}-\psi_{\mathrm{ref}}|$}
 \end{subfigure}\hfill
 \begin{subfigure}{0.31\linewidth}
-  \includegraphics[width=\linewidth]{fig_anharmonic2d_ref.png}
-  \caption{anharmonic, reference}
+  \includegraphics[width=\linewidth]{fig_anharmonic2d_diff.png}
+  \caption{anharmonic, $|\psi_{\mathrm{net}}-\psi_{\mathrm{ref}}|$}
 \end{subfigure}
-\caption{Two-dimensional ground states: trained network (top) and discrete
-reference (bottom), each normalised to its own maximum. Every reference field
-is the ground eigenvector of the \emph{same} $\Hh$, returned by ARPACK on the
-same grid; its eigenvalue agrees with the dense LAPACK values of
-Table~\ref{tab:2d} to at least twelve digits. The reference is for display
-only and enters no error estimate. Colour maps are linear in $|\psi|$.}
+\caption{Two-dimensional ground states. Top: the trained network, each panel
+normalised to its own maximum. Bottom: the pointwise difference
+$|\psi_{\mathrm{net}}-\psi_{\mathrm{ref}}|$, again normalised per panel, so the
+panels show the \emph{shape} of the error and not its size---the size is the
+enclosure width of Table~
+ef{tab:2d}. Both fields are $L^2$-normalised on the
+grid before the subtraction. The reference is the ground eigenvector of the
+\emph{same} $\Hh$ on the same grid and enters no error estimate. The error is
+structured, not uniform: a nodal-line pattern for the box, a compact central
+blob for the harmonic and anharmonic wells.}
 \label{fig:heatmaps}
 \end{figure}
+
+\subsection{Why not hand the matrix to a verified eigensolver?}
+\label{sec:compare}
+
+The first question a referee asks about a protocol is why the assembled $\Hh$
+is not simply given to an existing verified eigenvalue solver.
+Table~\ref{tab:compare} answers it on the same matrices. We called Arb
+\citep{johansson2017} through \texttt{python-flint}~0.9.0
+(\texttt{acb\_mat.eig(multiple=True)}, default precision) on the dense
+$361\times361$ operator of a $21\times21$ grid, and applied the certificate of
+Section~\ref{sec:cert} to the exact eigenvector of the same matrix.
+
+\begin{table}[t]
+\centering
+\input{tables/tab_compare}
+\caption{One eigenvalue of the same assembled operator, certified two ways.
+``Ours'' certifies a single approximate vector and returns an eigenvalue
+enclosure, a state index and a refusal reason; ``Arb'' bounds the whole
+spectrum rigorously and returns no state index. Times are wall-clock on one
+core. Arb's 90--120\,s covers all $361$ eigenvalues, ours covers the one
+requested, so the comparison is of tasks rather than of algorithms.}
+\label{tab:compare}
+\end{table}
+
+Three differences are visible in the table. First, cost: the certificate takes
+$5$--$130$\,ms for the eigenvalue it is asked about, Arb takes about two
+minutes for the spectrum. Second, width: on the non-degenerate ground state
+the certificate is narrower ($2.0\times10^{-11}$ against
+$4.9\times10^{-11}$), because the Rayleigh quotient and the residual localize
+the bound at one eigenvalue, whereas Arb bounds all $361$ without using a
+vector. Third, and for this paper decisively, a degenerate level: at state~1
+Arb returns one ball with certified multiplicity two and has no way to say
+which approximate vector belongs to which member; the state certificate
+refuses, and the object that remains well defined---the invariant
+subspace---is certified by the construction of
+Section~\ref{sec:subspace}. Arb answers ``what are the eigenvalues of this
+matrix''; the protocol answers ``which eigenvalue is this vector, and may I
+say so''. When only the first question is asked, Arb is the right tool and
+this protocol adds nothing.
 
 \subsection{Degenerate states are refused as states, certified as subspaces}
 \label{sec:deg-results}
@@ -475,8 +518,11 @@ itself. A degenerate level can therefore be certified without a reference
 solution, provided the dimension of the trial subspace is measured rather than
 assumed.
 
-\subsection{The discretization gap}
-\label{sec:discretization}
+\subsection{How tight is the enclosure?}
+\label{sec:tightness}
+
+
+oindent\emph{The discretization gap.} \label{sec:discretization}
 
 Because the certificate refers to $\Hh$, its width bounds the error against
 the discrete eigenvalue only; the distance to the continuous eigenvalue is a
@@ -522,8 +568,6 @@ the trained network ($0.5$--$1.1\times10^{-4}$). On this grid the network is
 already better than the grid, and the certificate correctly reports the grid's
 limitation rather than the network's.
 
-\subsection{How tight is the enclosure?}
-\label{sec:tightness}
 
 Figure~\ref{fig:scatter} plots the certified width against the true error for
 all 18 runs, together with the lines width $=10^{k}\times$ error. Across the
@@ -617,29 +661,9 @@ containment statement survives.
 \end{tikzpicture}
 \caption{width vs.\ truncation order}
 \end{subfigure}\hfill
-\begin{subfigure}{0.48\linewidth}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.94\linewidth, height=0.78\linewidth,
-  xmode=log, ymode=log,
-  xlabel={$h$}, ylabel={$|\lambda_h-\lambda^\ast|$},
-  legend style={font=\scriptsize, at={(0.5,0.03)}, anchor=south},
-  grid=major, grid style={gray!25},
-]
-\addplot[thick, blue, mark=*, mark size=1.2pt]
-  table[col sep=comma,x=h,y=error] {figures/data/conv2d_harmonic2d.csv};
-\addplot[thick, red!70!black, mark=square*, mark size=1.2pt]
-  table[col sep=comma,x=h,y=error] {figures/data/conv2d_well2d.csv};
-\addplot[dashed, black!45, domain=0.008:0.16] {8.1*x^2};
-\legend{harmonic (2D), box (2D), $8.1\,h^2$}
-\end{axis}
-\end{tikzpicture}
-\caption{discretization error vs $h$}
-\end{subfigure}
-\caption{(a) Certified width against the DST truncation order for one run
-per potential; the minimum is what the protocol selects
-without a reference. (b) Discretization error of the two-dimensional ground
-states against the $h\to0$ limit; the dashed line is the expected second-order
-slope.}
+\caption{Certified width against the DST truncation order, one run per
+potential; the minimum is what the protocol selects without a reference.
+The discretization convergence that Panel~(b) used to show is tabulated
+instead (Table~\ref{tab:disc}).}
 \label{fig:filter}
 \end{figure}

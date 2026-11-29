@@ -95,11 +95,20 @@ def _reference(x: np.ndarray, y: np.ndarray, potential: np.ndarray):
 
 
 def fig_heatmaps() -> None:
+    """网络输出（上排）与它相对离散参考的偏差（下排）。
+
+    下排是 |psi_net/sqrt(cell) - psi_ref| 归一到 max|psi_ref|，即论文里
+    真正关心的量——偏差本身，而不是把同一支本征函数换个来源再画一遍。
+    """
     for name in ("harmonic2d", "well2d", "anharmonic2d"):
         x, y, psi, potential = _load(name)
-        psi = psi / np.max(np.abs(psi))
-        _render(psi, OUT / f"fig_{name}_net.png")
-        _render(_reference(x, y, potential), OUT / f"fig_{name}_ref.png")
+        ref = _reference(x, y, potential)
+        cell = float(x[1] - x[0]) * float(y[1] - y[0])
+        psi = psi / math.sqrt(cell * float(np.sum(psi**2)))
+        ref = ref / math.sqrt(cell * float(np.sum(ref**2)))
+        _render(psi / np.max(np.abs(psi)), OUT / f"fig_{name}_net.png")
+        _render(np.abs(psi - ref) / np.max(np.abs(ref)),
+                OUT / f"fig_{name}_diff.png")
 
 
 def fig_degenerate() -> None:

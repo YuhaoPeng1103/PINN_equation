@@ -445,7 +445,7 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 > `paper/declaration-of-interests.docx`（Elsevier 声明表，"nothing to declare" 已勾选）；
 > 文章类型定为 **Full Length Article**。
 > 投稿包：`paper/submission/README-SUBMISSION.md` + `nn-schrodinger-certify.zip`
-> （`python scripts/make_submission_archive.py`，819 文件 / 11.0 MB，不入库）。
+> （`python scripts/make_submission_archive.py`，822 文件 / 11.4 MB，不入库）。
 > Cover letter：`paper/cover_letter.md`（源）+ `.docx`/`.pdf`（`python paper/make_cover_letter.py`
 > 用 pandoc + xelatex 生成，2 页）；"Program file(s)" 即上面那个 zip。
 > **程序 README（2026-11-02）**：`README.md` 改为完整英文版（用途、安装、三条快速
@@ -453,7 +453,7 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 > 论文构建、设计原则、许可），中文版移到 `README.zh.md` 并在首段链接。
 > **目标期刊（2026-11-29）**：Journal of Computational Physics（Elsevier，elsarticle
 > 不用换）。删掉 Program Summary 41 行、`\journal` 改为 JCP、摘要 195 词、关键词 5、
-> Code availability 改为"接收后存档并取 DOI"、cover letter 重写。现稿 54 页、
+> Code availability 改为"接收后存档并取 DOI"、cover letter 重写。现稿 55 页、
 > 0 overfull、0 undefined。**投稿时必须填 3–5 位推荐审稿人。**
 > **2026-11-29 投稿前对抗审稿**：两路独立审稿（理论/代码、定位/文献）发现问题，
 > 已全部修复并重跑：二维显式区间分支补分辨率下限、一维认证括号补"两端重新计数"

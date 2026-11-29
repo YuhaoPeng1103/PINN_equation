@@ -412,6 +412,30 @@ def table_continuous() -> None:
     _write("tab_continuous.tex", lines + [r"\bottomrule", r"\end{tabular}"])
 
 
+
+def table_compare() -> None:
+    """Certificate vs the Arb verified eigensolver (runs/compare_verified)."""
+    data = _load("runs", "compare_verified", "summary.json")
+    lines = [
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{@{}llrrrr@{}}",
+        r"\toprule",
+        r"Case & state & ours: width & ours: time & Arb: width & Arb: time \\",
+        r"\midrule",
+    ]
+    for c in data["cases"]:
+        name = PRETTY[c["potential"]]
+        ours = c["ours"]
+        arb = c["arb"]
+        width = "refused" if not ours["valid"] else f"${ours['width']:.2e}$"
+        lines.append(
+            f"{name} & {c['state']} & {width} & {ours['time_s']*1e3:.0f} ms & "
+            f"${arb['width']:.2e}$ & {arb['time_s']:.0f} s \\\\"
+        )
+    _write("tab_compare.tex", lines + [r"\bottomrule", r"\end{tabular}"])
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     table_1d()
@@ -423,6 +447,7 @@ def main() -> int:
     table_resolution()
     table_discretization()
     table_continuous()
+    table_compare()
     for p in sorted(OUT.glob("*.tex")):
         print("wrote", p.relative_to(ROOT))
     return 0

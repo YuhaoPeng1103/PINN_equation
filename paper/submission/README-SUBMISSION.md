@@ -9,7 +9,7 @@ Target: *Journal of Computational Physics* (Elsevier), Editorial Manager
 | File | Purpose |
 |---|---|
 | `paper/main.tex`, `paper/sections/*.tex`, `paper/tables/*.tex`, `paper/figures/`, `paper/refs.bib` | Editable LaTeX source |
-| `paper/main.pdf` | Compiled manuscript, 54 pages |
+| `paper/main.pdf` | Compiled manuscript, 55 pages |
 | `paper/cover_letter.pdf` (and `.docx` if asked) | Cover letter, 2 pages, addressed to the Editors of JCP |
 | `paper/highlights.docx` (and `.txt`) | 5 highlights, each ≤ 85 characters (JCP accepts highlights; not mandatory) |
 | `paper/declaration-of-interests.docx` | Elsevier "Declaration of interests" one-pager |
@@ -55,10 +55,35 @@ Test count 143 → 146. The exact-pair row of the subspace table changed from
 $\Theta\le8.2\times10^{-13}$ to $3.4\times10^{-12}$ because the reference
 basis is now dense; the network rows are unchanged ($5.6$--$6.3\times10^{-3}$).
 
+### Restructuring for this submission (2026-11-29)
+
+The manuscript was cut from nine numbered sections to six by merging rather
+than by deleting evidence:
+
+| Before | After |
+|---|---|
+| 2 The certificate, 3 The protocol, 4 Certified clusters, 5 Implementation, 6 Certified counting, 7 Numerical experiments, 8 Discussion, 9 Conclusion | 2 The certificate (clusters folded in as 2.7), 3 The protocol (implementation folded in as 3.5), 4 Certified counting, 5 Numerical experiments, 6 Discussion and conclusions |
+
+Figures were de-duplicated rather than renumbered:
+
+- the three reference-eigenfunction panels of the 2D figure repeated the
+  network row almost exactly; they are replaced by pointwise difference panels,
+  which show where the error sits instead of showing the same mode twice;
+- the convergence panel of the filter figure plotted the same quantity as
+  Table 11; the panel was removed and the table kept;
+- the degeneracy figure keeps its four panels (two different functions, each
+  from a network and from the exact solve), which is the comparison, not a
+  repetition.
+
+One new subsection was added (5.6, Table 7): a head-to-head with the Arb
+verified eigensolver on the same matrix (`scripts/compare_verified_solver.py`,
+`runs/compare_verified/`). This is the only place where the paper answers the
+"why not use an existing verified solver" question with numbers.
+
 ### The program archive
 
 JCP's guide asks authors to make software available so that published results
-can be reproduced. Upload `nn-schrodinger-certify.zip` — 819 files, 11.0 MB —
+can be reproduced. Upload `nn-schrodinger-certify.zip` — 822 files, 11.4 MB —
 built from the repository root by `scripts/make_submission_archive.py`:
 
 - `src/` — the certificate (`certify/`), the directed-rounding counter, the
@@ -103,8 +128,8 @@ same zip there as well; a Zenodo DOI should be created after acceptance.
 - Software statement, CRediT, funding, data availability, competing interests
   and the generative-AI declaration are all present.
 - Build: `pdflatex; bibtex; pdflatex; pdflatex` exits 0, 0 overfull boxes,
-  0 undefined references, 54 pages. `main.bbl` is non-empty (29 entries).
-- Length: 54 pages against JCP's "about 35 pages for a full article" guidance.
+  0 undefined references, 55 pages. `main.bbl` is non-empty (29 entries).
+- Length: 55 pages against JCP's "about 35 pages for a full article" guidance.
   The body ends on p. 49; pp. 50–54 are the appendix (failure modes and the
   reproduced configurations). It is long because the paper carries its own
   audit; trim only if a referee asks.

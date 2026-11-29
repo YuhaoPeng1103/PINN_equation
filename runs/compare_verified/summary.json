@@ -1,0 +1,98 @@
+{
+  "n_grid": 21,
+  "method": "Arb acb_mat.eig vs this certificate",
+  "cases": [
+    {
+      "potential": "well2d",
+      "state": 0,
+      "dense_eigenvalue": 9.84932752388974,
+      "ours": {
+        "valid": true,
+        "width": 1.9699797348948778e-11,
+        "time_s": 0.09207870000682306,
+        "state_index": 0,
+        "reason": "Temple 区间已由二维惯性计数验证为单态区间；区间由 isolating_interval_2d 自动构造"
+      },
+      "arb": {
+        "mid": 9.849327523913928,
+        "width": 4.856168809089234e-11,
+        "time_s": 116.9811738999997
+      },
+      "degeneracy": 2.913225216616411e-13,
+      "arb_pair": {
+        "mid_gap": 0.0,
+        "width_sum": 3.5721378383469365e-11,
+        "separable": false
+      }
+    },
+    {
+      "potential": "well2d",
+      "state": 1,
+      "dense_eigenvalue": 24.50205724388326,
+      "ours": {
+        "valid": false,
+        "width": null,
+        "time_s": 0.1278909999964526,
+        "state_index": null,
+        "reason": "无法构造单态区间: 区间 (9.84932752389, 24.5020572439) 含 0 个本征值，不是单态区间（简并或区间过宽）"
+      },
+      "arb": {
+        "mid": 24.502057243901074,
+        "width": 3.5721378383469365e-11,
+        "time_s": 116.9811738999997
+      },
+      "degeneracy": 2.913225216616411e-13,
+      "arb_pair": {
+        "mid_gap": 0.0,
+        "width_sum": 3.5721378383469365e-11,
+        "separable": false
+      }
+    },
+    {
+      "potential": "harmonic2d",
+      "state": 0,
+      "dense_eigenvalue": 2.5918179652509408,
+      "ours": {
+        "valid": true,
+        "width": 5.183409257369931e-12,
+        "time_s": 0.004524000003584661,
+        "state_index": 0,
+        "reason": "Temple 区间已由二维惯性计数验证为单态区间；区间由 isolating_interval_2d 自动构造"
+      },
+      "arb": {
+        "mid": 2.591817965258309,
+        "width": 1.472483227471684e-11,
+        "time_s": 94.08586680000008
+      },
+      "degeneracy": null,
+      "arb_pair": {
+        "mid_gap": 0.0,
+        "width_sum": 1.1212588569751124e-11,
+        "separable": false
+      }
+    },
+    {
+      "potential": "harmonic2d",
+      "state": 1,
+      "dense_eigenvalue": 6.3309970201634584,
+      "ours": {
+        "valid": false,
+        "width": null,
+        "time_s": 0.1147293000103673,
+        "state_index": null,
+        "reason": "无法构造单态区间: 区间 (2.59181796525, 6.33099702016) 含 0 个本征值，不是单态区间（简并或区间过宽）"
+      },
+      "arb": {
+        "mid": 6.330997020169031,
+        "width": 1.1212588569751124e-11,
+        "time_s": 94.08586680000008
+      },
+      "degeneracy": null,
+      "arb_pair": {
+        "mid_gap": 0.0,
+        "width_sum": 1.1212588569751124e-11,
+        "separable": false
+      }
+    }
+  ]
+}

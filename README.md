@@ -162,6 +162,7 @@ numbers are the recorded values in the linked JSON.
 | Directed-rounding counting (2D, 81×81, separable potentials) | certified shifts / disagreements | **25 / 25 · 0** (non-separable potentials explicitly refused) |
 | Continuous-operator one-sided bound (six problems × 2 grids; five have a reference) | reference lies in [λ_h, R(ψ_h)] | coarse grid **5/5**; fine grid **4/5** (the finite-well counterexample below); for the 2D anharmonic potential no reference exists, so the bound is one-sided |
 | Independent 2D reference (dense LAPACK `eigh` + Rayleigh quotient) | difference from ARPACK / containment | **≤3.1e-13 / 9 / 9** (ARPACK only proposes intervals) |
+| Arb verified eigensolver, same matrix (21×21) | width / time for one eigenvalue | **2.0e-11 at 92 ms** vs 4.9e-11 at 117 s; at the degenerate level Arb returns one multiplicity-2 ball with no state index, the protocol refuses the state and certifies the subspace ([runs/compare_verified](runs/compare_verified/summary.json)) |
 | Appendix A failure modes (square well, N=41, 3000 epochs) | soft boundary / unnormalized / hard-mask control | 5.0e-2, 5.72 / ‖ψ‖²=6.0e-5 / 1.2e-6, 1.2e-2 (`runs/appendix_failures/`) |
 
 Experiment 2's single-run orthogonality-constraint sweep of excited states
@@ -261,7 +262,7 @@ The complete map is in **[docs/structure.md](docs/structure.md)**.
 | [docs/results.md](docs/results.md) | ★ measured results and their reading (Chinese) |
 | [HANDOFF.md](HANDOFF.md) | ★★ handover notes, sufficient to continue on another machine (Chinese) |
 | [paper/README.md](paper/README.md) | how the manuscript is built and regenerated |
-| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (full length article for *J. Comput. Phys.*, 54 pages, 29 references, 146 tests) |
+| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (full length article for *J. Comput. Phys.*, 55 pages, 29 references, 146 tests) |
 
 ## The manuscript
 

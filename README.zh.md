@@ -190,7 +190,7 @@ runs/           运行证据
 | [docs/engineering-log.md](docs/engineering-log.md) | 踩过的坑与修复方式 |
 | [HANDOFF.md](HANDOFF.md) | ★★ **交接文档：换设备继续做只需读这一个文件** |
 | [docs/results.md](docs/results.md) | ★ 三个实验的实测结果与解读 |
-| [paper/main.pdf](paper/main.pdf) | ★★ 论文稿（JCP 投稿稿，54 页、29 refs、146 项测试）：`cd paper && latexmk -pdf main.tex` |
+| [paper/main.pdf](paper/main.pdf) | ★★ 论文稿（JCP 投稿稿，55 页、29 refs、146 项测试）：`cd paper && latexmk -pdf main.tex` |
 
 ## 论文稿
 
