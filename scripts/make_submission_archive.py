@@ -1,6 +1,6 @@
-"""Build the archive uploaded to the CPC Program Library.
+"""Build the program archive uploaded with the manuscript.
 
-CPC (CPiP) requires the source code, a README describing the directory
+The journal asks for the source code, a README describing the directory
 structure, and sample input/output of at least one test run.  Everything the
 repository already contains satisfies these; this script packages the tree
 into one zip, skipping caches, the git directory and local web-page dumps.

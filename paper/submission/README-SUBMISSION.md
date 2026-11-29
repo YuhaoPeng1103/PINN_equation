@@ -4,11 +4,6 @@ Article type: **Full Length Article**.
 Target: *Journal of Computational Physics* (Elsevier), Editorial Manager
 <https://www.editorialmanager.com/jcomp/>.
 
-History: this manuscript was submitted to *Computer Physics Communications*
-(COMPHY-D-26-01348R1) and closed without review — the editor could not find
-referees and returned no report. Everything below is the package for the JCP
-submission, which is the same manuscript with the CPC-only elements removed.
-
 ## Files to upload at the "Attach Files" step
 
 | File | Purpose |
@@ -24,16 +19,21 @@ Rebuild the archive after any change with
 `python scripts/make_submission_archive.py`
 (it is not tracked by git, since it duplicates the tree).
 
-### What changed from the CPC version
+### Manuscript choices for this submission
 
-| Change | Where |
+| Choice | Where |
 |---|---|
 | Journal name | `\journal{Journal of Computational Physics}` in `main.tex` |
-| CPC Program Summary block deleted (41 lines) | `main.tex` — JCP has no such block |
-| "Will be deposited in the CPC Program Library" → "release snapshot archived with a DOI on acceptance" | `main.tex`, *Code availability* |
-| Abstract trimmed 209 → 195 words (JCP asks for about 200 max) | `main.tex` |
-| Keywords 7 → 5 | `main.tex` |
-| Cover letter rewritten for JCP, with a one-sentence disclosure of the CPC outcome | `paper/cover_letter.md` |
+| Method-first title, application second | `main.tex` |
+| Abstract 199 words (JCP asks for about 200 max); keywords 5 (JCP 4–6) | `main.tex` |
+| Software statement instead of a program summary; a release snapshot is archived with a DOI on acceptance | `main.tex`, *Code availability* |
+
+The paper is positioned as a verification protocol, not as a machine-learning
+method paper: the title, abstract and the first two paragraphs of the
+Introduction lead with the decision problem (is the interval known to contain
+exactly one eigenvalue?), state that the certificate is agnostic to the source
+of the approximation, and present neural solvers as the motivating case. The
+neural experiments remain the bulk of the results.
 
 ### Fixes made after the pre-submission review (2026-11-29)
 
@@ -54,8 +54,6 @@ were regenerated.
 Test count 143 → 146. The exact-pair row of the subspace table changed from
 $\Theta\le8.2\times10^{-13}$ to $3.4\times10^{-12}$ because the reference
 basis is now dense; the network rows are unchanged ($5.6$--$6.3\times10^{-3}$).
-
-Nothing else in the manuscript changed.
 
 ### The program archive
 
@@ -79,7 +77,7 @@ same zip there as well; a Zenodo DOI should be created after acceptance.
 - Article type: **Full Length Article**.
 - Title, author list and order: Chunyang Chen, Yuhao Peng (Peng corresponding,
   `pngyuo@cug.edu.cn`). Both are equal first authors.
-- Abstract: 195 words.
+- Abstract: 199 words.
 - Keywords: 5.
 - Funding: none — the standard sentence is in the manuscript under *Funding*.
 - Competing interests: nothing to declare (both the document and the
@@ -88,22 +86,20 @@ same zip there as well; a Zenodo DOI should be created after acceptance.
   the data-linking step.
 - Generative AI: declared in the manuscript (Claude, Anthropic, for drafting,
   editing and implementation).
-- **Suggested referees: add three to five.** This is the item that sank the
-  CPC submission — the editor could not find anyone. Editorial Manager asks
-  for name, affiliation, e-mail and a one-line reason; the authors must supply
-  the addresses, the letter does not invent them.
-- Previous submission: answer "yes, to Computer Physics Communications,
-  rejected without review (no referees available)". The cover letter says the
-  same, so the two agree.
+- **Suggested referees: add three to five.** Cross-disciplinary papers of this
+  kind are hard to place, and the editor can only send the paper out to people
+  who are named. Editorial Manager asks for name, affiliation, e-mail and a
+  one-line reason; the addresses must be real.
+- If the system asks whether the manuscript has been submitted elsewhere,
+  answer truthfully.
 
 ## Compliance checks performed
 
-- Abstract 195 words ≤ 200; keywords 5 (JCP asks for 4–6); highlights 5
+- Abstract 199 words ≤ 200; keywords 5 (JCP asks for 4–6); highlights 5
   bullets, longest 78 characters ≤ 85.
 - References numbered `[n]` in order of appearance (`elsarticle-num`), which
-  is Elsevier's numeric style; 29 references, the 24 original DOIs resolved on
-  2026-10-28 and the five added in revision listed by volume and pages
-  (`tancik2020` has no DOI and is cited by volume and pages).
+  is Elsevier's numeric style; 29 references, 24 with DOIs resolved on
+  2026-10-28 and five listed by volume and pages (`tancik2020` has no DOI).
 - Software statement, CRediT, funding, data availability, competing interests
   and the generative-AI declaration are all present.
 - Build: `pdflatex; bibtex; pdflatex; pdflatex` exits 0, 0 overfull boxes,

@@ -190,7 +190,7 @@ runs/           运行证据
 | [docs/engineering-log.md](docs/engineering-log.md) | 踩过的坑与修复方式 |
 | [HANDOFF.md](HANDOFF.md) | ★★ **交接文档：换设备继续做只需读这一个文件** |
 | [docs/results.md](docs/results.md) | ★ 三个实验的实测结果与解读 |
-| [paper/main.pdf](paper/main.pdf) | ★★ 论文稿（CPC **正刊**稿，55 页、24 refs、143 项测试）：`cd paper && latexmk -pdf main.tex` |
+| [paper/main.pdf](paper/main.pdf) | ★★ 论文稿（JCP 投稿稿，54 页、29 refs、146 项测试）：`cd paper && latexmk -pdf main.tex` |
 
 ## 论文稿
 
@@ -202,8 +202,7 @@ python paper/make_figures.py    # → paper/figures/*.png + figures/data/*.csv
 cd paper && latexmk -pdf main.tex
 ```
 
-作者/单位已写入 `main.tex`，仓库链接已写入 Program summary 与 Code availability
-（CPC 库链接由 Technical Editor 分配）。`refs.bib`
+作者/单位已写入 `main.tex`，仓库链接已写入 Code availability。`refs.bib`
 中 24 条文献的 DOI（`tancik2020` 无 DOI）已于 2026-10-28 全部对 Crossref 解析通过
 （原先 `mishra2023` 与 `rump1999` 两条 DOI 记错，已改正）。
 

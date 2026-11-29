@@ -37,8 +37,9 @@
 
 \begin{frontmatter}
 
-\title{Certifying neural eigenpairs and degenerate eigenspaces of the Schr\"odinger
-equation: a self-verifying \emph{a posteriori} protocol and its implementation}
+\title{Verifying the hypotheses of \emph{a posteriori} eigenvalue bounds: a
+protocol for sampled eigenpairs and degenerate subspaces of the Schr\"odinger
+equation}
 
 \author[inst1]{Chunyang Chen\fnref{fn1}}
 \author[inst1]{Yuhao Peng\fnref{fn1}\corref{cor1}}
@@ -50,11 +51,12 @@ China University of Geosciences (Wuhan)}, city={Wuhan}, postcode={430074},
 country={China}}
 
 \begin{abstract}
-Neural solvers of the stationary Schr\"odinger equation are evaluated against
-a reference solution that new problems lack. We present an
-\emph{a posteriori} certificate for neural eigenpairs of the discretized
-operator: from an approximate eigenfunction it returns a two-sided eigenvalue
-enclosure, an angle bound, and a verified state index. The hypotheses of the
+An approximate eigenpair is judged against a reference solution that a new
+problem does not have. We present an \emph{a posteriori} certificate for
+eigenpairs of the discretized Schr\"odinger operator, agnostic to the source
+of the approximation: it returns a two-sided eigenvalue enclosure, an angle
+bound, and a verified state index; we apply it to neural solvers. The
+hypotheses of the
 Temple and Davis--Kahan bounds are \emph{verified} by counting
 the spectrum below a shift with Sturm sequences in one dimension and the
 Sylvester inertia of a sparse LU in two, guarded in the general case; the
@@ -63,13 +65,12 @@ are re-derived in directed rounding---theorems about the stored matrix.
 A degenerate level has no single eigenfunction, so we extend the
 construction to invariant subspaces: the multiplicity is \emph{measured},
 cluster eigenvalues are bracketed, and a principal-angle bound certifies the
-subspace spanned by several network outputs. On six potentials, all $39$
-enclosures contain an independently computed discrete eigenvalue, $27$ of
-them from leak-free training; an exact degenerate eigenvector (residual
-$4\times10^{-12}$) is refused individually but certified as a two-dimensional
+subspace spanned by several outputs. On six potentials, all $39$
+enclosures contain an independently computed discrete eigenvalue, $27$ from
+leak-free training; an exact degenerate eigenvector (residual
+$4\times10^{-12}$) is refused individually yet certified as a two-dimensional
 subspace; trained pairs that span it separate from collapsed ones. A
-variational bound carries one side of the guarantee to the continuous
-operator.
+variational bound carries one side of the guarantee to the continuum.
 \end{abstract}
 
 \begin{keyword}

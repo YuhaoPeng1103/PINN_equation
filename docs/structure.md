@@ -100,7 +100,7 @@
 │   ├── test_continuous_bound.py   # ★ 连续界：超过真值、O(h²) 收缩、kink 求积检查、非方网格可加性
 │   └── test_seed_aggregation.py   # 多种子汇总：均值/标准差/目录发现
 │
-├── paper/                         # CPC 投稿稿（main.tex + sections/ + 生成表图）
+├── paper/                         # 论文稿（main.tex + sections/ + 生成表图）
 ├── examples/
 │   └── certify_demo.py            # 最小可运行示例（无 torch）：1D 认证 + 2D 拒绝/簇认证
 │

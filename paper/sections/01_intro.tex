@@ -1,15 +1,8 @@
 \section{Introduction}
 \label{sec:intro}
 
-Neural representations of quantum wavefunctions are now used both as
-variational ans\"atze for many-body problems \citep{carleo2017,hermann2020,pfau2020}
-and as mesh-free solvers for the stationary Schr\"odinger equation
-\citep{raissi2019,karniadakis2021}. In the second setting a network $\psi_\theta$ is trained so
-that $\Hh\psi_\theta\approx E\psi_\theta$ in a discrete $L^2$ sense, and the
-paper reports an energy error and a wavefunction overlap against a reference
-solution.
-
-This evaluation scheme has a structural weakness. The reference is either an
+An approximate eigenpair is usually judged by comparing it with a reference
+solution, and that comparison has a structural weakness. The reference is either an
 analytic solution---available only for textbook potentials---or the output of
 a classical solver on the same grid. In the second case the comparison
 measures agreement between two approximations, not accuracy, and it silently
@@ -30,6 +23,19 @@ scale-invariant loss returned a field whose residual norm was
 $2.9\times10^{-4}$ while its $L^2$ distance from the eigenfunction of unit norm
 was $0.99$: the residual had been made small by shrinking the field
 (\ref{app:failures}).
+
+The setting in which these questions arise here is neural. Neural
+representations of quantum wavefunctions are now used both as variational
+ans\"atze for many-body problems \citep{carleo2017,hermann2020,pfau2020} and
+as mesh-free solvers for the stationary Schr\"odinger equation
+\citep{raissi2019,karniadakis2021}. In the second setting a network
+$\psi_\theta$ is trained so that
+$\Hh\psi_\theta\approx E\psi_\theta$ in a discrete $L^2$ sense, and the paper
+reports an energy error and a wavefunction overlap against a reference
+solution---the comparison whose weakness was just described. Nothing in the
+construction below depends on the network: the certificate is applied
+unchanged to ARPACK and LAPACK eigenvectors in Section~\ref{sec:results}, and
+the neural outputs are the case that motivates it.
 
 The numerical analysis literature solved the corresponding problem for finite
 element and spectral methods long ago: eigenvalue enclosures follow from

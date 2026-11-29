@@ -5,34 +5,36 @@ To the Editors of *Journal of Computational Physics*,
 Dear Editors,
 
 We submit for consideration as a Full Length Article the manuscript
-**"Certifying neural eigenpairs and degenerate eigenspaces of the Schrödinger
-equation: a self-verifying a posteriori protocol and its implementation"** by
+**"Verifying the hypotheses of a posteriori eigenvalue bounds: a protocol for
+sampled eigenpairs and degenerate subspaces of the Schrödinger equation"** by
 Chunyang Chen and Yuhao Peng (equal contribution), School of Mathematics and
 Physics, China University of Geosciences (Wuhan).
 
-Neural-network solvers of the stationary Schrödinger equation are normally
-evaluated by comparing with a reference solution. In a genuinely new problem
-that reference does not exist, and a small residual does not bound the error
-of the eigenfunction: in our own runs a residual of 4×10⁻¹² belonged to one
-arbitrary member of a degenerate pair, and independent runs disagreed about
+An approximate eigenpair is normally judged by comparing it with a reference
+solution, and in a genuinely new problem that reference does not exist. A small
+residual is no substitute: in our own runs a residual of 4×10⁻¹² belonged to
+one arbitrary member of a degenerate pair, and independent runs disagreed about
 which member they had found (pairwise overlaps of 0.01). The manuscript turns
 this evaluation into a computation. It presents a protocol, and a public
-implementation, that takes a network output on a finite-difference grid and
-returns (i) an interval *verified* to contain exactly one eigenvalue of the
-discrete operator, (ii) a two-sided enclosure of that eigenvalue, (iii) a
-bound on the angle to the exact eigenfunction, and (iv) a verified state
-index. The hypotheses of the classical Kato–Temple and Davis–Kahan theorems
-are decided by counting the spectrum with Sturm sequences (1D) and with the
-Sylvester inertia of a no-pivot sparse LU factorization (2D), with guards
-against silent pivoting and a resolution floor below which the interval is
-refused.
+implementation, that takes an approximate eigenfunction on a finite-difference
+grid—whatever produced it—and returns (i) an interval *verified* to contain
+exactly one eigenvalue of the discrete operator, (ii) a two-sided enclosure of
+that eigenvalue, (iii) a bound on the angle to the exact eigenfunction, and
+(iv) a verified state index. The hypotheses of the classical Kato–Temple and
+Davis–Kahan theorems are decided by counting the spectrum with Sturm sequences
+(1D) and with the Sylvester inertia of a no-pivot sparse LU factorization (2D),
+with guards against silent pivoting and a resolution floor below which the
+interval is refused. The neural solvers of the Schrödinger equation that
+motivate the work are one source of approximations among several; the
+certificate is applied unchanged to ARPACK and LAPACK eigenvectors in the
+paper.
 
 The part we believe is new is not an inequality but a construction: because a
 degenerate level defines no single eigenfunction, the certificate is extended
 from states to invariant subspaces. The multiplicity is *measured* rather than
 assumed, the cluster receives a two-sided enclosure at the counting
 resolution, and a principal-angle bound certifies the subspace that a set of
-network outputs spans, without any hypothesis on their mutual separation.
+approximate vectors spans, without any hypothesis on their mutual separation.
 Using it we can decide, for four independently trained networks on the same
 degenerate level, which pairs actually span that level: three had collapsed
 onto the same symmetry-broken representative. The certificate refuses their
@@ -45,7 +47,7 @@ the counting resolution, not at degeneracy: in our scan the state certificate
 refuses at 0.95 times the resolution and accepts at 1.01 times it. Guaranteed
 cluster bounds for conforming discretizations exist (Cancès et al., Math.
 Comp. 2020); the construction here does not assume Galerkin structure, which
-is what allows it to apply to a network output.
+is what allows it to apply to a sampled approximation.
 
 Two further constructions close the caveats a referee would otherwise raise.
 First, the count itself is re-derived in directed-rounding interval
@@ -59,13 +61,12 @@ brackets for the discrete eigenvalues. The general two-dimensional interval
 elimination is measured, reported and *not* used, because it refuses on most
 shifts. Second, because every statement above concerns the discretization,
 the manuscript adds a bound on the continuous operator: the interpolant of a
-sampled eigenfunction—a network's included—is a conforming trial function, so
-its Rayleigh quotient bounds the continuous eigenvalue from above with no
-reference solution and no interpolation constant. The matching lower bound
-needs a comparison principle; we give it for the infinite well and the box,
-and we show it *fails* for the finite well, where a certified discrete energy
-can lie above the continuous one because the stencil is not variationally
-consistent at a jump.
+sampled eigenfunction is a conforming trial function, so its Rayleigh quotient
+bounds the continuous eigenvalue from above with no reference solution and no
+interpolation constant. The matching lower bound needs a comparison principle;
+we give it for the infinite well and the box, and we show it *fails* for the
+finite well, where a certified discrete energy can lie above the continuous
+one because the stencil is not variationally consistent at a jump.
 
 The audit is backed by references computed without the certificate: 39 of 39
 accepted enclosures contain a discrete eigenvalue obtained independently—a
@@ -87,11 +88,8 @@ separable two-dimensional potentials, while the general two-dimensional count
 remains floating point with guards; and the protocol does not apply when the
 discrete operator cannot be assembled.
 
-An earlier version of this manuscript was submitted to Computer Physics
-Communications, where the handling editor was unable to secure referees and
-closed the file without review; no referee report exists, and the manuscript
-is not under consideration elsewhere. The authors declare no competing
-interests.
+The manuscript is not under consideration elsewhere and has not been
+published, and the authors declare no competing interests.
 
 Yours sincerely,
 

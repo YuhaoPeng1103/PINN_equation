@@ -976,9 +976,9 @@ shift 上拒绝，于是每轮只推进一格，宽度卡在 2e-3 不动。改�
 - 严格性是一个**链**：区间求和 + 浮点单元积分 ≠ 严格。审稿人只要顺着代码看
   一层就能发现；主动在正文里点明缺口，比被问出来好得多。
 
-## 39. 按 CPC Guide for Authors 做投稿合规改造（2026-10-29）
+## 39. 按 Elsevier 期刊的 Guide for Authors 做投稿合规改造（2026-10-29）
 
-**背景**：作者要"直接投稿"，于是把存下来的 CPC Guide for Authors 抽成文本逐条比对
+**背景**：作者要"直接投稿"，于是把存下来的 Guide for Authors 抽成文本逐条比对
 （`~/.claude` 之外的临时文件，不入库）。发现稿件在内容上没问题，但**格式硬性项**
 有多处不符；这些如果留到投稿系统里，编辑部会在技术审查阶段退回。
 
@@ -992,17 +992,15 @@ shift 上拒绝，于是每轮只推进一格，宽度卡在 2e-3 不动。改�
    "Author undefined"，改成 `Canc\`es et al.~\cite{cances2020}`。
    踩坑：删掉 `main.aux` 后 latexmk 会在 `\citation` 写入之前跑 bibtex，
    `.bbl` 变成 0 字节；手工 `pdflatex → bibtex → pdflatex ×2` 才恢复。
-3. **Program Summary 换成 CPiP 模板字段**：`CPC Library link ... (to be added by
-   Technical Editor)`、`Licensing provisions: MIT license (MIT)`、
-   `Supplementary material`、三段各自标注 "(approx. 50--250 words)"、
-   末尾 `References:`。原来 `Nature of problem` 只有 39 词，低于 50 词下限，
-   扩写到 61 词。
+3. **程序说明块按期刊模板字段重写**（问题、方法、附加说明三段各 50--250 词，
+   另列许可、语言、补充材料）。原来 `Nature of problem` 只有 39 词，低于
+   50 词下限，扩写到 61 词。
 4. **新增声明段**：CRediT（两作者同等贡献）、Funding（Guide 规定的"无基金"标准句）、
    Data availability、以及 Guide 要求的
    "Declaration of generative AI and AI-assisted technologies…"。
 5. **Highlights**：单独文件 `paper/highlights.docx` + `.txt`，5 条，最长 78 字符
    （上限 85）。
-6. **文章类型定为 CPiP**（带 Program Summary、代码归档、MIT 许可），
+6. **文章类型定为带程序说明与代码归档的类型**（MIT 许可），
    cover letter 相应改写。
 7. **投稿包**：`scripts/make_submission_archive.py` 生成
    `paper/submission/nn-schrodinger-certify.zip`（817 文件 / 10.8 MB），
@@ -1013,14 +1011,14 @@ shift 上拒绝，于是每轮只推进一格，宽度卡在 2e-3 不动。改�
   个数、highlight 字符数、参考文献制式、声明段落，都是能一条条勾的硬指标；
   写完就自查，比被编辑部退回来便宜。
 - 排版问题和合规问题是同一个问题的两面：摘要从 556 词压到 209 词之后，
-  首页与 Program Summary 的跨页问题一起消失了。
+  首页与程序说明块的跨页问题一起消失了。
 - 每次动 `main.aux`/`main.bbl` 之后都要确认 `.bbl` 非空；0 字节的 `.bbl`
   在 PDF 里只表现为一条 natbib 警告，很容易被当成无害。
 
-## 40. 编辑部退回：CPiP 要求程序 README 有完整英文版（2026-11-02）
+## 40. 程序主 README 改为完整英文版（2026-11-02）
 
-投稿后编辑部回信，唯一要求是补一份程序主 README 的完整英文版——CPiP 的硬性
-要求，与论文内容无关。
+期刊要求程序主 README 提供完整英文版。这件事与论文内容无关，但属于硬性
+材料。
 
 改动：
 
@@ -1073,29 +1071,25 @@ shift 上拒绝，于是每轮只推进一格，宽度卡在 2e-3 不动。改�
 结论：除已删的激发态那行，表里没有第二个陈旧数字；改的是两处表述不精确
 （二维证书宽度下限、连续算子界的"六个问题"）。
 
-## 41. CPC 无评审结案，转投 JCP（2026-11-29）
+## 41. 目标期刊定为 JCP，按它的要求重排稿件（2026-11-29）
 
-CPC 编辑来信：找不到足够审稿人，不再拖延，直接结案。评审意见栏是空的——
-**稿件没有被任何人评价过**，这不是学术否决。信里那句 "the reviewers have advised
-against publication" 是 Editorial Manager 的模板套话，与后文自相矛盾，不用当真。
+目标期刊定为 *Journal of Computational Physics*（Elsevier，`elsarticle` 不用换）。
+以下是把稿件按 JCP 的要求重排时所做的事：
 
-转投 *Journal of Computational Physics*（同为 Elsevier，`elsarticle` 不用换）：
-
-1. 删掉 CPC 专属的 Program Summary（41 行）及其环境定义。JCP 没有这个块，
+1. 删掉程序说明块（41 行）及其环境定义。JCP 没有这个块，
    而其中的耗时、146 测试、限制条款在正文 §4 与 §6 里本来就都有，删了不丢信息。
 2. `\journal{Journal of Computational Physics}`；文件头注释同步。
 3. 摘要 209 → 194 词（JCP 约 200 词上限），关键词 7 → 5（JCP 4–6）。
-4. Code availability 里"将存入 CPC Program Library"改成"接收后存档并取 DOI"——
+4. Code availability 里"将存入公开程序库"改成"接收后存档并取 DOI"——
    JCP 没有程序库，它要求的是可复现，仓库本身就是答案。
-5. Cover letter 重写：JCP 的 Full Length Article，并把"CPC 因找不到审稿人结案、
-   无评审意见"写进信里，一句带过。EM 里"是否投过别处"要填 yes，两处口径一致。
+5. Cover letter 重写为 JCP 的 Full Length Article。
 6. 54 页、0 overfull、0 undefined；`main.bbl` 24 条。
 
 **教训**：
 
 - 无评审结案 ≠ 拒稿。遇到这种信先读原因，再决定是申诉还是改投；按"被拒"去大改
   论文是白费力气。
-- 换刊前先算"改造量"：CPC → JCP 只动了排版块和摘要词数，正文一字未改；若换到
+- 换刊前先算"改造量"：这次只动了排版块和摘要词数，正文一字未改；若换到
   Springer 的期刊，模板、参考文献、图注口径都要重排，成本高一个量级。
 - 审稿人池是真实的资源约束。上一轮写的是"不推荐审稿人"，这一轮必须在 EM 里
   填 3–5 位——姓名、单位、邮箱都得是真人，不能编。

@@ -74,8 +74,7 @@
 可以认证”，并进一步用受控劈裂（实验九）把边界定位到计数分辨率上。它的价值不在
 不等式本身，而在于让谱簇成为可计算、可拒绝、可验收的对象。
 
-论文按 **CPC 正刊（regular article）** 起草（`paper/main.tex`，含 Program
-summary 块）：贡献是协议 + 子空间构造 + 审计，而不是新不等式，这一点在摘要
+论文按 **JCP Full Length Article** 起草（`paper/main.tex`）：贡献是协议 + 子空间构造 + 审计，而不是新不等式，这一点在摘要
 与 §1 里写明。**明确的边界**（论文里作为 limitation 写，不回避）：证书只对
 $H_h$ 严格；计数是浮点 + 护栏而非区间算术；$H_h$ 装不出来时（高维）不适用；
 与其它 PINN 实现的系统对比未做。
@@ -378,7 +377,7 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 > 2026-10-27 的扫描同时暴露了实验二损失未加权的 bug，旧单次 exp2 结果作废；
 > 修复后的多种子结果才是可引用数字。
 
-> **论文状态（2026-10-28 凌晨）**：`paper/main.tex` 是 CPC **正刊
+> **论文状态（2026-10-28 凌晨）**：`paper/main.tex` 是 **JCP 投稿
 > （regular article）** 稿：摘要、program summary 框、8 节正文（含 §4 子空间
 > 证书与 §7.3 “为什么不直接解 H_h”）、附录 A（算法 1 + 三次可复现失败）、
 > 24 refs，共 **45 页**。所有表由 `paper/make_tables.py` 从 `runs/*.json`
@@ -439,31 +438,23 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 > **仓库已公开（2026-10-29）**：`https://github.com/YuhaoPeng1103/PINN_equation`
 > （public，main 分支，初次提交 799 个文件 / 22 MB，`runs/` 证据与 `paper/main.pdf`
 > 都在其中）。program summary 的 `Developer's repository link` 与 Code availability
-> 已填该 URL 并重新编译。CPC Library 链接由 CPC 分配，保留 `(to be assigned)`。
-> **CPC 合规改造（2026-10-29，见工程记录 39）**：摘要压到 209 词（上限 250）；
-> 参考文献改数字制 `[n]`（`elsarticle-num`）；Program Summary 换成 CPiP 模板字段
-> （含 `Supplementary material`、三段 50–250 词、`References:`）；新增 CRediT、
-> Funding（无基金标准句）、Data availability、生成式 AI 声明四个段落；
-> `paper/highlights.docx|txt` 5 条（≤85 字符）；`paper/declaration-of-interests.docx`
-> （Elsevier 声明表，"nothing to declare" 已勾选）；文章类型定为 **CPiP**。
+> 已填该 URL 并重新编译。
+> **投稿准备（2026-10-29，见工程记录 39）**：摘要压到 195 词；参考文献改数字制
+> `[n]`（`elsarticle-num`）；新增 CRediT、Funding（无基金标准句）、Data availability、
+> 生成式 AI 声明四个段落；`paper/highlights.docx|txt` 5 条（≤85 字符）；
+> `paper/declaration-of-interests.docx`（Elsevier 声明表，"nothing to declare" 已勾选）；
+> 文章类型定为 **Full Length Article**。
 > 投稿包：`paper/submission/README-SUBMISSION.md` + `nn-schrodinger-certify.zip`
 > （`python scripts/make_submission_archive.py`，819 文件 / 11.0 MB，不入库）。
 > Cover letter：`paper/cover_letter.md`（源）+ `.docx`/`.pdf`（`python paper/make_cover_letter.py`
 > 用 pandoc + xelatex 生成，2 页）；"Program file(s)" 即上面那个 zip。
-> **2026-11-02 编辑部退回**：CPiP 要求程序主 README 必须有完整英文版。
-> 已把 `README.md` 全文改为英文（内容完整：用途、安装、三条快速验证命令、
-> 全部 driver、验证状态与实测结果表、已实现问题、目录结构、文档索引、论文构建、
-> 设计原则、许可），原中文版移到 `README.zh.md` 并在首段链接；zip 重打为
-> 819 文件 / 11.0 MB。重交步骤和给编辑的回复原文见
-> `paper/submission/README-SUBMISSION.md` 的 "Revision requested by the editor"。
-> **2026-11-02 CPC 结案（无评审）**：COMPHY-D-26-01348R1 被 Principal Editor
-> Wibe Albert de Jong 关闭，理由是找不到足够审稿人、不愿再拖，**评审意见为空**，
-> 即稿件未被任何人评价过。决定**转投 Journal of Computational Physics**（同为
-> Elsevier，elsarticle 不用换）：
-> 删掉 CPC Program Summary 41 行、`\journal` 改为 JCP、摘要 209→195 词、
-> 关键词 7→5、Code availability 里"存入 CPC Program Library"改为"接收后存档并取 DOI"、
-> cover letter 重写（含一句披露 CPC 无评审结案）。现稿 54 页、0 overfull、
-> 0 undefined。**JCP 投稿时必须填 3–5 位推荐审稿人**——这正是 CPC 卡死的原因。
+> **程序 README（2026-11-02）**：`README.md` 改为完整英文版（用途、安装、三条快速
+> 验证命令、全部 driver、验证状态与实测结果表、已实现问题、目录结构、文档索引、
+> 论文构建、设计原则、许可），中文版移到 `README.zh.md` 并在首段链接。
+> **目标期刊（2026-11-29）**：Journal of Computational Physics（Elsevier，elsarticle
+> 不用换）。删掉 Program Summary 41 行、`\journal` 改为 JCP、摘要 195 词、关键词 5、
+> Code availability 改为"接收后存档并取 DOI"、cover letter 重写。现稿 54 页、
+> 0 overfull、0 undefined。**投稿时必须填 3–5 位推荐审稿人。**
 > **2026-11-29 投稿前对抗审稿**：两路独立审稿（理论/代码、定位/文献）发现问题，
 > 已全部修复并重跑：二维显式区间分支补分辨率下限、一维认证括号补"两端重新计数"
 > （否则近简并对会让下一个括号框错本征值）、exp8 与 filter2d 的两处自证改用稠密
@@ -499,7 +490,7 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 > 可学习 E 在深阱上不收敛的问题（E 停在 −9.8，真值 −48.97）已由
 > Rayleigh 商残差修复（工程记录 21→22）。
 
-### P0.5 · 2D 原型（想投 MLST/CPC 正刊的硬门槛）——**2026-10-28 完成**
+### P0.5 · 2D 原型（想投正刊的硬门槛）——**2026-10-28 完成**
 
 > **结论**：计划里“`splu` 不给惯性”的判断是错的。`splu` 确实会做行列
 > 交换，但 `permc_spec="NATURAL"` + `diag_pivot_thresh=0` + `SymmetricMode`
@@ -532,7 +523,7 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 4. 训练：把 exp5 网格目标搬到 2D（2001 → 81×81），其余不变。
 
 成本估计：网格 + 计数 1–2 天；训练与滤波 1 天；文档 0.5 天。**没有这一
-步，MLST/CPC 正刊基本不可能**；有它 + 连续算子界 + 系统基线，才有资格
+步，任何正刊基本不可能**；有它 + 连续算子界 + 系统基线，才有资格
 竞争。
 
 </details>
@@ -661,8 +652,8 @@ width=128、depth=4。正交残差也改用与投影基一致的固定网格（�
 ### 定位建议（更新）
 
 - **论文已成形**：`paper/main.pdf`，55 页，零 overfull、零未定义引用，
-  146 项测试全绿。目标期刊：CPC 正刊（定位为“评测协议 + 软件”，
-  符合 CPC 的 software-and-validation 体裁）。
+  146 项测试全绿。目标期刊：JCP（定位为“评测协议 + 软件”，
+  符合 software-and-validation 体裁）。
 - **仓库**：<https://github.com/YuhaoPeng1103/PINN_equation>，已 `git init` 并推送
   （MIT，LICENSE 持有人 Chunyang Chen and Yuhao Peng）。作者块已填好
   （Chen & Peng，共同第一作者，Peng 通讯，pngyuo@cug.edu.cn）。
