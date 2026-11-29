@@ -83,7 +83,7 @@ verified eigensolver on the same matrix (`scripts/compare_verified_solver.py`,
 ### The program archive
 
 JCP's guide asks authors to make software available so that published results
-can be reproduced. Upload `nn-schrodinger-certify.zip` — 822 files, 11.4 MB —
+can be reproduced. Upload `nn-schrodinger-certify.zip` — 828 files, 12.2 MB —
 built from the repository root by `scripts/make_submission_archive.py`:
 
 - `src/` — the certificate (`certify/`), the directed-rounding counter, the

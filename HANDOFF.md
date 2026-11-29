@@ -445,7 +445,7 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 > `paper/declaration-of-interests.docx`（Elsevier 声明表，"nothing to declare" 已勾选）；
 > 文章类型定为 **Full Length Article**。
 > 投稿包：`paper/submission/README-SUBMISSION.md` + `nn-schrodinger-certify.zip`
-> （`python scripts/make_submission_archive.py`，822 文件 / 11.4 MB，不入库）。
+> （`python scripts/make_submission_archive.py`，828 文件 / 12.2 MB，不入库）。
 > Cover letter：`paper/cover_letter.md`（源）+ `.docx`/`.pdf`（`python paper/make_cover_letter.py`
 > 用 pandoc + xelatex 生成，2 页）；"Program file(s)" 即上面那个 zip。
 > **程序 README（2026-11-02）**：`README.md` 改为完整英文版（用途、安装、三条快速
