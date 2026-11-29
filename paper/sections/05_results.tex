@@ -604,7 +604,8 @@ classical eigenvector's.
   xmode=log, ymode=log,
   xlabel={$|E_f-\lambda_h|$}, ylabel={certified width},
   xmin=1e-14, xmax=1e-2, ymin=1e-13, ymax=1e1,
-  legend style={font=\footnotesize, at={(0.02,0.98)}, anchor=north west},
+  legend style={font=\footnotesize, at={(1.03,1.0)}, anchor=north west,
+                draw=none, fill=none},
   grid=major, grid style={gray!25},
 ]
 \addplot[only marks, mark=*, mark size=1.6pt, blue]
@@ -641,13 +642,13 @@ containment statement survives.
 
 \begin{figure}[t]
 \centering
-\begin{subfigure}{0.48\linewidth}
 \begin{tikzpicture}
 \begin{axis}[
-  width=0.94\linewidth, height=0.78\linewidth,
+  width=0.72\linewidth, height=0.40\linewidth,
   xmode=log, ymode=log,
   xlabel={cutoff $K$}, ylabel={certified width},
-  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west},
+  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east,
+                draw=black!30, fill=white, fill opacity=0.85, text opacity=1},
   grid=major, grid style={gray!25},
 ]
 \addplot[thick, blue, mark=*, mark size=1pt]
@@ -659,11 +660,9 @@ containment statement survives.
 \legend{harmonic, finite well, infinite well}
 \end{axis}
 \end{tikzpicture}
-\caption{width vs.\ truncation order}
-\end{subfigure}\hfill
 \caption{Certified width against the DST truncation order, one run per
-potential; the minimum is what the protocol selects without a reference.
-The discretization convergence that Panel~(b) used to show is tabulated
+potential; the minimum is what the protocol selects without a reference. The
+discretization convergence that a second panel used to show is tabulated
 instead (Table~\ref{tab:disc}).}
 \label{fig:filter}
 \end{figure}
