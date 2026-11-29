@@ -1,14 +1,14 @@
 # Cover letter
 
-To the Editors of *Computer Physics Communications*,
+To the Editors of *Journal of Computational Physics*,
 
 Dear Editors,
 
-We submit for consideration as a Computer Programs in Physics (CPiP) article
-the manuscript **"Certifying neural eigenpairs and degenerate eigenspaces of
-the Schrödinger equation: a self-verifying a posteriori protocol and its
-implementation"** by Chunyang Chen and Yuhao Peng (equal contribution),
-School of Mathematics and Physics, China University of Geosciences (Wuhan).
+We submit for consideration as a Full Length Article the manuscript
+**"Certifying neural eigenpairs and degenerate eigenspaces of the Schrödinger
+equation: a self-verifying a posteriori protocol and its implementation"** by
+Chunyang Chen and Yuhao Peng (equal contribution), School of Mathematics and
+Physics, China University of Geosciences (Wuhan).
 
 Neural-network solvers of the stationary Schrödinger equation are normally
 evaluated by comparing with a reference solution. In a genuinely new problem
@@ -73,25 +73,25 @@ dense LAPACK solve in two dimensions, never the ARPACK values that propose the
 intervals—and the counting is cross-checked against dense diagonalization in
 both dimensions.
 
-The submission includes a 143-test suite, the drivers that regenerate every
-table and figure of the article, and an appendix recording three reproducible
-training failures—each with its saved run—that make a network look fine while
-it cannot be certified. The package is released under the MIT licence, which
-is on the journal's list of approved licences, and its Program Summary
-follows the CPiP template; the source archive, a README describing the
-directory structure, and a test run are uploaded with the manuscript. We state
-the limitations explicitly: every two-sided enclosure refers to the
-discretized operator, and the bridge to the continuous operator is one-sided;
-the interval count covers one dimension and separable two-dimensional
-potentials, while the general two-dimensional count remains floating point
-with guards; and the protocol does not apply when the discrete operator
-cannot be assembled.
+The software is part of the contribution, and we have taken the journal's
+reproducibility principle literally: the submission includes a 143-test
+suite, the drivers that regenerate every table and figure of the article, and
+an appendix recording three reproducible training failures—each with its
+saved run—that make a network look fine while it cannot be certified. The
+package is released under the MIT licence at
+https://github.com/YuhaoPeng1103/PINN_equation, and a release snapshot will be
+archived with a DOI on acceptance. We state the limitations explicitly: every
+two-sided enclosure refers to the discretized operator, and the bridge to the
+continuous operator is one-sided; the interval count covers one dimension and
+separable two-dimensional potentials, while the general two-dimensional count
+remains floating point with guards; and the protocol does not apply when the
+discrete operator cannot be assembled.
 
-The manuscript is not under consideration elsewhere and has not been
-published. We do not suggest referees. The authors declare no competing
-interests. The code, the drivers that regenerate every table and figure, and
-the 143-test suite are available at
-https://github.com/YuhaoPeng1103/PINN_equation (MIT licence).
+An earlier version of this manuscript was submitted to Computer Physics
+Communications, where the handling editor was unable to secure referees and
+closed the file without review; no referee report exists, and the manuscript
+is not under consideration elsewhere. The authors declare no competing
+interests.
 
 Yours sincerely,
 

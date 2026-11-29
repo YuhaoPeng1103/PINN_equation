@@ -1,7 +1,8 @@
 # Paper build
 
 The manuscript is a single LaTeX project (`main.tex`), written for
-*Computer Physics Communications* (elsarticle, preprint, 12 pt, author–year).
+*Journal of Computational Physics* (elsarticle, preprint, 12 pt, numbered
+references).
 
 ## Build
 

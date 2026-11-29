@@ -1072,3 +1072,30 @@ shift 上拒绝，于是每轮只推进一格，宽度卡在 2e-3 不动。改�
 
 结论：除已删的激发态那行，表里没有第二个陈旧数字；改的是两处表述不精确
 （二维证书宽度下限、连续算子界的"六个问题"）。
+
+## 41. CPC 无评审结案，转投 JCP（2026-11-29）
+
+CPC 编辑来信：找不到足够审稿人，不再拖延，直接结案。评审意见栏是空的——
+**稿件没有被任何人评价过**，这不是学术否决。信里那句 "the reviewers have advised
+against publication" 是 Editorial Manager 的模板套话，与后文自相矛盾，不用当真。
+
+转投 *Journal of Computational Physics*（同为 Elsevier，`elsarticle` 不用换）：
+
+1. 删掉 CPC 专属的 Program Summary（41 行）及其环境定义。JCP 没有这个块，
+   而其中的耗时、143 测试、限制条款在正文 §4 与 §6 里本来就都有，删了不丢信息。
+2. `\journal{Journal of Computational Physics}`；文件头注释同步。
+3. 摘要 209 → 194 词（JCP 约 200 词上限），关键词 7 → 5（JCP 4–6）。
+4. Code availability 里"将存入 CPC Program Library"改成"接收后存档并取 DOI"——
+   JCP 没有程序库，它要求的是可复现，仓库本身就是答案。
+5. Cover letter 重写：JCP 的 Full Length Article，并把"CPC 因找不到审稿人结案、
+   无评审意见"写进信里，一句带过。EM 里"是否投过别处"要填 yes，两处口径一致。
+6. 54 页、0 overfull、0 undefined；`main.bbl` 24 条。
+
+**教训**：
+
+- 无评审结案 ≠ 拒稿。遇到这种信先读原因，再决定是申诉还是改投；按"被拒"去大改
+  论文是白费力气。
+- 换刊前先算"改造量"：CPC → JCP 只动了排版块和摘要词数，正文一字未改；若换到
+  Springer 的期刊，模板、参考文献、图注口径都要重排，成本高一个量级。
+- 审稿人池是真实的资源约束。上一轮写的是"不推荐审稿人"，这一轮必须在 EM 里
+  填 3–5 位——姓名、单位、邮箱都得是真人，不能编。

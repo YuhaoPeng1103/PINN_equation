@@ -261,7 +261,7 @@ The complete map is in **[docs/structure.md](docs/structure.md)**.
 | [docs/results.md](docs/results.md) | ★ measured results and their reading (Chinese) |
 | [HANDOFF.md](HANDOFF.md) | ★★ handover notes, sufficient to continue on another machine (Chinese) |
 | [paper/README.md](paper/README.md) | how the manuscript is built and regenerated |
-| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (CPC regular article, 55 pages, 24 references, 143 tests) |
+| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (full length article for *J. Comput. Phys.*, 54 pages, 24 references, 143 tests) |
 
 ## The manuscript
 

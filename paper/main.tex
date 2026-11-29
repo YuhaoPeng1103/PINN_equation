@@ -1,5 +1,5 @@
 % !TeX program = pdflatex
-% Computer Physics Communications -- regular article draft.
+% Journal of Computational Physics -- full length article draft.
 % Build:  latexmk -pdf main.tex      (or: pdflatex main; pdflatex main)
 \documentclass[preprint,12pt,number]{elsarticle}
 
@@ -31,13 +31,7 @@
 \newtheorem{definition}{Definition}
 \newtheorem{remark}{Remark}
 
-% CPC program-summary block (elsarticle defines no environment for it).
-\newenvironment{programsummary}
-  {\par\medskip\noindent\rule{\linewidth}{0.5pt}\par\vspace{2pt}
-   \noindent\textbf{Program summary}\par\nopagebreak\vspace{2pt}\footnotesize}
-  {\par\nopagebreak[4]\vspace{2pt}\noindent\rule{\linewidth}{0.5pt}\par\medskip}
-
-\journal{Computer Physics Communications}
+\journal{Journal of Computational Physics}
 
 \begin{document}
 
@@ -60,14 +54,14 @@ Neural solvers of the stationary Schr\"odinger equation are evaluated against
 a reference solution that new problems lack. We present a computable
 \emph{a posteriori} certificate for neural eigenpairs of the discretized
 operator: from an approximate eigenfunction it returns a two-sided eigenvalue
-enclosure, a bound on the angle to the true eigenfunction, and a verified
-state index, using only the approximation itself. The hypotheses of the
-Temple and Davis--Kahan bounds are \emph{verified} rather than assumed, by
-counting the spectrum below a shift with Sturm sequences in one dimension and
-with the Sylvester inertia of a sparse LU factorization in two; the
+enclosure, an angle bound, and a verified state index, using the
+approximation alone. The hypotheses of the
+Temple and Davis--Kahan bounds are \emph{verified} by counting
+the spectrum below a shift with Sturm sequences in one dimension and the
+Sylvester inertia of a sparse LU in two; the
 one-dimensional count, and the two-dimensional one for separable potentials,
-are re-derived in directed rounding, hence theorems about the stored matrix.
-A degenerate level has no single eigenfunction to certify, so we extend the
+are re-derived in directed rounding---theorems about the stored matrix.
+A degenerate level has no single eigenfunction, so we extend the
 construction to invariant subspaces: the multiplicity is \emph{measured},
 cluster eigenvalues are bracketed, and a principal-angle bound certifies the
 subspace spanned by several network outputs. On six potentials, all $39$
@@ -80,54 +74,10 @@ interpolant carries one side of the guarantee to the continuous operator.
 
 \begin{keyword}
 Schr\"odinger equation \sep neural network eigen solver \sep a posteriori error
-bound \sep Temple bound \sep Sylvester inertia \sep invariant subspaces \sep
-verification
+bound \sep Sylvester inertia \sep invariant subspaces
 \end{keyword}
 
 \end{frontmatter}
-
-\begin{programsummary}
-\noindent\textbf{Program title:} \texttt{nn-schrodinger-certify}\\
-\textbf{CPC Library link to program files:} (to be added by Technical Editor)\\
-\textbf{Developer's repository link:}\\
-\url{https://github.com/YuhaoPeng1103/PINN_equation}\\
-\textbf{Licensing provisions:} MIT license (MIT)\\
-\textbf{Programming language:} Python 3.11 (NumPy, SciPy; PyTorch for
-training)\\
-\textbf{Supplementary material:} none\\
-\textbf{Nature of problem (approx.\ 50--250 words):} Neural solvers of the
-stationary Schr\"odinger equation are evaluated against a reference solution
-that a new problem does not have. A small residual does not bound the
-eigenfunction error, and at a degenerate level no single eigenfunction is
-defined, so the usual comparison is ill-posed as well as unavailable: what is
-wanted is a statement computable from the approximation alone.\\
-\textbf{Solution method (approx.\ 50--250 words):} Given an approximate eigenfunction, or an
-$m$-dimensional trial subspace, on a finite-difference grid, the code returns a
-two-sided enclosure of the discrete eigenvalue, a bound on the angle to the
-exact eigenfunction or invariant subspace, and a verified state index. The
-hypotheses of the Kato--Temple and Davis--Kahan bounds are decided by counting
-the spectrum with Sturm sequences in one dimension and with the Sylvester
-inertia of a no-pivot sparse LU in two, guarded against silent pivoting and
-against a resolution floor; the
-one-dimensional count, and the two-dimensional one for separable potentials,
-are re-derived in directed-rounding interval arithmetic and refuse when a
-pivot or a summed pair is unresolved. A variational bound evaluated on the
-P1/Q1 interpolant of a sampled eigenfunction bounds the continuous eigenvalue
-from above without a reference solution, and a certificate-selected Dirichlet
-sine filter and a transport inequality extend the bound to the raw network
-output.\\
-\textbf{Additional comments including restrictions and unusual features
-(approx.\ 50--250 words):} Includes the drivers that regenerate every table
-and figure of the article and a 143-test suite. A count costs $0.03$\,s at
-$81\times81$ and $0.4$\,ms at $N=2001$, or $5$\,ms in one dimension with
-directed rounding; a full certificate costs $0.07$\,s at $N=2001$ and
-$0.2$\,s at $81\times81$. Restriction: the operator must be assemblable, so
-the high-dimensional regime is out of reach; the anharmonic potential is
-counted in guarded floating point because the general two-dimensional
-interval count is measured but not used; the resolution floor is a declared
-margin, not a theorem.\\
-\textbf{References:} none
-\end{programsummary}
 
 \input{sections/01_intro}
 \input{sections/02_certificate}
@@ -150,7 +100,8 @@ contributed equally to this work and approved the final manuscript.
 The implementation, the experiment drivers and the scripts that regenerate
 every table and figure of this paper are part of the repository accompanying
 this article, \url{https://github.com/YuhaoPeng1103/PINN_equation} (MIT
-licence). A frozen archive will be deposited in the CPC Program Library.
+licence). A release snapshot of the repository will be archived with a DOI on
+acceptance.
 
 \section*{Data availability}
 All data supporting this study are contained in the repository cited above:
