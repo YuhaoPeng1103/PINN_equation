@@ -9,8 +9,8 @@
         "refused": 1,
         "wrong": 0,
         "float_agree": 121,
-        "median_ms": 5.194900004426017,
-        "max_ms": 6.341600004816428,
+        "median_ms": 5.198499988182448,
+        "max_ms": 8.027200005017221,
         "refusals": [
           {
             "index": 120,
@@ -29,8 +29,8 @@
         "refused": 0,
         "wrong": 0,
         "float_agree": 121,
-        "median_ms": 5.236400000285357,
-        "max_ms": 8.637199993245304,
+        "median_ms": 5.0866999954450876,
+        "max_ms": 8.662399995955639,
         "refusals": []
       },
       {
@@ -41,8 +41,8 @@
         "refused": 1,
         "wrong": 0,
         "float_agree": 121,
-        "median_ms": 5.222499996307306,
-        "max_ms": 6.1627999966731295,
+        "median_ms": 5.0623000133782625,
+        "max_ms": 6.081999992602505,
         "refusals": [
           {
             "index": 120,
@@ -64,8 +64,8 @@
         "agree": 25,
         "refused": 0,
         "wrong": 0,
-        "median_ms": 18.354500003624707,
-        "max_ms": 39.77269999450073,
+        "median_ms": 18.327900004805997,
+        "max_ms": 38.51260000374168,
         "certified": true
       },
       {
@@ -75,8 +75,8 @@
         "agree": 25,
         "refused": 0,
         "wrong": 0,
-        "median_ms": 17.528999989735894,
-        "max_ms": 20.279499993193895,
+        "median_ms": 17.324799991911277,
+        "max_ms": 20.322099997429177,
         "certified": true
       },
       {
@@ -86,8 +86,8 @@
         "agree": 0,
         "refused": 25,
         "wrong": 0,
-        "median_ms": 0.06930000381544232,
-        "max_ms": 0.09899999713525176,
+        "median_ms": 0.07819999882485718,
+        "max_ms": 0.10480001219548285,
         "certified": false
       }
     ]

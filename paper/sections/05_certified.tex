@@ -59,9 +59,10 @@ it; it is never rounded to an integer. On three potentials at $N=2001$, over
 $121$ shifts spanning the low spectrum, $361$ of $363$ shifts were certified
 and every certified value equals both the floating-point count and the dense
 eigen-decomposition (\texttt{runs/directed\_count/stats.json}). Both refusals
-are at the scan's last shift, which in each scan coincides exactly with an
-eigenvalue in double precision---precisely the case a rigorous implementation
-must refuse---and the refusal names the offending pivot (index $999$). A
+are at the last shift of their own scan (the infinite-well scan refuses none),
+and that shift coincides exactly with an eigenvalue in double precision---the
+case a rigorous implementation must refuse; each refusal names the offending
+pivot (index $999$). A
 median count costs $5$\,ms, against
 $0.4$\,ms for the floating-point version (\texttt{runs/\_bench/count\_timing.json})---a
 factor of thirteen.

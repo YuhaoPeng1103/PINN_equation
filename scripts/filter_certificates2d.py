@@ -8,8 +8,10 @@
 阶数 (Kx,Ky)、滤波后的残差/宽度/夹角界、滤波后区间是否包含参考本征值，
 以及把证书搬回网络原始输出的夹角上界（``transported_angle_bound_2d``）。
 
-参考本征值来自 shift-invert Lanczos（ARPACK），与证书使用的稀疏 LU
-惯性计数是**两个独立算法**；因此“区间包含参考值”是非循环的交叉检验。
+参考本征值来自稠密 LAPACK（``runs/reference2d/dense_ref.json``，由
+``scripts/dense_reference_2d.py`` 生成）。早先这里直接用 ARPACK 的近似谱，
+而同一个 ARPACK 谱又被用来提议区间，于是“区间包含参考值”是循环论证；
+只有 dense 参考缺失时才退回 ARPACK，并在记录里标成 ``arpack-fallback``。
 """
 
 from __future__ import annotations
@@ -28,11 +30,28 @@ from nnschrodinger.solver.certify2d import (  # noqa: E402
     Grid2D,
     approximate_spectrum_2d,
     certify_eigenpair_2d,
+    discrete_eigenvalue_2d,
 )
 from nnschrodinger.solver.filtering2d import (  # noqa: E402
     guided_filter_2d,
     transported_angle_bound_2d,
 )
+
+
+def _load_dense_reference() -> dict[str, float]:
+    """Path -> dense LAPACK eigenvalue, from the independent solve."""
+    path = ROOT / "runs" / "reference2d" / "dense_ref.json"
+    if not path.exists():
+        return {}
+    report = json.loads(path.read_text(encoding="utf-8"))
+    table: dict[str, float] = {}
+    for block in report.get("problems", {}).values():
+        for row in block.get("runs", []):
+            table[row["path"]] = float(row["dense"])
+    return table
+
+
+DENSE_REFERENCE = _load_dense_reference()
 
 
 def _fmt(value, digits: int = 4) -> str:
@@ -89,9 +108,15 @@ def process(path: Path, out_dir: Path) -> dict:
     result = guided_filter_2d(psi, grid, approx=approx)
     cert = result.certificate
 
-    ref = None
-    if cert.state_index is not None and cert.state_index < approx.size:
-        ref = float(approx[cert.state_index])
+    # Reference from the dense LAPACK solve, never from ``approx``: the ARPACK
+    # spectrum is what proposes the interval, so using it as the reference
+    # makes the containment flag circular.
+    key = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+    ref = DENSE_REFERENCE.get(key)
+    ref_source = "dense" if ref is not None else None
+    if ref is None and cert.state_index is not None:
+        ref = discrete_eigenvalue_2d(grid, cert.state_index, approx=approx)
+        ref_source = "arpack-fallback"
     contains = (
         ref is not None
         and cert.temple_lower is not None
@@ -140,6 +165,7 @@ def process(path: Path, out_dir: Path) -> dict:
         "raw_angle_transported": transported,
         "raw_angle_true_discrete": _true_angle(psi, grid, cert.state_index),
         "discrete_ref": ref,
+        "ref_source": ref_source,
         "target_state": target_state,
         "state_matches_target": state_matches_target,
         "filtered_contains_ref": contains,

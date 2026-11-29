@@ -33,11 +33,17 @@ was $0.99$: the residual had been made small by shrinking the field
 
 The numerical analysis literature solved the corresponding problem for finite
 element and spectral methods long ago: eigenvalue enclosures follow from
-variational bounds (Weinstein, Kato--Temple, Lehmann--Goerisch) together with
-a verified count of the spectrum in an interval \citep{babuska1991,parlett1998},
-and eigenvector bounds follow from the $\sin\theta$ theorems of
-Davis and Kahan \citep{daviskahan1970}. Verified-computing packages routinely
-return such enclosures with directed rounding. What has not been done, to our
+variational bounds (Weinstein, Kato--Temple, and the Lehmann--Goerisch method
+\citep{lehmann1949,lehmann1950,goerisch1985}) together with a verified count
+of the spectrum in an interval \citep{babuska1991,parlett1998}, and
+eigenvector bounds follow from the $\sin\theta$ theorems of Davis and Kahan
+\citep{daviskahan1970}. Finite-element practice turns the same residual into
+a posteriori estimators for eigenvalues and eigenvectors
+\citep{heuveline2001,neymeyr2002}, and guaranteed bounds for a cluster of
+eigenvalues are available for conforming discretizations
+\citep{cances2020}. Verified-computing packages routinely return such
+enclosures with directed rounding \citep{rump1999,plum1991,johansson2017}.
+What has not been done, to our
 knowledge, is to connect this machinery to neural eigenpairs, where the
 "approximation" is a mesh-free function that must first be sampled on a grid,
 where the hypothesis of the classical theorems (an interval containing exactly

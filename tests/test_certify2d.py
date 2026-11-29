@@ -18,6 +18,7 @@ import pytest
 
 from nnschrodinger.solver.certify2d import (
     Grid2D,
+    _resolution_floor,
     _sparse_operator,
     approximate_spectrum_2d,
     certify_eigenpair_2d,
@@ -179,3 +180,23 @@ def test_transported_angle_bound_covers_true_angle_2d() -> None:
     assert bound < math.pi / 2
     with pytest.raises(ValueError):
         transported_angle_bound_2d(psi, grid, result.psi, -0.1)
+
+
+def test_explicit_interval_below_the_floor_is_refused() -> None:
+    """Algorithm 1 refuses a supplied interval narrower than the count floor.
+
+    The explicit-interval branch used to accept any interval whose count
+    difference was one, even when the interval was narrower than the
+    resolution at which the inertia count can be trusted.
+    """
+    grid = _harmonic_grid(21)
+    values, vectors = _dense_eigenvectors(grid)
+    psi = _embed(vectors[:, 0], grid)
+    energy = discrete_rayleigh_quotient_2d(psi, grid)
+    floor = _resolution_floor(grid)
+    cert = certify_eigenpair_2d(
+        psi, grid, lower=energy - 0.4 * floor, upper=energy + 0.4 * floor
+    )
+    assert not cert.valid
+    assert cert.temple_lower is None
+    assert "分辨率" in cert.reason

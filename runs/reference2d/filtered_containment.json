@@ -53,7 +53,7 @@
       "path": "runs\\seeds2d\\anharmonic2d\\seed0\\wavefunction2d.npz",
       "potential": "anharmonic2d",
       "dense": 1.0977405029038965,
-      "filtered_lower": 1.097354349345693,
+      "filtered_lower": 1.0973543493456932,
       "filtered_upper": 1.0981286306954967,
       "contains": true
     },

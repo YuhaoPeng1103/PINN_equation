@@ -175,3 +175,39 @@ def test_separable_bracket_refuses_for_a_non_separable_potential():
     X, Y = np.meshgrid(x, y, indexing="ij")
     grid = Grid2D(x=x, y=y, potential=0.5 * (X**2 + Y**2) + X * Y)
     assert certified_separable_brackets_2d(grid, 0, hint=1.0) is None
+
+
+def test_brackets_are_isolating_at_both_ends() -> None:
+    """每个括号都必须满足 count(low)=i 且 count(high)=i+1。
+
+    二分中途拒绝时旧实现直接收下 ``[low, high]``：它只保证
+    ``count(low) <= i < count(high)``，若括号里跨过不止一个本征值
+    （近简并对），后一个括号会从错的位置起步。
+    """
+    n = 201
+    x = np.linspace(-6.0, 6.0, n)
+    potential = 0.5 * x**2
+    brackets = certified_eigenvalue_brackets_1d(x, potential, 4, upper=50.0)
+    assert brackets is not None
+    for index, (low, high) in enumerate(brackets):
+        lo = certified_sturm_count_1d(x, potential, low)
+        hi = certified_sturm_count_1d(x, potential, high)
+        assert lo.certified and hi.certified
+        assert lo.count == index
+        assert hi.count == index + 1
+
+
+def test_near_degenerate_pair_never_yields_a_wrong_bracket() -> None:
+    """双阱的近简并低能对：要么拒绝，要么给出的括号确实是隔离的。"""
+    n = 401
+    x = np.linspace(-2.5, 2.5, n)
+    potential = 60.0 * (x**2 - 1.0) ** 2
+    brackets = certified_eigenvalue_brackets_1d(x, potential, 3, upper=200.0)
+    if brackets is None:
+        return
+    for index, (low, high) in enumerate(brackets):
+        lo = certified_sturm_count_1d(x, potential, low)
+        hi = certified_sturm_count_1d(x, potential, high)
+        assert lo.certified and hi.certified
+        assert lo.count == index
+        assert hi.count == index + 1

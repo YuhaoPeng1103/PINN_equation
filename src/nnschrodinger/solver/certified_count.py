@@ -345,6 +345,21 @@ def certified_eigenvalue_brackets_1d(
                 high = middle
             else:
                 low = middle
+        # A refusal inside the bisection leaves [low, high] with
+        # count(low) <= index < count(high), but that alone does not isolate
+        # lambda_index: if the count jumps by more than one inside the bracket
+        # (a near-degenerate pair), the bracket encloses the wrong eigenvalue
+        # and the next bracket starts above where it should.  Recount both
+        # endpoints and accept only an isolating bracket.
+        lo_cert = certified_sturm_count_1d(x, potential, low)
+        hi_cert = certified_sturm_count_1d(x, potential, high)
+        if (
+            not lo_cert.certified
+            or not hi_cert.certified
+            or lo_cert.count != index
+            or hi_cert.count != index + 1
+        ):
+            return None
         brackets.append((low, high))
         lower = high
     return brackets

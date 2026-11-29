@@ -13,7 +13,7 @@
 
 对照
 ----
-* 精确离散本征向量（ARPACK）：证明拒绝不是“训练不好”的产物；
+* 精确离散本征向量（稠密 LAPACK）：证明拒绝不是“训练不好”的产物；
 * 同一子空间的不同基（旋转/混合）：证明证书只依赖 span；
 * 单个简并成员（m=1）：仍然拒绝——这不是失败，是问题本身不适定；
 * 跨簇 / 跳过中间能级的子空间：拒绝（重数不符），说明证书不会
@@ -52,11 +52,17 @@ from nnschrodinger.solver.certify_subspace import (  # noqa: E402
 
 
 def _discrete_vectors(grid: Grid2D, k: int):
-    from scipy.sparse.linalg import eigsh
+    """前 ``k`` 个离散本征向量，用 LAPACK 稠密求解。
 
-    operator = _sparse_operator(grid, 0.0)
-    sigma = float(np.min(grid.potential)) - 1.0
-    values, vectors = eigsh(operator, k=k, sigma=sigma, which="LM", tol=1e-12)
+    这些向量既是证书的输入，又是网络输出的“真实子空间”参考。早先这里用
+    ARPACK，于是参考与证书共享同一个近似谱，网络那一列的角度就成了自证；
+    稠密 ``eigh`` 让参考与提议区间的来源分开。
+    """
+    from scipy.linalg import eigh
+
+    operator = _sparse_operator(grid, 0.0).toarray()
+    values, vectors = eigh(operator, subset_by_index=[0, k - 1], driver="evr")
+    del operator
     order = np.argsort(values)
     return np.asarray(values)[order], np.asarray(vectors)[:, order]
 

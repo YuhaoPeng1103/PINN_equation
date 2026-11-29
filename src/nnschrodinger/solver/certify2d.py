@@ -563,6 +563,31 @@ def certify_eigenpair_2d(
 
     if state_index is None:
         state_index = n_lo
+    # The floor of Algorithm 1 applies to a caller-supplied interval too: below
+    # it the inertia count cannot separate the two eigenvalues that may share
+    # the interval, so a count difference of one is not evidence of isolation.
+    # The automatic constructor already refuses at this point; this branch used
+    # to skip the check.
+    floor = _resolution_floor(grid)
+    if min(energy - lower, upper - energy) <= floor:
+        return EigenpairCertificate(
+            energy=energy,
+            residual_norm=residual,
+            weinstein_lower=w_lo,
+            weinstein_upper=w_hi,
+            interval_lower=lower,
+            interval_upper=upper,
+            temple_lower=None,
+            temple_upper=None,
+            spectral_gap=min(energy - lower, upper - energy),
+            eigenfunction_angle_bound=None,
+            valid=False,
+            reason=(
+                f"验证出的谱隙 {min(energy - lower, upper - energy):.3e} 低于"
+                f"双精度惯性计数的分辨率 {floor:.3e}"
+                "（本征值简并或近简并），拒绝认证"
+            ),
+        )
     verified_gap = min(energy - lower, upper - energy) - margin
     gap = verified_gap if gap is None else min(float(gap), verified_gap)
     if gap <= 0:

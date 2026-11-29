@@ -74,7 +74,7 @@ intervals—and the counting is cross-checked against dense diagonalization in
 both dimensions.
 
 The software is part of the contribution, and we have taken the journal's
-reproducibility principle literally: the submission includes a 143-test
+reproducibility principle literally: the submission includes a 146-test
 suite, the drivers that regenerate every table and figure of the article, and
 an appendix recording three reproducible training failures—each with its
 saved run—that make a network look fine while it cannot be certified. The

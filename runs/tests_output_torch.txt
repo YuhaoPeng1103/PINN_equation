@@ -17,6 +17,8 @@ D:\Neural_Network_Based_Schr\xf6dinger_Equation\tests\test_physics_spectrum.py:4
   PASS test_certified_count::test_count_certificate_serialises
   PASS test_certified_count::test_separable_bracket_contains_the_dense_eigenvalue_and_is_narrow
   PASS test_certified_count::test_separable_bracket_refuses_for_a_non_separable_potential
+  PASS test_certified_count::test_brackets_are_isolating_at_both_ends
+  PASS test_certified_count::test_near_degenerate_pair_never_yields_a_wrong_bracket
 [test_certify.py]
   PASS test_certify::test_rayleigh_and_residual_on_exact_ground_state
   PASS test_certify::test_temple_certificate_contains_discrete_ground_energy_and_is_tight
@@ -49,6 +51,7 @@ D:\Neural_Network_Based_Schr\xf6dinger_Equation\tests\test_physics_spectrum.py:4
   PASS test_certify2d::test_filter_with_full_cutoff_keeps_interior
   PASS test_certify2d::test_guided_filter_recovers_exact_well_mode
   PASS test_certify2d::test_transported_angle_bound_covers_true_angle_2d
+  PASS test_certify2d::test_explicit_interval_below_the_floor_is_refused
 [test_certify_subspace.py]
   PASS test_certify_subspace::test_1d_cluster_contains_exact_eigenvalues
   PASS test_certify_subspace::test_1d_cluster_contains_shifted_block
@@ -167,4 +170,4 @@ D:\Neural_Network_Based_Schr\xf6dinger_Equation\tests\test_physics_spectrum.py:4
   PASS test_verify::test_finite_well_cross_check
   PASS test_verify::test_convergence_reduces_error
 
-143 passed, 0 failed, 0 skipped
+146 passed, 0 failed, 0 skipped

@@ -24,7 +24,7 @@ operator.
 
 ```bash
 pip install -r requirements.txt
-python tests/run_tests.py          # 143 tests
+python tests/run_tests.py          # 146 tests
 python examples/certify_demo.py    # one certificate in ~4 s (NumPy/SciPy only)
 ```
 
@@ -82,7 +82,7 @@ python -m nnschrodinger.physics.verify
 
 # (2) unit tests (pytest if available, otherwise the bundled runner)
 python tests/run_tests.py
-# prints: 143 passed, 0 failed, 0 skipped
+# prints: 146 passed, 0 failed, 0 skipped
 
 # (3) smallest example of the certificate API (no torch, no training)
 python examples/certify_demo.py
@@ -131,7 +131,7 @@ python scripts/lapack_reference_widths.py    # certificate widths for classical
 | Check | Result | Evidence |
 |---|---|---|
 | Reference cross-check (analytic ⟷ Numerov) | **10 / 10 passed** | [runs/physics_verification.txt](runs/physics_verification.txt) |
-| Unit tests (including torch) | **143 / 143 passed** | [runs/tests_output_torch.txt](runs/tests_output_torch.txt) |
+| Unit tests (including torch) | **146 / 146 passed** | [runs/tests_output_torch.txt](runs/tests_output_torch.txt) |
 | Experiment 1, supervised regression | run | [runs/exp1_regularized.json](runs/exp1_regularized.json) |
 | Experiment 2, unsupervised PINN | run | [runs/exp2_pinn.json](runs/exp2_pinn.json) |
 | Experiment 3, data assimilation | run | [runs/exp3_data_assimilation_k*.json](runs/) |
@@ -155,7 +155,7 @@ numbers are the recorded values in the linked JSON.
 | Exp. 5 excited states n=1 / n=2 (learnable deflation) | target state reached and certified | **8 / 9 · 8 / 9** (previously 0/6 for n=1) |
 | Exp. 6 two dimensions (3 potentials × 3 seeds, 81×81) | certificate valid after filtering / contains λ_h | **9 / 9 · 9 / 9** (widths 2.0e-11 – 1.4e-3) |
 | Exp. 6 2D degenerate refusal (square-well excited state) | exact eigenvector (r≈4e-12) | **refused correctly** (gap 7e-9 < resolution 1.3e-5) |
-| Exp. 8 2D degenerate **subspace** certificate (81×81) | exact pair: multiplicity / principal-angle bound | **2 / 8.2e-13** (true angle 2.3e-16); single members still refused |
+| Exp. 8 2D degenerate **subspace** certificate (81×81) | exact pair: multiplicity / principal-angle bound | **2 / 3.4e-12** (dense LAPACK reference); single members still refused |
 | Exp. 8 network pairs (4 seeds, deflation) | accepted spanning pairs / collapsed pairs | **3 pairs accepted at 5.6–6.3e-3** (true 2.4–3.0e-4); a fourth accepted but priced at 0.68, the ambiguous case; collapsed pair refused (ρ_F=16.3 > δ=6.1) |
 | Exp. 9 resolution boundary of the state certificate (λ(x²−y²) splitting) | state-level switch / cluster certificate | gap/floor from 0.95 → 1.01 turns **refusal** into **acceptance** (the switch sits at the counting resolution); the cluster certificate holds throughout with δ=7.397, bound ~8e-13 |
 | Directed-rounding counting (3 potentials × 121 shifts, N=2001) | certified / agreement with float and dense spectra | **361 / 363** (the two refusals occur exactly where the shift equals an eigenvalue) |
@@ -240,7 +240,7 @@ src/nnschrodinger/
 └── solver/     sampling / networks / losses / training / evaluation
 scripts/        experiment entry points + certificates / filtering / seed
                 sweeps / aggregation / classical baseline
-tests/          143 unit tests (including the subspace certificate)
+tests/          146 unit tests (including the subspace certificate)
 docs/           project narrative, structure, literature, experiments,
                 engineering log
 runs/           run evidence
@@ -261,7 +261,7 @@ The complete map is in **[docs/structure.md](docs/structure.md)**.
 | [docs/results.md](docs/results.md) | ★ measured results and their reading (Chinese) |
 | [HANDOFF.md](HANDOFF.md) | ★★ handover notes, sufficient to continue on another machine (Chinese) |
 | [paper/README.md](paper/README.md) | how the manuscript is built and regenerated |
-| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (full length article for *J. Comput. Phys.*, 54 pages, 24 references, 143 tests) |
+| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (full length article for *J. Comput. Phys.*, 54 pages, 29 references, 146 tests) |
 
 ## The manuscript
 

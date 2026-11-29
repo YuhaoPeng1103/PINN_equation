@@ -306,14 +306,12 @@ decisive.
 Table~\ref{tab:subspace} applies the cluster certificate of
 Section~\ref{sec:subspace} to the same eigenspace. Given the two exact
 eigenvectors the verified count returns $N(b)-N(a)=2$ on the interval
-$(17.2658,\,32.0607)$, the Ritz residual is $\rho_F=6.1\times10^{-12}$ at the margin
+$(17.2658,\,32.0607)$, the Ritz residual is $\rho_F=2.5\times10^{-11}$ at the margin
 $\delta=7.397$, and Theorem~\ref{thm:angle} bounds the angle to the
-true invariant subspace by $8.2\times10^{-13}$, against a true angle of
-$2.3\times10^{-16}$. The eigenvectors that ARPACK returns for a degenerate
-level depend on its start vector, so the residual---and with it the last digit
-of the bound---moves between runs ($8.2$--$8.5\times10^{-13}$); the verified
-interval and the acceptance do not, and it is those that the certificate
-asserts. The rotated basis $(x_1,\,0.6x_1+0.8x_2)$ returns the same
+true invariant subspace by $3.4\times10^{-12}$. The true angle in that row is
+a self-consistency check rather than a validation, because the input is the
+dense basis itself; what it does certify is that the construction does not
+over-refuse an exact subspace. The rotated basis $(x_1,\,0.6x_1+0.8x_2)$ returns the same
 interval to all printed digits, which is the basis independence of the
 symmetric orthogonalization; the certificate depends on $\operatorname{span}$
 and not on how the columns were chosen. The refusals are equally
@@ -331,8 +329,9 @@ vectors supplied, $N(b)-N(a)$ the \emph{verified} multiplicity (a dash when the
 certificate refuses before the count is meaningful), $\rho_F$ the Frobenius
 residual, $\delta$ the cluster margin \eqref{eq:margin}, $\Theta$ the
 certified angle bound $\arcsin(\rho_F/\delta)$ and $\Theta_{\mathrm{true}}$ the
-true principal angle, both in radians and the latter computed with a dense
-reference. In the neural block,
+true principal angle, both in radians and the latter computed against the
+dense LAPACK basis (for the exact rows the input \emph{is} that basis, so the
+column is a self-consistency check there). In the neural block,
 runs 0, 1 and 2 converged to the same representative and run 3 to its partner;
 the certificate accepts the pairs that contain run 3, refuses $(0,1)$ and
 $(1,2)$, and accepts $(0,2)$ with a much weaker bound. The last two rows use a

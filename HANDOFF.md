@@ -8,7 +8,7 @@
 | 文档生成时间 | 2026-10-28 |
 | 源码规模 | 73 个 Python 文件 / 13,646 行（`src` + `scripts` + `tests`）；9 个 Markdown 文档 / 约 3.9k 行（含本文件，不含 `runs/`） |
 | 验证过的环境 | Python 3.11.9 · torch 2.12.0+cpu · numpy 2.4.6 · Windows（CPU） |
-| 测试状态 | **143 / 143 通过** |
+| 测试状态 | **146 / 146 通过** |
 | 参考解校验 | **10 / 10 通过** |
 | 实验状态 | 实验一/二/三、实验五（1D 证书）、实验六（**2D 证书**）已跑完 |
 
@@ -49,7 +49,7 @@
    （界 5.6–6.3e-3，真实 2.4–3.0e-4），拒绝塌缩对（ρ_F=16.3 > δ=6.1），对
    “第二方向主要是噪声”的对给出有效但松两个量级的界。对基态+seed0 同时
    deflation 的伙伴与独立发现的伙伴重叠 0.99995。11 项新测试锁定重数、
-   包含性、基无关性与拒绝路径；加上定向舍入计数与连续算子界共 20 项（11 + 9），总计 143 项。
+   包含性、基无关性与拒绝路径；加上定向舍入计数与连续算子界共 20 项（11 + 9），总计 146 项。
 
 10. **分辨率边界（2026-10-28）**——实验九用 $V_\lambda=\lambda(x^2-y^2)$
    对方阱做受控劈裂（裂距 0.076λ，平均能量不动），十三个 λ 上同时跑单态与
@@ -131,7 +131,7 @@ $H_h$ 严格；计数是浮点 + 护栏而非区间算术；$H_h$ 装不出来�
 │   ├── classical_baseline.py         Numerov 经典基线（与网络同口径）
 │   └── tree.py                       打印项目结构
 │
-├── tests/                        143 项测试
+├── tests/                        146 项测试
 │   ├── run_tests.py              统一入口（有 pytest 用 pytest）
 │   ├── minipytest.py             内置极简运行器（无 pytest 时用）
 │   └── test_*.py                 16 个测试文件（含 test_certify2d / test_certify_subspace）
@@ -187,7 +187,7 @@ torch 2.x 应都能用；numpy 需 ≥1.24（用到了 `np.trapezoid`）。
 # 1) 参考解交叉校验 -> 应输出 10/10 passed
 python -m nnschrodinger.physics.verify
 
-# 2) 单元测试 -> 应输出 143 passed
+# 2) 单元测试 -> 应输出 146 passed
 python tests/run_tests.py
 
 # 3) 三个实验（需 torch）
@@ -460,10 +460,16 @@ python tests/minipytest.py -k losses  # 只跑匹配的
 > Wibe Albert de Jong 关闭，理由是找不到足够审稿人、不愿再拖，**评审意见为空**，
 > 即稿件未被任何人评价过。决定**转投 Journal of Computational Physics**（同为
 > Elsevier，elsarticle 不用换）：
-> 删掉 CPC Program Summary 41 行、`\journal` 改为 JCP、摘要 209→194 词、
+> 删掉 CPC Program Summary 41 行、`\journal` 改为 JCP、摘要 209→195 词、
 > 关键词 7→5、Code availability 里"存入 CPC Program Library"改为"接收后存档并取 DOI"、
 > cover letter 重写（含一句披露 CPC 无评审结案）。现稿 54 页、0 overfull、
 > 0 undefined。**JCP 投稿时必须填 3–5 位推荐审稿人**——这正是 CPC 卡死的原因。
+> **2026-11-29 投稿前对抗审稿**：两路独立审稿（理论/代码、定位/文献）发现问题，
+> 已全部修复并重跑：二维显式区间分支补分辨率下限、一维认证括号补"两端重新计数"
+> （否则近简并对会让下一个括号框错本征值）、exp8 与 filter2d 的两处自证改用稠密
+> LAPACK 参考、§5 一处事实错误、摘要一处表述、补 5 条文献（Lehmann / Goerisch /
+> Neymeyr / Heuveline–Rannacher）。测试 143→146，`directed_count` 与
+> `continuous_bound` 重跑后结论不变。详见 `docs/engineering-log.md` 第 42 条。
 > **投稿前仍需**：(1) 参考文献 18 条 DOI 已于 2026-10-28 全部对 Crossref 解析通过
 > （其中 `mishra2023` 原记 drab096、`rump1999` 原记 …7186-3_5，均已改正；
 > `tancik2020` 无 DOI，按 NeurIPS 33, 7462–7473 著录）；(4) 若改投 MLST，需补连续算子层面
@@ -655,7 +661,7 @@ width=128、depth=4。正交残差也改用与投影基一致的固定网格（�
 ### 定位建议（更新）
 
 - **论文已成形**：`paper/main.pdf`，55 页，零 overfull、零未定义引用，
-  143 项测试全绿。目标期刊：CPC 正刊（定位为“评测协议 + 软件”，
+  146 项测试全绿。目标期刊：CPC 正刊（定位为“评测协议 + 软件”，
   符合 CPC 的 software-and-validation 体裁）。
 - **仓库**：<https://github.com/YuhaoPeng1103/PINN_equation>，已 `git init` 并推送
   （MIT，LICENSE 持有人 Chunyang Chen and Yuhao Peng）。作者块已填好
@@ -670,7 +676,7 @@ width=128、depth=4。正交残差也改用与投影基一致的固定网格（�
 
 ## 8. 交给下一个人的话
 
-1. **先跑 `python tests/run_tests.py`**。143 项全绿说明环境没问题，再动代码。
+1. **先跑 `python tests/run_tests.py`**。146 项全绿说明环境没问题，再动代码。
 2. **读 `docs/engineering-log.md` 第 4 节和第 11 节**。那两条最容易重新踩进去。
 3. **改 `Losses` 之前先看回归测试**。那里钉死了几个数值上的坑。
 4. **实验结果是单次运行的**。如果你要引用这些数字，先补种子重复。
