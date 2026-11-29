@@ -108,7 +108,11 @@ the smallest certified width \emph{among those whose certified state index
 equals that of the unfiltered input}. The state-consistency constraint is not
 optional: without it the filter happily projects an excited state onto the
 ground-state sine, producing a much narrower certificate for the wrong
-function. On the runs below the filter changes $\psi$ by a relative $L^2$
+function. When the unfiltered input yields no certified state index---a
+near-degenerate level, where the state certificate refuses before a count is
+meaningful---there is nothing to compare against, and the selection falls back
+to the width alone; for those runs the filtered interval is instead checked
+against the independent dense reference. On the runs below the filter changes $\psi$ by a relative $L^2$
 amount between $4\times10^{-6}$ and $2\times10^{-3}$, and reduces the residual
 norm by a factor between $1.2$ and $7\times10^{9}$---below threefold in half
 of the eighteen runs of the main sweep.
