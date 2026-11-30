@@ -88,18 +88,22 @@ a space can carry spurious eigenvalues \citep{lewinsere2010}, so a discrete
 eigenvalue computed from it would not by itself identify the state it belongs
 to.
 
-\paragraph{Directed rounding in one dimension, not in general two} The count
-of Section~\ref{sec:certified} is computed with outward rounding, so in one
-dimension---and in two whenever the potential is separable, which covers the
-harmonic oscillator and the box---it is a theorem about the stored matrix
-rather than a guarded estimate. What remains outside is the general
-two-dimensional count for a non-separable potential: the interval elimination
-refuses on most shifts at the grid sizes we use, so the anharmonic experiments
-still read their count off the floating-point factorization with the checks of
-Section~\ref{sec:counting}. We report that measurement rather than route
-around it. The separable construction suggests the next step---splitting a
-non-separable potential into separable pieces and carrying the remainder as a
-perturbation---but we have not implemented it, and we do not claim it here.
+\paragraph{Directed rounding in one dimension, in two when it separates, and
+for a bounded remainder} The count of Section~\ref{sec:certified} is computed
+with outward rounding, so in one dimension---and in two whenever the potential
+is separable, which covers the harmonic oscillator and the box---it is a
+theorem about the stored matrix. Section~\ref{sec:perturbation} extends the
+theorem to a non-separable potential whose remainder is a diagonal operator
+smaller than the local gap, by Weyl's inequality; that covers the weakly
+anharmonic regime and is matrix-free, but it refuses as soon as the remainder
+reaches the gap (at $\lambda=0.40$ for the family in
+Table~\ref{tab:perturbation}), and it does not touch the strongly anharmonic
+run of Section~\ref{sec:2d}. What remains outside is therefore the count for a
+potential whose remainder is not small: the interval elimination refuses on
+most shifts at the grid sizes we use, so those runs still read their count off
+the floating-point factorization with the checks of
+Section~\ref{sec:counting}. We report that measurement rather than route around
+it.
 
 \paragraph{Statistical power} We report counts, not rates with confidence
 intervals. Every enclosure we report contains the discrete eigenvalue to which
@@ -116,7 +120,7 @@ upstream state mismatch that the state index flagged. A claim of the form
 ``the method certifies correctly with probability at least $0.95$'' would
 require about seventy runs with no failure, and we do not make it.
 
-\subsection{Why not solve \texorpdfstring{$\Hh$}{H\_h} instead?}
+\paragraph{Why not solve \texorpdfstring{$\Hh$}{H\_h} instead?}
 \label{sec:why}
 
 A referee may reasonably ask what the certificate adds, since on every
@@ -181,7 +185,30 @@ proving an analogue from scratch.
 The counting route taken here needs no such hypothesis: it measures the
 multiplicity directly and bounds the subspace by the residual-to-margin
 ratio, which is why the same statement covers exact, approximate and
-accidentally degenerate clusters.
+accidentally degenerate clusters. The vector side is the principal-angle
+estimate of \cite{knyazev2001}, used with the margin $\delta$ of
+\eqref{eq:margin} in place of a spectral gap.
+
+Two lines of work supply the same two-sided information by different means,
+and both are cheaper when they apply. Conforming finite-element practice
+obtains guaranteed \emph{lower} bounds by solving an auxiliary problem on an
+enriched or nonconforming space, with a saturation or approximability
+hypothesis relating the spaces \citep{carstensen2014}; the construction needs
+a discrete space with an interpolation operator, which a mesh-free
+approximation does not provide, and it is why the lower bound of
+Section~\ref{sec:variational} is restricted to the two potentials for which a
+comparison principle holds. The Lehmann--Goerisch method
+\citep{lehmann1949,lehmann1950,goerisch1985} gives a tighter enclosure than
+Temple at the price of an auxiliary function and one additional solve. We use
+Temple because the protocol already possesses its two ingredients---the
+residual $\rho$ and the verified gap $\gamma$---and because the quadratic gain
+is large where the certificate is usable: the Temple interval is $40$--$270$
+times narrower than the Weinstein interval on the smooth potentials, $2.0$--$2.8$
+times narrower on the finite well, and on the box both widths sit at the
+round-off floor, where the ratio has no meaning
+(\texttt{runs/certificates/temple\_gain.json}). A Goerisch step would improve
+the width by a further constant factor; it would not change which intervals are
+verifiable, which is the question this paper is about.
 
 For forward PDEs, a posteriori error estimates for physics-informed networks
 have begun to appear \citep{mishra2023}; they bound the error of a solution
@@ -201,7 +228,7 @@ remain the natural route to a fully rigorous two-dimensional count and to
 interval enclosures of the Rayleigh quotients themselves, at a modest
 constant-factor cost.
 
-\subsection{A reporting checklist}
+\subsection{A reporting checklist, and conclusions}
 
 The experiments suggest a short checklist for papers that report neural
 eigenpairs, each item of which would have changed the interpretation of at
@@ -237,8 +264,9 @@ enclosure, and the angle between the trial subspace and the true one is
 bounded, so that the structural obstacle of degeneracy becomes a certificate
 rather than a refusal.
 
-The experiments on six potentials in one and two dimensions give a concrete
-picture of what can and cannot be certified. All 39 filtered enclosures we
+The experiments on six potentials in one and two dimensions---and two more in
+three (Section~\ref{sec:3d})---give a concrete picture of what can and cannot be
+certified. All 39 filtered enclosures we
 report contain the discrete eigenvalue they refer to---18 from the main sweep
 and 21 from the leakage audit, the two-dimensional ones checked against a
 dense LAPACK solve rather than the ARPACK values that propose the

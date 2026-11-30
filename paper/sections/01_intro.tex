@@ -37,6 +37,16 @@ construction below depends on the network: the certificate is applied
 unchanged to ARPACK and LAPACK eigenvectors in Section~\ref{sec:results}, and
 the neural outputs are the case that motivates it.
 
+The same weakness is present where energies are reported without any network.
+Variational Monte Carlo quotes a statistical error from the variance of the
+local energy \citep{carleo2017}, which is a confidence statement about a
+sampled mean, not a bound on the eigenvalue; and a solver on a grid returns a
+number whose distance to the continuous eigenvalue is estimated by refining
+the grid, which is a consistency check rather than an enclosure. The gap the
+protocol fills is therefore not specific to machine learning: it is the gap
+between ``our estimate is stable'' and ``the eigenvalue lies in this
+interval''.
+
 The numerical analysis literature solved the corresponding problem for finite
 element and spectral methods long ago: eigenvalue enclosures follow from
 variational bounds (Weinstein, Kato--Temple, and the Lehmann--Goerisch method
@@ -62,66 +72,64 @@ something that can be run on a neural eigenpair and that verifies its own
 hypotheses. Specifically:
 
 \begin{enumerate}
-\item \textbf{A computable certificate} (Section~\ref{sec:cert}) that takes an
-  approximate eigenfunction $\psi$ on a grid and returns
-  (i) an interval $[a,b]$ that is \emph{verified} to contain exactly one
-  eigenvalue of the discrete Hamiltonian $\Hh$,
-  (ii) a two-sided enclosure of that eigenvalue from the Kato--Temple bound,
-  and (iii) an upper bound on the angle between $\psi$ and the exact discrete
-  eigenfunction from the Davis--Kahan theorem. The verification of (i) uses
-  Sturm sequences in one dimension and the Sylvester inertia of a no-pivot
-  sparse LU factorization in two; it never uses a reference eigenvalue.
-\item \textbf{Two numerical safeguards} that the verification needs in
-  floating point: an explicit check that the factorization performed no
-  pivoting, and a \emph{resolution floor} below which an interval is declared
-  unverifiable. The second is what makes the single-state protocol refuse a
-  degenerate state instead of certifying it with a spuriously narrow interval
-  (Section~\ref{sec:floor}).
+\item \textbf{A certificate whose hypothesis is a computation}
+  (Section~\ref{sec:cert}). Given an approximate eigenfunction $\psi$ sampled
+  on a grid, it returns a verified state index, a two-sided enclosure of the
+  corresponding eigenvalue of the discrete Hamiltonian $\Hh$, and an upper
+  bound on the angle between $\psi$ and the exact discrete eigenfunction. The
+  interval that the Temple and Davis--Kahan hypotheses require is not assumed
+  but constructed and counted: Sturm sequences in one dimension, the Sylvester
+  inertia of a no-pivot sparse LU in two and three. Two guards---an explicit
+  check that the factorization performed no pivoting, and a resolution floor
+  below which an interval is declared unverifiable
+  (Section~\ref{sec:floor})---make the certificate refuse a degenerate state
+  instead of certifying it with a spuriously narrow interval. The count cost is
+  measured from $1521$ to $59319$ unknowns (Section~\ref{sec:3d}).
 \item \textbf{A cluster certificate} (Section~\ref{sec:subspace}) for the case
-  the single-state certificate must refuse. At a degenerate level no
+  in which the single-state certificate must refuse. At a degenerate level no
   eigenfunction is defined by the problem, so we certify the invariant
-  subspace instead: the multiplicity is measured by the same verified count,
+  subspace: the multiplicity is \emph{measured} by the same verified count,
   each cluster eigenvalue is bracketed to within the residual of its Ritz
   pair, and a principal-angle bound (Theorem~\ref{thm:angle}) certifies the
-  subspace spanned by a set of network outputs without separating their Ritz
-  values. The construction also yields the failure modes that matter in
+  subspace spanned by several outputs without separating their Ritz values.
+  The construction also yields the failure modes that matter in
   practice---a subspace that missed a state is refused because its dimension
   does not match the count, and a set of independent training runs that
-  collapsed onto the same representative is either refused (when the only
-  second direction they contain is the difference of two nearly identical
-  outputs) or accepted with a bound orders of magnitude weaker than a genuine
-  pair's.
+  collapsed onto the same representative is either refused or accepted with a
+  bound orders of magnitude weaker than a genuine pair's.
 \item \textbf{A protocol} (Section~\ref{sec:protocol}) that uses the
-  certificate in four ways: to remove leakage from the training residual by
-  evaluating the energy at the Rayleigh quotient of the current iterate, to
-  select the truncation order of a Dirichlet spectral filter a posteriori
-  without any reference, and to carry the certified angle bound back to the
-  unfiltered network output through an elementary transport inequality, and
-  to decide which sets of independent outputs actually span a degenerate
-  level (Section~\ref{sec:deg-results}).
-\item \textbf{A directed-rounding count} (Section~\ref{sec:certified}): the
-  one-dimensional Sturm count, and the two-dimensional one for separable
-  potentials, are recomputed in interval arithmetic with outward rounding, so
-  that a verified count is a theorem about the stored matrix rather than a
-  guarded floating-point estimate. An unresolved pivot or an unresolved sum
-  is \emph{refused}, with its position, never rounded to an integer; bisection
-  on the certified count returns certified brackets for discrete eigenvalues
-  in one and two dimensions.
-\item \textbf{A variational bound on the continuous operator}
-  (Section~\ref{sec:variational}): any conforming trial function is a witness
-  that $\lambda_1(\mathcal H)$ does not exceed its Rayleigh quotient, and the
-  P1/Q1 interpolant of a sampled eigenfunction---including a network's---is
-  conforming, so the bound on $\mathcal H$ costs one quadrature and no
-  reference solution, no grid operator and no interpolation constant. The
-  matching lower bound needs a comparison principle; we obtain it for the
-  infinite well and the box and show it to fail for the finite well, whose
-  certified discrete energy can lie above the continuous one.
-\item \textbf{An empirical audit} (Section~\ref{sec:results}) on six
-  potentials in one and two dimensions, three seeds each, including a
-  degeneracy experiment, a controlled splitting that locates the boundary
-  between state and subspace certification, a leakage comparison, and a
-  separation of network error from discretization error.
+  certificate to remove leakage from the training residual by evaluating the
+  energy at the Rayleigh quotient of the current iterate, to select the
+  truncation order of a Dirichlet spectral filter without any reference, to
+  carry the certified angle bound back to the unfiltered network output
+  through an elementary transport inequality, and to decide which sets of
+  independent outputs actually span a degenerate level.
+\item \textbf{An audit} (Section~\ref{sec:results}) on six potentials in one
+  and two dimensions, three seeds each, plus two in three dimensions: a
+  leakage comparison, a multi-state chain, a degeneracy experiment, a
+  controlled splitting that locates the boundary between state and subspace
+  certification, the tunnel splitting of a double well, and a comparison with a
+  verified eigensolver and with a classical solve. Every number is regenerated from stored records, and the
+  ratio of certified width to true error---the efficiency index of the
+  a posteriori literature---is reported rather than hidden: $5$--$40$ on
+  smooth potentials and $10^{3}$ on the finite well, where the bound is
+  correct and uninformative.
 \end{enumerate}
+
+Two further pieces are extensions rather than the core of the protocol. The
+counting of Section~\ref{sec:certified} is re-derived in directed rounding for
+the one-dimensional Sturm count and for the two-dimensional one when the
+potential is separable, so that the count is a theorem about the stored matrix;
+Section~\ref{sec:perturbation} adds a third case, a non-separable potential
+whose remainder is smaller than the local gap, where Weyl's inequality gives
+the same conclusion without factorizing the matrix. The remaining case---a
+remainder of the order of the gap---is still a guarded floating-point count,
+and we report where the interval route refuses rather than route around it. The bridge to the continuous operator
+(Section~\ref{sec:variational}) is one-sided: any conforming trial function
+bounds $\lambda_1(\mathcal H)$ from above, so the P1/Q1 interpolant of a
+sampled eigenfunction costs one quadrature and no interpolation constant, while
+the matching lower bound needs a comparison principle that we obtain for the
+infinite well and the box and show to fail for the finite well.
 
 We state clearly what is \emph{not} claimed. We do not propose new spectral
 inequalities: Weinstein's, Temple's and Davis--Kahan's bounds are classical,
@@ -148,3 +156,13 @@ exact sine mode and the two certificates coincide at the round-off floor.
 The intended use is to answer, for a network that has already been trained,
 the question "how wrong can this be?", and to make that answer an auditable
 number in a table.
+
+The paper is organised so that each claim can be checked where it is made.
+Section~\ref{sec:cert} constructs the certificate and
+Section~\ref{sec:subspace} extends it to clusters;
+Section~\ref{sec:protocol} turns it into a procedure for a trained network;
+Section~\ref{sec:certified} contains the part that is rigorous in interval
+arithmetic, and the one-sided bridge to the continuous operator;
+Section~\ref{sec:results} is the evidence, including the comparison with a
+verified eigensolver and the three-dimensional runs;
+Section~\ref{sec:discussion} states the limits and the relation to prior work.

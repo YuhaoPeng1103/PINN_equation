@@ -1,0 +1,210 @@
+{
+ "n_runs": 18,
+ "gain_median": 53.43531686818578,
+ "gain_range": [
+  0.19249559890417986,
+  273.40315432793454
+ ],
+ "by_potential": {
+  "anharmonic2d": {
+   "n": 3,
+   "median": 41.46357911101844,
+   "min": 39.56074454798615,
+   "max": 53.43531686818578
+  },
+  "finite_well": {
+   "n": 3,
+   "median": 2.152242839478166,
+   "min": 2.034501093044965,
+   "max": 2.83982699323946
+  },
+  "harmonic": {
+   "n": 3,
+   "median": 257.0457921363609,
+   "min": 46.46366620923232,
+   "max": 273.40315432793454
+  },
+  "harmonic2d": {
+   "n": 3,
+   "median": 135.3486784149722,
+   "min": 131.1185700221524,
+   "max": 203.7386772572303
+  },
+  "infinite_well": {
+   "n": 3,
+   "median": 151.6001679029962,
+   "min": 147.46976305708588,
+   "max": 152.96104689580307
+  },
+  "well2d": {
+   "n": 3,
+   "median": 0.19712948399271246,
+   "min": 0.19249559890417986,
+   "max": 0.20337826607227488
+  }
+ },
+ "runs": [
+  {
+   "run": "runs__seeds__certs5_rayleigh__finite_well_0__seed0.npz",
+   "potential": "finite_well",
+   "residual": 0.5313002475578285,
+   "gap": 1.0001283372734986,
+   "temple_width": 0.3741778980357964,
+   "weinstein_width": 1.062600495115657,
+   "gain": 2.83982699323946
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__finite_well_0__seed1.npz",
+   "potential": "finite_well",
+   "residual": 0.7419284710804895,
+   "gap": 1.0007709781942797,
+   "temple_width": 0.7293468394947595,
+   "weinstein_width": 1.483856942160979,
+   "gain": 2.034501093044965
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__finite_well_0__seed2.npz",
+   "potential": "finite_well",
+   "residual": 0.7012967089728167,
+   "gap": 1.0006790418007416,
+   "temple_width": 0.6516892017100204,
+   "weinstein_width": 1.4025934179456334,
+   "gain": 2.152242839478166
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__harmonic_0__seed0.npz",
+   "potential": "harmonic",
+   "residual": 0.0038903483912045987,
+   "gap": 0.9999938925309672,
+   "temple_width": 3.026969131741941e-05,
+   "weinstein_width": 0.0077806967824091975,
+   "gain": 257.0457921363609
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__harmonic_0__seed1.npz",
+   "potential": "harmonic",
+   "residual": 0.003657593774472624,
+   "gap": 0.9999906116880215,
+   "temple_width": 2.6756046640818987e-05,
+   "weinstein_width": 0.007315187548945248,
+   "gain": 273.40315432793454
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__harmonic_0__seed2.npz",
+   "potential": "harmonic",
+   "residual": 0.02152214458418108,
+   "gap": 0.9999218213135957,
+   "temple_width": 0.0009264075067715871,
+   "weinstein_width": 0.04304428916836216,
+   "gain": 46.46366620923232
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__infinite_well_0__seed0.npz",
+   "potential": "infinite_well",
+   "residual": 7.277218859026827e-10,
+   "gap": 1.0000000001251435,
+   "temple_width": 9.869438599707792e-12,
+   "weinstein_width": 1.4554437718053655e-09,
+   "gain": 147.46976305708588
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__infinite_well_0__seed1.npz",
+   "potential": "infinite_well",
+   "residual": 7.481042744120065e-10,
+   "gap": 1.0000000001253646,
+   "temple_width": 9.869438599707792e-12,
+   "weinstein_width": 1.496208548824013e-09,
+   "gain": 151.6001679029962
+  },
+  {
+   "run": "runs__seeds__certs5_rayleigh__infinite_well_0__seed2.npz",
+   "potential": "infinite_well",
+   "residual": 7.548198302425762e-10,
+   "gap": 1.0000000001252562,
+   "temple_width": 9.869438599707792e-12,
+   "weinstein_width": 1.5096396604851525e-09,
+   "gain": 152.96104689580307
+  },
+  {
+   "run": "runs__seeds2d__anharmonic2d__seed0.npz",
+   "potential": "anharmonic2d",
+   "residual": 0.020686984635938502,
+   "gap": 1.0501255701184231,
+   "temple_width": 0.0007742813498035073,
+   "weinstein_width": 0.041373969271877004,
+   "gain": 53.43531686818578
+  },
+  {
+   "run": "runs__seeds2d__anharmonic2d__seed1.npz",
+   "potential": "anharmonic2d",
+   "residual": 0.026659874878061002,
+   "gap": 1.0501089609828058,
+   "temple_width": 0.0012859418048152271,
+   "weinstein_width": 0.053319749756122005,
+   "gain": 41.46357911101844
+  },
+  {
+   "run": "runs__seeds2d__anharmonic2d__seed2.npz",
+   "potential": "anharmonic2d",
+   "residual": 0.02794216934434359,
+   "gap": 1.050101293162741,
+   "temple_width": 0.001412621004159842,
+   "weinstein_width": 0.05588433868868718,
+   "gain": 39.56074454798615
+  },
+  {
+   "run": "runs__seeds2d__harmonic2d__seed0.npz",
+   "potential": "harmonic2d",
+   "residual": 0.004673100663660954,
+   "gap": 0.9044852437600356,
+   "temple_width": 4.587347602891256e-05,
+   "weinstein_width": 0.009346201327321908,
+   "gain": 203.7386772572303
+  },
+  {
+   "run": "runs__seeds2d__harmonic2d__seed1.npz",
+   "potential": "harmonic2d",
+   "residual": 0.00703435848130876,
+   "gap": 0.9044828958599808,
+   "temple_width": 0.00010394425071136304,
+   "weinstein_width": 0.01406871696261752,
+   "gain": 135.3486784149722
+  },
+  {
+   "run": "runs__seeds2d__harmonic2d__seed2.npz",
+   "potential": "harmonic2d",
+   "residual": 0.0072612986442596415,
+   "gap": 0.9044826077242071,
+   "temple_width": 0.00011075927144466036,
+   "weinstein_width": 0.014522597288519283,
+   "gain": 131.1185700221524
+  },
+  {
+   "run": "runs__seeds2d__well2d__seed0.npz",
+   "potential": "well2d",
+   "residual": 1.9452071661510176e-12,
+   "gap": 13.315406443736645,
+   "temple_width": 1.9735324485736783e-11,
+   "weinstein_width": 3.890414332302035e-12,
+   "gain": 0.19712948399271246
+  },
+  {
+   "run": "runs__seeds2d__well2d__seed1.npz",
+   "potential": "well2d",
+   "residual": 1.8994815532251138e-12,
+   "gap": 13.315406443736592,
+   "temple_width": 1.9735324485736783e-11,
+   "weinstein_width": 3.7989631064502276e-12,
+   "gain": 0.19249559890417986
+  },
+  {
+   "run": "runs__seeds2d__well2d__seed2.npz",
+   "potential": "well2d",
+   "residual": 2.0068680371414285e-12,
+   "gap": 13.315406443736638,
+   "temple_width": 1.9735324485736783e-11,
+   "weinstein_width": 4.013736074282857e-12,
+   "gain": 0.20337826607227488
+  }
+ ]
+}

@@ -695,3 +695,54 @@ python scripts/exp3_data_assimilation.py --n-obs 0 16 64
 # 结构
 python scripts/tree.py
 ```
+
+---
+
+## 2026-11-30：三维 + 计数代价（投稿前最后一轮）
+
+**做了什么**
+
+| 产物 | 内容 |
+|---|---|
+| `src/nnschrodinger/solver/certify3d.py` | 三维证书：七点差分、`Grid3D`、惯性计数、Temple/Davis–Kahan 界 |
+| `tests/test_certify3d.py` | 5 项（计数 vs 稠密、RCM 不改变计数、算子一致性、精确向量包含、Rayleigh 自洽） |
+| `scripts/scaling_study.py` | 2D 41–121 / 3D 15–41 的计数耗时与填充；RCM vs NATURAL；两个三维证书 |
+| `scripts/exp10_training_3d.py` | 21³ 训练（64×3、8000 epoch、134 s）+ 三方向 DST 滤波扫描 |
+| `scripts/summarize_training3d.py` | 补独立参考（Kronecker 和）与包含性，写 `runs/training3d/*/summary.json` |
+| `scripts/temple_gain.py` | Temple 相对 Weinstein 的收紧倍数（18 个主扫描 run） |
+| `src/nnschrodinger/solver/perturbation_count.py` | **Weyl 计数**：余项小于谱隙时，一般 2D/3D 的计数是定理（不分解矩阵） |
+| `tests/test_perturbation_count.py` | 4 项（零扰动退化、小扰动正确、大扰动拒绝、三维一致） |
+| `scripts/perturbation_count_study.py` | 阈值 λ≤0.35、2D 401²/3D 41³ 的代价；`runs/perturbation/summary.json` |
+| `scripts/exp11_double_well.py` | 双势阱隧道劈裂：3.4 个量级认证到 4e-11，越过分辨率拒绝；`runs/double_well/summary.json` |
+
+**关键事实**
+
+- 三维用 NATURAL 排序填充按 O(n^{7/3}) 长；分解前做**对称** RCM 置换，
+  `PAPᵀ` 与 `A` 合同 → 惯性不变 → 计数不变。25³：1.24e7 → 7.2e6 个非零元，
+  5.0 s → 2.1 s。护栏改为"置换后的矩阵上库函数不做主元交换"。
+- 一次计数：2D 23 ms@1521 → 789 ms@14161；3D 0.05 s@2197 → 97 s@59319。
+- 三维证书：15.0 s@31³（求解 3.9 s）、0.9 s@21³（求解 0.3 s）。
+- 21³ 训练网络：原始 η=1.492827（λ_h=1.492798），宽度 7.0e-4；滤波 K=7 后
+  3.8e-4，效率 22。**这是第一个被认证的三维训练本征对。**
+- Weyl 计数把"核心主张在 2D/3D 未验证"这条最锋利的意见部分堵上：可分、
+  余项<谱隙（定理）、其余（护栏浮点）三种情形写清楚，阈值实测 λ=0.35（拒绝 0.40）。
+  代价与分解无关：2D 401²（159201 未知量）1.2 s，LU 在 321² 已要 31 s；
+  3D 31³ 0.24 s vs 11 s。
+- 双势阱隧道劈裂（§5.5）：κ=1…50 认证、区间宽 5e-12–4e-11，κ=60 起因落到
+  计数分辨率以下而拒绝。参考值用两个 Rayleigh 商之差，不用 LAPACK 本征值之差。
+- 结构：6 节正文的编号小节从 **36 → 22**（合并同题、降级为 `\paragraph`），
+  修掉三处因合并失效的"上一小节"指代，删掉 §4 末尾一段过时总结。
+- 测试 146 → **155**；`paper/main.pdf` 55 → **60 页**（新增 §4.2、§5.3 的一部分、
+  §5.4），0 error、0 overfull、0 undefined。
+- JCP 无正式页数上限（Guide for Authors: "does not impose a formal page limit"），
+  只有 short note ≤4 页；风险在可读性，不在页数。
+
+**没有做、别以为是漏了**
+
+- 一般 2D/3D 计数仍是浮点惯性 + 护栏（区间 LDL 在三维不可行）。
+- 库仑中心试过：`[-3,3]^3` 把尾部截断，离散基态 −0.133 vs 自由空间 −0.275，
+  需要 L≈20 才装得下，三维负担不起，所以论文不声称处理奇点。
+- 页数没有压到 42：正文密度 2000–2700 字符/页、无浮动空页，只能删整节。
+
+**评审批次**：`jcp_submission_audit/` 下有 `EDITOR_ASSESSMENT.md`（含概率）、
+`REVISION_LOG.md`、`gpt_review_packet_round2.md`（可直接粘给外部模型复审）。

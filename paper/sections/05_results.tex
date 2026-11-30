@@ -13,7 +13,12 @@ use $V=\tfrac12(x^2+y^2)$ on $[-3,3]^2$, the box $[0,1]^2$, and the
 non-separable potential $V=\tfrac12(x^2+y^2)+\tfrac12x^2y^2$ on $[-3,3]^2$,
 for which no closed form is used at all: the certificate does not need one and
 neither does the reference, which is the dense LAPACK solve described under
-\emph{References} below.
+\emph{References} below. In three dimensions we use $V=\tfrac12 r^2$ on
+$[-3,3]^3$ at $n=31$ and $V=\tfrac12 r^2+\tfrac12x^2y^2$ at $n=21$, certified
+from exact ARPACK eigenvectors, plus one trained network at $n=21$
+(Section~\ref{sec:3d}). The tunnelling experiment of
+Section~\ref{sec:tunneling} adds the double well $V=\kappa(x^2-1)^2$ on
+$[-3,3]$.
 
 \paragraph{Networks and training} One-dimensional runs use an MLP of width
 64 and depth 3 with Fourier features, $10^4$ epochs of Adam, and a grid of
@@ -34,7 +39,7 @@ reference to all ten printed digits and is never the reference itself. The
 reference is used for validation only; it is never an input to the
 certificate.
 
-\subsection{One-dimensional ground states}
+\subsection{The one-dimensional runs: accuracy and leakage}
 \label{sec:1d}
 
 Table~\ref{tab:1d} summarises the nine ground-state runs with the
@@ -89,7 +94,7 @@ itself a quantity that must be reported.
 
 \medskip
 
-oindent\emph{What the filter does.} 
+\noindent\emph{What the filter does.}
 Figure~\ref{fig:filter} shows the certified width as a function of the
 truncation order $K$ for one run per potential. The harmonic curve has the
 shape of a bias--variance trade-off: at $K=8$ the truncation discards
@@ -111,7 +116,7 @@ being certified is not a different function in any
 meaningful sense; what is removed is a high-frequency tail that carries most
 of the residual and almost none of the energy.
 
-\subsection{Leakage audit}
+\paragraph{Leakage audit}
 \label{sec:leak-results}
 
 Table~\ref{tab:leakage} compares four training variants that differ only in
@@ -161,7 +166,7 @@ measurement scale: the audit becomes a controlled experiment, and the
 statement ``method A is better than B'' can be checked against a certified
 width rather than against a reference the method may have seen.
 
-\subsection{Multiple states}
+\subsection{Multiple states, and the tunnel splitting}
 \label{sec:multistate}
 
 Reaching excited states requires an extra mechanism, because the residual
@@ -197,7 +202,54 @@ the wrong eigenfunction. This is the precise sense in which the state index is
 part of the certificate: a valid enclosure is a statement about \emph{some}
 eigenvalue, not about the one the user wanted.
 
-\subsection{Two dimensions}
+\paragraph{A physical near-degeneracy: the tunnel splitting}
+\label{sec:tunneling}
+
+Everything above certifies an energy. A quantity that stresses the protocol
+harder is the splitting between the two lowest states of a symmetric double
+well, $V=\kappa(x^2-1)^2$, whose $\Delta=\lambda_1-\lambda_0$ falls
+exponentially in $\sqrt{\kappa}$ and is the tunnelling rate of the
+corresponding two-state system---ammonia inversion, proton transfer. Two
+things make it a good test: each level is $O(1)$ and easy, while the
+\emph{difference} is what the physics asks for; and the single-state
+certificate needs an interval that isolates each level, so it has to resolve
+$\Delta$ itself.
+
+\begin{table}[t]
+\centering
+\small
+\input{tables/tab_double_well}
+\caption{Tunnel splitting of $V=\kappa(x^2-1)^2$ on $[-3,3]$, $n=2001$. $\Delta$
+is the difference of the Rayleigh quotients of the two returned vectors;
+``bracket width'' is the width of the interval that contains $\Delta$, obtained
+by subtracting the two certified energy enclosures. The last two rows are
+refused because $\Delta$ falls below the resolution of the Sturm count.}
+\label{tab:tunneling}
+\end{table}
+
+Table~\ref{tab:tunneling} reports the sweep. From $\kappa=1$ to $\kappa=50$ the
+protocol certifies both states and therefore their difference, with a bracket
+of width $5\times10^{-12}$ to $4\times10^{-11}$ around a splitting that falls
+from $0.79$ to $3.0\times10^{-4}$---three and a half orders of magnitude, the
+reference inside the bracket in every case. At $\kappa=60$ the splitting
+($9.8\times10^{-5}$) falls below the resolution of the count
+($1.15\times10^{-4}=10^{-9}\max_i|1/h^2+V_i|$) and the protocol refuses with
+that reason; at $\kappa=80$ ($1.3\times10^{-5}$) it refuses for the same one.
+The boundary is the one located in Section~\ref{sec:deg-results} with an
+artificial anisotropy applied to the box, now reached through a physical
+parameter.
+
+Two remarks on what the numbers mean. First, the width does not follow
+$\Delta$: it is $O(\rho^2/\gamma)$ with $\gamma$ the gap to the next level, so
+at $\kappa=50$ the certificate pins a difference of two $O(1)$ energies to
+$4\times10^{-11}$ while the difference itself is $3\times10^{-4}$. Second, the
+comparison is against the difference of the \emph{Rayleigh quotients} of the
+two vectors, not against the difference of the LAPACK eigenvalues: the latter
+carries an absolute error of order $\varepsilon\|\Hh\|\approx2\times10^{-11}$,
+which is larger than the bracket it would be used to check. The same care is
+what Section~\ref{sec:setup} applies to the one-dimensional reference.
+
+\subsection{Two and three dimensions, and why not a solver}
 \label{sec:2d}
 
 The two-dimensional extension replaces the Sturm count by the Sylvester
@@ -265,8 +317,7 @@ turned into an error statement without a certificate.
 normalised to its own maximum. Bottom: the pointwise difference
 $|\psi_{\mathrm{net}}-\psi_{\mathrm{ref}}|$, again normalised per panel, so the
 panels show the \emph{shape} of the error and not its size---the size is the
-enclosure width of Table~
-ef{tab:2d}. Both fields are $L^2$-normalised on the
+enclosure width of Table~\ref{tab:2d}. Both fields are $L^2$-normalised on the
 grid before the subtraction. The reference is the ground eigenvector of the
 \emph{same} $\Hh$ on the same grid and enters no error estimate. The error is
 structured, not uniform: a nodal-line pattern for the box, a compact central
@@ -274,7 +325,97 @@ blob for the harmonic and anharmonic wells.}
 \label{fig:heatmaps}
 \end{figure}
 
-\subsection{Why not hand the matrix to a verified eigensolver?}
+\paragraph{Three dimensions, and what a count costs}
+\label{sec:3d}
+
+The certificate is dimension-agnostic; the count is not. In three dimensions
+$|I|=(n-2)^3$ and the bandwidth of $\Hh-\sigma I$ is $(n-2)^2$, so the
+NATURAL ordering of Section~\ref{sec:counting} produces a fill that grows
+faster than the problem: at $25^3$ ($12167$ unknowns) the no-pivot
+factorization already carries $1.24\times10^{7}$ nonzeros.
+
+We therefore pre-permute. For any permutation matrix $P$ the matrix
+$PAP^{\!\top}$ is congruent to $A$, so by Sylvester's law it has the same
+inertia, and hence the same $N(\sigma)$; a symmetric reverse Cuthill--McKee
+ordering of $A=\Hh-\sigma I$ therefore changes the cost and not the count. At
+$25^3$ it reduces the fill from $1.24\times10^{7}$ to $7.2\times10^{6}$
+nonzeros and the factorization from $5.0$\,s to $2.1$\,s. The guard of
+Section~\ref{sec:counting} is applied to the factorization the library returns
+\emph{after} the pre-permutation---we still require that it performed no
+pivoting of its own---so the check keeps its meaning.
+
+\begin{table}[t]
+\centering
+\small
+\input{tables/tab_scaling}
+\caption{Cost of one verified count on one core, with the fill of the no-pivot
+factorization. The fill is deterministic; the times are medians of three runs
+(n=41: one run) and vary by up to a factor $3$ between runs on the same
+machine, and they are about three times larger than the timings of
+Section~\ref{sec:counting}, which were taken on another machine; read them as
+orders of magnitude, and the ratio of certificate to solve as the stable
+quantity. The two-dimensional entries use the NATURAL ordering of
+Section~\ref{sec:counting}, the three-dimensional ones the symmetric
+permutation described in the text.}
+\label{tab:scaling}
+\end{table}
+
+Table~\ref{tab:scaling} reports the measurement. One count takes $50$\,ms at
+$2197$ unknowns, $12$\,s at $24389$ and $97$\,s at $59319$, a log--log slope
+of $2.3$ against $1.5$ in two dimensions; the fill grows from
+$4.3\times10^{5}$ to $1.0\times10^{8}$ over the same range. A count at the
+largest grid therefore costs about two thousand counts at the smallest.
+
+\begin{table}[t]
+\centering
+\small
+\input{tables/tab_3d}
+\caption{Three-dimensional certificates, $[-3,3]^3$. The separable reference is
+the Kronecker sum of three one-dimensional discrete eigenvalues; the
+anharmonic reference is the dense LAPACK spectrum of the same
+$6859\times6859$ matrix. ``Width (perturbed)'' is the certificate applied to
+the same vector after a smooth perturbation of relative size $10^{-3}$, and
+``width/error'' is the certified width divided by the true error of that
+perturbed input.}
+\label{tab:3d}
+\end{table}
+
+Table~\ref{tab:3d} applies the certificate in three dimensions. Both enclosures
+contain the independently computed eigenvalue---the energies agree with it to
+$3\times10^{-14}$ and $8\times10^{-14}$---and, as on the box in two dimensions,
+the width of an exact-input certificate sits at the round-off floor; that is a
+validation of the mechanism, not a precision claim. To calibrate the width we
+perturb the same vector by a smooth field of relative size $10^{-3}$: the
+certificate then returns $4.7\times10^{-6}$ and $9.4\times10^{-6}$ against true
+errors of $5.1\times10^{-7}$ and $8.0\times10^{-7}$, an efficiency of $9$ and
+$12$, inside the range $5$--$26$ measured in two dimensions
+(Section~\ref{sec:tightness}). The dimension costs time, not tightness.
+
+The two runs of Table~\ref{tab:3d} certify exact ARPACK eigenvectors. To check
+that the dimension does not silently require a solver, we also trained a
+network on the same $21^3$ grid: width $64$, depth $3$, $8000$ Adam epochs of
+the loss \eqref{eq:loss} with the trilinear mask that imposes the Dirichlet
+condition exactly, $134$\,s on one core. The raw output is certifiable as it
+stands---residual $1.8\times10^{-2}$, width $7.0\times10^{-4}$, angle
+$0.020$\,rad, state index $0$---and filtering at $K=7$, a relative $L^2$
+change of $1.2\times10^{-3}$, halves the width to $3.8\times10^{-4}$. Against
+the independently computed $\lambda_h=1.4927978$ (the Kronecker sum of the
+three one-dimensional spectra) the raw energy is wrong by
+$2.9\times10^{-5}$ and the filtered one by $1.7\times10^{-5}$, so the
+efficiency is $22$: the loose end of the two-dimensional range, but inside it.
+Training cost $134$\,s, the certificate $0.9$\,s.
+
+The boundary of the method is then visible in the same units. A certificate
+takes $15$\,s at $n=31$ and $0.9$\,s at $n=21$, against $3.9$\,s and
+$0.3$\,s for the shift-invert solve of the same matrix---a factor $3.8$ and
+$3.1$, better than the factor of ten quoted for two dimensions in
+Section~\ref{sec:why}, because in three dimensions the solve fills in as badly
+as the count does. But at $n=41$ one count already costs $97$\,s and
+$10^{8}$ nonzeros, so the certified object stops at a few tens of thousands of
+unknowns: beyond that the count would have to become matrix-free, which this
+paper does not do.
+
+\paragraph{Why not hand the matrix to a verified eigensolver?}
 \label{sec:compare}
 
 The first question a referee asks about a protocol is why the assembled $\Hh$
@@ -522,7 +663,7 @@ assumed.
 \label{sec:tightness}
 
 
-oindent\emph{The discretization gap.} \label{sec:discretization}
+\noindent\emph{The discretization gap.} \label{sec:discretization}
 
 Because the certificate refers to $\Hh$, its width bounds the error against
 the discrete eigenvalue only; the distance to the continuous eigenvalue is a

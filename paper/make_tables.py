@@ -436,6 +436,116 @@ def table_compare() -> None:
     _write("tab_compare.tex", lines + [r"\bottomrule", r"\end{tabular}"])
 
 
+def table_scaling() -> None:
+    """一次惯性计数的耗时随网格的变化（2D 41--121，3D 15--41）。"""
+    data = _load("runs", "scaling", "summary.json")
+    lines = [
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{@{}lrrr@{}}",
+        r"\toprule",
+        r"dimension & $n$ & $|I|$ & one count (s) \\",
+        r"\midrule",
+    ]
+    for row in data["count_2d"]:
+        t = row["seconds"]
+        cell = f"{t*1e3:.0f}\,ms" if t < 1 else f"{t:.2f}"
+        lines.append(f"2D & {row['n']} & {row['unknowns']} & {cell} \\\\")
+    lines.append(r"\midrule")
+    for row in data["count_3d"]:
+        lines.append(
+            f"3D & {row['n']} & {row['unknowns']} & {row['seconds']:.2f} \\\\"
+        )
+    lines.append(r"\bottomrule")
+    lines.append(r"\end{tabular}")
+    _write("tab_scaling.tex", lines)
+
+
+def table_3d() -> None:
+    """三维证书：精确 ARPACK 输入与 1e-3 扰动输入。"""
+    data = _load("runs", "scaling", "summary.json")
+    lines = [
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{@{}lrrrrrr@{}}",
+        r"\toprule",
+        r"potential & $n$ & width (perturbed) & $|\eta-\lambda_h|$ & "
+        r"width/error & cert. (s) & solve (s) \\",
+        r"\midrule",
+    ]
+    for c in data["certificates"]:
+        name = {"harmonic": "Harmonic", "anharmonic": "Anharmonic"}[c["potential"]]
+        p = c["perturbed"]
+        width_p = _sci(p["width"]) if p["width"] else "refused"
+        err = _sci(p["abs_error"]) if p["abs_error"] else "--"
+        ratio = f"{p['width_over_error']:.0f}" if p["width_over_error"] else "--"
+        lines.append(
+            f"{name} & {c['n']} & {width_p} & {err} & {ratio} & "
+            f"{c['certificate_seconds']:.1f} & {c['solve_seconds']:.1f} \\\\"
+        )
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    _write("tab_3d.tex", lines)
+
+
+def table_perturbation() -> None:
+    """Weyl 计数：左表是适用阈值，右表是同一网格族上的代价。"""
+    data = _load("runs", "perturbation", "summary.json")
+
+    left = [
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{@{}rrrr@{}}",
+        r"\toprule",
+        r"$\lambda$ & $\|W\|_2$ & gap & count \\",
+        r"\midrule",
+    ]
+    for r in data["threshold_2d"]["rows"]:
+        count = f"{r['count']}" if r["certified"] else "refused"
+        left.append(
+            f"{r['lambda']:.2f} & {r['perturbation_norm']:.3f} & "
+            f"{0 if r['gap'] is None else r['gap']:.3f} & {count} \\\\"
+        )
+    left += [r"\bottomrule", r"\end{tabular}"]
+    _write("tab_perturb_threshold.tex", left)
+
+    right = [
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{@{}rrrr@{}}",
+        r"\toprule",
+        r"$n$ & $|I|$ & count (s) & factorize (s) \\",
+        r"\midrule",
+    ]
+    for r in data["scaling_2d"]:
+        lu = f"{r['lu_seconds']:.2f}" if "lu_seconds" in r else "---"
+        right.append(f"{r['n']} & {r['unknowns']} & {r['kron_seconds']:.2f} & {lu} \\\\")
+    right += [r"\bottomrule", r"\end{tabular}"]
+    _write("tab_perturb_cost.tex", right)
+
+
+def table_double_well() -> None:
+    """双势阱：隧道劈裂的严格区间。"""
+    data = _load("runs", "double_well", "summary.json")
+    lines = [
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{@{}rrrr@{}}",
+        r"\toprule",
+        r"$\kappa$ & $\Delta$ & bracket width & outcome \\\\",
+        r"\midrule",
+    ]
+    for r in data["rows"]:
+        delta = _sci(r["splitting_reference"])
+        if "splitting_width" in r:
+            lines.append(
+                f"{r['kappa']:.0f} & {delta} & {_sci(r['splitting_width'])} & certified \\\\"
+            )
+        else:
+            lines.append(f"{r['kappa']:.0f} & {delta} & -- & refused \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    _write("tab_double_well.tex", lines)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     table_1d()
@@ -448,6 +558,10 @@ def main() -> int:
     table_discretization()
     table_continuous()
     table_compare()
+    table_scaling()
+    table_3d()
+    table_perturbation()
+    table_double_well()
     for p in sorted(OUT.glob("*.tex")):
         print("wrote", p.relative_to(ROOT))
     return 0

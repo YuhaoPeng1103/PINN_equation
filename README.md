@@ -24,7 +24,7 @@ operator.
 
 ```bash
 pip install -r requirements.txt
-python tests/run_tests.py          # 146 tests
+python tests/run_tests.py          # 155 tests
 python examples/certify_demo.py    # one certificate in ~4 s (NumPy/SciPy only)
 ```
 
@@ -82,7 +82,7 @@ python -m nnschrodinger.physics.verify
 
 # (2) unit tests (pytest if available, otherwise the bundled runner)
 python tests/run_tests.py
-# prints: 146 passed, 0 failed, 0 skipped
+# prints: 155 passed, 0 failed, 0 skipped
 
 # (3) smallest example of the certificate API (no torch, no training)
 python examples/certify_demo.py
@@ -110,6 +110,12 @@ python scripts/classical_baseline.py
 # two dimensions (experiment 6): seed sweep -> filtering + certificate summary
 python scripts/run_seed_sweep_2d.py --jobs 2
 python scripts/filter_certificates2d.py
+
+# three dimensions: counting cost, certificates, and one trained network
+python scripts/scaling_study.py       # one count 2D 41-121, 3D 15-41; 3D certificates
+python scripts/exp10_training_3d.py   # trained 3D eigenpair, 21^3, 8000 epochs (~2 min)
+python scripts/summarize_training3d.py runs/training3d/harmonic_n21_seed0
+
 # 2D degeneracy: state-level refusal / subspace certificate / discretization gap
 python scripts/exp7_degeneracy_2d.py
 python scripts/exp8_subspace_certificate.py
@@ -241,7 +247,7 @@ src/nnschrodinger/
 └── solver/     sampling / networks / losses / training / evaluation
 scripts/        experiment entry points + certificates / filtering / seed
                 sweeps / aggregation / classical baseline
-tests/          146 unit tests (including the subspace certificate)
+tests/          155 unit tests (including the subspace, 3-D and Weyl counts)
 docs/           project narrative, structure, literature, experiments,
                 engineering log
 runs/           run evidence
@@ -262,7 +268,7 @@ The complete map is in **[docs/structure.md](docs/structure.md)**.
 | [docs/results.md](docs/results.md) | ★ measured results and their reading (Chinese) |
 | [HANDOFF.md](HANDOFF.md) | ★★ handover notes, sufficient to continue on another machine (Chinese) |
 | [paper/README.md](paper/README.md) | how the manuscript is built and regenerated |
-| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (full length article for *J. Comput. Phys.*, 55 pages, 29 references, 146 tests) |
+| [paper/main.pdf](paper/main.pdf) | ★★ the manuscript (full length article for *J. Comput. Phys.*, 60 pages, 31 references, 155 tests) |
 
 ## The manuscript
 

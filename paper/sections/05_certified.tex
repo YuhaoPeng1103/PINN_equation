@@ -12,7 +12,7 @@ variational bound on the continuous eigenvalue, which removes half of the
 second---the upper side---for every potential and needs no reference solution
 and no interpolation constant.
 
-\subsection{Directed rounding}
+\paragraph{Why directed rounding}
 
 An interval $[a,b]$ represents every real in it; an operation returns
 $\{x\circ y : x\in[a,b],\,y\in[c,d]\}$ rounded outward. The implementation is
@@ -31,7 +31,7 @@ taken as an exact real number. A certified count is therefore a theorem about
 matrix a reader would write down from \eqref{eq:Hh} is a modelling question
 (rounding of $h^{-2}$, of the potential samples), not a counting question.
 
-\subsection{One dimension: pivots rather than determinants}
+\subsection{One and two dimensions: pivots, and a Kronecker sum}
 
 For a symmetric tridiagonal $T=\Hh-\sigma I$ with diagonal $a_k$ and
 off-diagonal $b_k$, the number of eigenvalues below $\sigma$ is the number of
@@ -78,7 +78,7 @@ potentials as well; only the anharmonic potential's
 $\lambda_h$ is a sparse-factorization eigenvalue rather than a certified
 bracket.
 
-\subsection{Two dimensions: a Kronecker sum, and why not elimination}
+\paragraph{Two dimensions: a Kronecker sum, and why not elimination}
 
 The obvious two-dimensional analogue is a banded $LDL^\top$ in intervals. It
 does not work, and the failure is quantitative rather than a matter of
@@ -102,7 +102,7 @@ $\spec(\Hh)=\{\mu_i+\nu_j\}$ and
   N(\sigma) = \#\{(i,j): \mu_i+\nu_j < \sigma\}.
 \end{equation}
 Each one-dimensional eigenvalue is bracketed by the certified count of the
-previous subsection, and the two-dimensional count is a comparison of sums. A pair whose sum interval straddles $\sigma$ makes the count refuse. That
+preceding paragraph, and the two-dimensional count is a comparison of sums. A pair whose sum interval straddles $\sigma$ makes the count refuse. That
 is not a property of degenerate levels as such---any $\sigma$ inside the
 certified bracket of a pair refuses---but in the cluster protocol the scan
 places $\sigma$ on a level, and for the box, whose spectrum has
@@ -118,7 +118,79 @@ $3.7\times10^{-10}$--$2.5\times10^{-9}$ for the box between $41$ and $101$
 points per side---which is where the two-dimensional $\lambda_h$ of
 Table~\ref{tab:continuous} comes from.
 
-\subsection{A variational bound for the continuous operator}
+\subsection{A certified count for a non-separable potential}
+\label{sec:perturbation}
+
+The count is a theorem in one dimension, and in two when the potential
+separates; the general case ends in a refusal.
+There is a third case in which it is a theorem, and it covers the weakly
+non-separable potentials for which perturbation theory is the usual tool.
+
+Write $\Hh=H_s+W$, where $H_s$ is a Kronecker sum---so that its spectrum is
+countable one dimension at a time---and $W=\operatorname{diag}(V-V_s)$ is the
+multiplication operator by the remainder. In the nodal basis $W$ is diagonal,
+so $\norm{W}_2=\max_i\abs{W_i}$ exactly, and Weyl's inequality for the ordered
+eigenvalues gives
+\begin{equation}
+  \abs{\lambda_i(\Hh)-\lambda_i(H_s)}\le\norm{W}_2 .
+  \label{eq:weyl}
+\end{equation}
+Therefore, if $\operatorname{dist}(\sigma,\spec(H_s))>\norm{W}_2$, no
+eigenvalue crosses $\sigma$ and
+\begin{equation}
+  N_{\Hh}(\sigma)=N_{H_s}(\sigma).
+  \label{eq:weylcount}
+\end{equation}
+The right-hand side is a directed-rounding count: each one-dimensional
+eigenvalue below the ceiling $\sigma-\sum_{j\ne k}\min V_j$ is bracketed by the
+bisection of Section~\ref{sec:isolating}, and the count is the number of tuples
+whose \emph{upper} sums lie below $\sigma$. Two conditions make the result a
+theorem rather than an estimate, and both are checked: a tuple whose bracket
+straddles $\sigma$ is refused, and the enumeration must be \emph{closed}---an
+eigenvalue beyond the last bracket $U_k$ of axis $k$ contributes at least
+$U_k+\sum_{j\ne k}\min V_j$, and if that bound is smaller than the nearest
+tuple found above $\sigma$ the answer is refused, because a closer one may
+exist outside the enumeration. Neither a two- nor a three-dimensional matrix is
+factorized, and no interval elimination is performed: the cost is $O(d\,n\log
+n)$ one-dimensional counts.
+
+\begin{table}[t]
+\centering
+\begin{minipage}{0.44\linewidth}
+\centering
+\input{tables/tab_perturb_threshold}
+\end{minipage}\hfill
+\begin{minipage}{0.52\linewidth}
+\centering
+\input{tables/tab_perturb_cost}
+\end{minipage}
+\caption{Left: the certified count on $V=\tfrac12r^2+\lambda\sin(\pi x/4)
+\sin(\pi y/4)$ over $[-2,2]^2$ at $81\times81$, shift $\sigma=1.45$; the count
+is refused as soon as $\norm{W}_2$ reaches the gap. Right: the same count at
+$\lambda=\tfrac14$ as the grid is refined, against the no-pivot factorization
+of the same matrix; the factorization at $401^2$ was not attempted
+($6.5\times10^{7}$ nonzeros already at $321^2$).}
+\label{tab:perturbation}
+\end{table}
+
+Table~\ref{tab:perturbation} reports the range and the cost. On this potential
+the count is certified up to $\lambda=0.35$, where $\norm{W}_2=0.349$ is just
+below the gap $0.375$, and refused from $\lambda=0.40$ with the reason printed;
+every certified value agrees with a dense diagonalization.
+The cost does not follow the factorization: at $401^2$ ($159201$ unknowns) the
+count takes $1.2$\,s, where the no-pivot factorization already needs $31$\,s at
+$321^2$; in three dimensions at $31^3$ it is $0.24$\,s against $11$\,s, and at
+$41^3$, where a count costs $97$\,s (Section~\ref{sec:3d}), it is $0.23$\,s.
+
+What this does not do is certify the potential of Section~\ref{sec:2d}. There
+$V=\tfrac12r^2+\tfrac12x^2y^2$, the remainder reaches $40.5$ at the corners of
+the box, and \eqref{eq:weyl} is empty. The certified range is the range in
+which the non-separability is a perturbation; beyond it the count remains the
+guarded floating-point one and the claims about those runs are unchanged. The
+construction does show where the boundary lies, and that it is a boundary in
+the size of the remainder rather than in the dimension.
+
+\subsection{A one-sided bound for the continuous operator}
 \label{sec:variational}
 
 Every statement so far concerns $\Hh$. The gap to $\mathcal H$ was left as an
@@ -194,7 +266,7 @@ fails already at $N=2001$---and is discussed in the text.}
 \label{tab:continuous}
 \end{table}
 
-\subsection{The two sides are not symmetric}
+\paragraph{The two sides are not symmetric}
 
 The upper bound is unconditional; the lower side is not, and one of our own
 potentials shows why. The finite well has a discontinuous $V$, so the local
@@ -280,21 +352,3 @@ that \eqref{eq:minmax} makes the continuous eigenvalue certifiable from above
 for every potential---for the harmonic oscillator the discrete value is below
 the continuous one at every grid we tried (\texttt{bound.json})---and from
 below only where a comparison principle is available.
-
-\subsection{What this changes}
-
-The protocol of Section~\ref{sec:protocol} is unchanged, and so is the cluster
-construction: what limits a certificate at a degenerate level is the
-resolution at which two shifts can be separated, and wherever the count is
-certified, directed rounding replaces ``double precision with guards'' by
-``provable or refused'' at that same resolution. The experiments of Section~\ref{sec:results} still count in
-floating point with the guards of Section~\ref{sec:counting}, at $0.4$\,ms
-rather than $5$\,ms per count: the two agree on every shift at which the
-certified count does not refuse, and the certified function takes the same
-arguments when the guarantee rather than the speed is wanted. What does change
-is the answer to the question a referee
-should ask of any certified eigenvalue of a \emph{discretized} problem: how
-far is this from the equation you actually wanted to solve? The upper bound
-answers it with a number, for every trial function the practitioner already
-has---including the trained one---and it is the only one of the two sides that
-holds without a comparison principle.

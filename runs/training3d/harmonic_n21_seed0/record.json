@@ -1,0 +1,263 @@
+{
+ "potential": "harmonic",
+ "n": 21,
+ "unknowns": 6859,
+ "seed": 0,
+ "width": 64,
+ "depth": 3,
+ "epochs": 8000,
+ "train_seconds": 133.6940643787384,
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 33.74300020562019,
+   "energy": 3.2022212526666274,
+   "residual": 1.3117879702733677,
+   "seconds": 0.02305126190185547
+  },
+  {
+   "epoch": 1000,
+   "loss": 14.935904378497185,
+   "energy": 1.4932413073691253,
+   "residual": 0.059087264329389995,
+   "seconds": 17.08506989479065
+  },
+  {
+   "epoch": 2000,
+   "loss": 14.930921936756334,
+   "energy": 1.4929565162437954,
+   "residual": 0.03683441757893575,
+   "seconds": 32.9905207157135
+  },
+  {
+   "epoch": 3000,
+   "loss": 14.929647885853509,
+   "energy": 1.492879194327304,
+   "residual": 0.02925649638060141,
+   "seconds": 49.158735513687134
+  },
+  {
+   "epoch": 4000,
+   "loss": 14.93053583793985,
+   "energy": 1.492957745324394,
+   "residual": 0.030957788937668925,
+   "seconds": 66.1162497997284
+  },
+  {
+   "epoch": 5000,
+   "loss": 14.929410430392425,
+   "energy": 1.492876537086548,
+   "residual": 0.02539802210692811,
+   "seconds": 84.77446603775024
+  },
+  {
+   "epoch": 6000,
+   "loss": 14.929316942377078,
+   "energy": 1.4928745565248358,
+   "residual": 0.02390349616100789,
+   "seconds": 102.68643140792847
+  },
+  {
+   "epoch": 7000,
+   "loss": 14.941726343330963,
+   "energy": 1.4938534136594284,
+   "residual": 0.05649961713745438,
+   "seconds": 118.04510760307312
+  },
+  {
+   "epoch": 8000,
+   "loss": 14.928600709365389,
+   "energy": 1.4928270316938523,
+   "residual": 0.01817670010938477,
+   "seconds": 133.68797135353088
+  }
+ ],
+ "approx_spectrum": [
+  1.4927977575460787,
+  2.4870675521553665,
+  2.4870675521555725,
+  2.487067552155594
+ ],
+ "raw": {
+  "energy": 1.4928269795046207,
+  "residual_norm": 0.018174114891703893,
+  "weinstein_lower": 1.474652864611424,
+  "weinstein_upper": 1.5110010943978174,
+  "interval_lower": 1.4924578540734175,
+  "interval_upper": 1.4931572683065248,
+  "temple_lower": 1.4924578540749103,
+  "temple_upper": 1.493157268305032,
+  "spectral_gap": 0.8948135931898171,
+  "eigenfunction_angle_bound": 0.020311900470237006,
+  "valid": true,
+  "reason": "Temple interval verified by 3D inertia counting",
+  "state_index": 0
+ },
+ "scan": [
+  {
+   "cutoff": 1,
+   "valid": false,
+   "width": null,
+   "state_index": null,
+   "same_state": false,
+   "residual": 1.207588246377418,
+   "energy": 2.1746052190671,
+   "angle": null,
+   "rel_change": 0.531078708099471
+  },
+  {
+   "cutoff": 2,
+   "valid": false,
+   "width": null,
+   "state_index": null,
+   "same_state": false,
+   "residual": 1.2075882807340417,
+   "energy": 2.1746052837840737,
+   "angle": null,
+   "rel_change": 0.5310786680551782
+  },
+  {
+   "cutoff": 3,
+   "valid": true,
+   "width": 0.16146382392486913,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.27581360623495826,
+   "energy": 1.509921479563472,
+   "angle": 0.31965498470433756,
+   "rel_change": 0.06440128488087472
+  },
+  {
+   "cutoff": 4,
+   "valid": true,
+   "width": 0.16146858782522067,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.27581766956551795,
+   "energy": 1.509921735102387,
+   "angle": 0.31965995752087306,
+   "rel_change": 0.06440104401716738
+  },
+  {
+   "cutoff": 5,
+   "valid": true,
+   "width": 0.0013442719971896722,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.025195806415764844,
+   "energy": 1.49287983318677,
+   "angle": 0.028162989616905148,
+   "rel_change": 0.0036029224800907212
+  },
+  {
+   "cutoff": 6,
+   "valid": true,
+   "width": 0.0013777807083492633,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.02550789946782064,
+   "energy": 1.4928814008884141,
+   "angle": 0.028511980245754416,
+   "rel_change": 0.0035803922793272475
+  },
+  {
+   "cutoff": 7,
+   "valid": true,
+   "width": 0.0003785962848796842,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.013371327432776012,
+   "energy": 1.492814732344054,
+   "angle": 0.014943494585089001,
+   "rel_change": 0.001159816282251035
+  },
+  {
+   "cutoff": 8,
+   "valid": true,
+   "width": 0.00041131124070892255,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.013937073877498181,
+   "energy": 1.4928161782281724,
+   "angle": 0.015575835345386889,
+   "rel_change": 0.001097091164671754
+  },
+  {
+   "cutoff": 9,
+   "valid": true,
+   "width": 0.0006307242927969803,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.01725861161086982,
+   "energy": 1.4928254494598725,
+   "angle": 0.019288545064859407,
+   "rel_change": 0.0003327929740535795
+  },
+  {
+   "cutoff": 10,
+   "valid": true,
+   "width": 0.0006386269038256565,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.017366394970869937,
+   "energy": 1.4928257344519573,
+   "angle": 0.01940902701498156,
+   "rel_change": 0.0002963539703866798
+  },
+  {
+   "cutoff": 11,
+   "valid": true,
+   "width": 0.0006641996375338355,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.017710685559430787,
+   "energy": 1.492826264708114,
+   "angle": 0.019793874499444412,
+   "rel_change": 0.0002235062483575197
+  },
+  {
+   "cutoff": 12,
+   "valid": true,
+   "width": 0.0006687016580853022,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.017770606584873762,
+   "energy": 1.4928263859592075,
+   "angle": 0.01986085511600673,
+   "rel_change": 0.000207413848241344
+  },
+  {
+   "cutoff": 13,
+   "valid": true,
+   "width": 0.0006862188283747184,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.018001859095189525,
+   "energy": 1.4928267483808721,
+   "angle": 0.020119351259091065,
+   "rel_change": 0.00011677775461815846
+  },
+  {
+   "cutoff": 14,
+   "valid": true,
+   "width": 0.0006871875188061427,
+   "state_index": 0,
+   "same_state": true,
+   "residual": 0.018014560620549624,
+   "energy": 1.4928267670860986,
+   "angle": 0.02013354915661068,
+   "rel_change": 0.00011369357713853752
+  }
+ ],
+ "best": {
+  "cutoff": 7,
+  "valid": true,
+  "width": 0.0003785962848796842,
+  "state_index": 0,
+  "same_state": true,
+  "residual": 0.013371327432776012,
+  "energy": 1.492814732344054,
+  "angle": 0.014943494585089001,
+  "rel_change": 0.001159816282251035
+ }
+}
