@@ -65,8 +65,9 @@ two-sided enclosure of a \emph{specific} eigenvalue and an angle bound for its
 eigenfunction, one needs an interval known to contain exactly one eigenvalue.
 The rest of this section is about obtaining that knowledge.
 
-\subsection{Verified counting of the spectrum}
+\subsection{Counting the spectrum, and isolating one eigenvalue}
 \label{sec:counting}
+\label{sec:isolating-head}
 
 For $\sigma\in\R$ define
 \begin{equation}
@@ -123,7 +124,20 @@ below ($|I|=6241$, bandwidth $79$) one factorization takes about $0.03$\,s on a 
 core at $N=81$ (and $0.13$\,s at $N=121$), which makes the four to six
 counts per certificate negligible next to training.
 
-\subsection{Constructing an isolating interval}
+\paragraph{Three dimensions} The same construction applies with the seven-point
+stencil, and the only thing that changes is cost. With this ordering the fill
+of the no-pivot factorization grows like $O(n^{7/3})$ in three dimensions, so
+the matrix is first pre-permuted symmetrically with a reverse Cuthill--McKee
+ordering: for a permutation matrix $P$ the matrix $PAP^{\!\top}$ is congruent
+to $A$ and therefore has the same inertia, hence the same count, while the fill
+drops by a factor $1.7$ at $25^3$. Condition (i) is then applied to the
+factorization the library returns for the permuted matrix, so it still
+certifies that no pivoting occurred. Section~\ref{sec:3d} measures the result:
+one count takes $50$\,ms at $2197$ unknowns and $97$\,s at $59319$, and a
+three-dimensional certificate costs $3.1$--$3.8$ times the corresponding
+shift-invert solve.
+
+\paragraph{Constructing an isolating interval}
 \label{sec:isolating}
 
 The approximate spectrum produced by a shift-invert Lanczos iteration,
@@ -146,7 +160,7 @@ $\gamma:=\min(\eta-a,\,b-\eta)$ as a lower bound on the distance from $\eta$
 to the rest of the spectrum, which is the quantity needed by both the Temple
 and the Davis--Kahan bounds.
 
-\subsection{The two bounds}
+\subsection{The two bounds, and when they refuse}
 \label{sec:bounds}
 
 \begin{theorem}[Kato--Temple; classical \citep{temple1928,kato1949,parlett1998}]
@@ -192,7 +206,7 @@ state index: if $\psi$ happens to approximate the second eigenfunction while
 the caller asked for the first, \eqref{eq:dk} remains true but describes a
 different $\varphi$.
 
-\subsection{Resolution floor and the refusal of degeneracy}
+\paragraph{Resolution floor and the refusal of degeneracy}
 \label{sec:floor}
 
 Floating-point counting has a resolution limit. If two eigenvalues are closer
@@ -233,7 +247,7 @@ select states, and it is demonstrated in Section~\ref{sec:deg-results}.
 What the refusal does not mean is that nothing can be said at such a level: Section~\ref{sec:subspace} replaces the isolated state by the invariant subspace, for which an isolating interval---one containing exactly the degenerate cluster---does exist and the same counting machinery verifies it.
 \end{remark}
 
-\subsection{What is and is not certified}
+\paragraph{What is and is not certified}
 \label{sec:fp}
 
 The enclosure \eqref{eq:temple} and the angle bound \eqref{eq:dk} are
@@ -285,7 +299,7 @@ the cluster interval and the multiplicity must therefore be obtained from the
 count, and the vector-side statement is a principal-angle bound that assumes
 nothing about how the trial subspace was produced.
 
-\subsubsection{The trial subspace and its residual}
+\paragraph{The trial subspace}
 \label{sec:sub}
 
 Let $\psi_1,\dots,\psi_m\in\R^{|I|}$ be $m$ approximations---$m$ network
@@ -318,7 +332,7 @@ same subspace) and the residual
 Everything in \eqref{eq:rr}--\eqref{eq:ritzres} is computed from the
 approximations alone.
 
-\subsubsection{Two propositions}
+\paragraph{Two propositions}
 \label{sec:props}
 
 Write $N(\sigma)=\#\{i:\lambda_i<\sigma\}$ for the verified count of
@@ -404,7 +418,7 @@ is the same inequality shifted by $\eta$; the cluster version is not a
 sharper theorem, it is the same theorem applied to the object that remains
 well defined when the eigenvalue is degenerate.
 
-\subsubsection{The cluster certificate}
+\paragraph{The cluster certificate}
 \label{sec:cluster-alg}
 
 The certificate is assembled exactly as in Section~\ref{sec:isolating}, with

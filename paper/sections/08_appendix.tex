@@ -67,7 +67,7 @@ $9.0\times10^{-4}$ (\texttt{runs/appendix\_failures/}). The mask costs
 expressivity near the boundary, which is irrelevant for an eigenfunction that
 vanishes there.
 
-\subsection{Interval construction}
+\subsection{Construction details and reproducibility}
 \label{app:algorithm}
 
 \begin{center}
@@ -93,26 +93,24 @@ vanishes there.
 \end{enumerate}}}
 \end{center}
 
-\subsection{Reproducibility details}
+\paragraph{Reproducibility details}
 \label{app:repro}
 
-All runs were performed on a laptop CPU (Windows 11, Python 3.11,
-NumPy~2.4 \citep{harris2020}, SciPy~1.17 \citep{virtanen2020}, PyTorch~2.12,
-the thread count fixed per run in the sweep manifest---four for a
-one-dimensional run, two for a two-dimensional one). The JSON manifests record
-the wall-clock time of each job. The reference spectra used for validation are
-computed by eigenvalue solvers independent of the certificate, applied to the
-same assembled operator: in one dimension
-by LAPACK's symmetric tridiagonal solver \citep{virtanen2020}, with the
-eigenvalue taken as the Rayleigh quotient of the returned vector so that the
-absolute accuracy is not limited by $\varepsilon\norm{\Hh}$ ($7\times10^{-12}$
-to $2\times10^{-9}$ on the three one-dimensional grids); in
-two dimensions by a dense LAPACK decomposition of the full
-$6241\times6241$ matrix (\texttt{scripts/dense\_reference\_2d.py}), which
-agrees with the ARPACK values to all ten printed digits. ARPACK is used only
-to propose interval endpoints, never to accept them.
+The reference spectra used for validation are computed by solvers independent of
+the certificate, applied to the same assembled operator: in one dimension by
+LAPACK's symmetric tridiagonal solver \citep{virtanen2020}, with the eigenvalue
+taken as the Rayleigh quotient of the returned vector so that the absolute
+accuracy is not limited by $\varepsilon\norm{\Hh}$ ($7\times10^{-12}$ to
+$2\times10^{-9}$ on the three one-dimensional grids); in two dimensions by a
+dense LAPACK decomposition of the full $6241\times6241$ matrix
+(\texttt{scripts/dense\_reference\_2d.py}), which agrees with the ARPACK values
+to all ten printed digits; in three dimensions by the Kronecker sum of three
+one-dimensional discrete spectra where the potential is separable, and by a
+dense decomposition of the $6859\times6859$ matrix otherwise
+(Section~\ref{sec:3d}). ARPACK is used only to propose interval endpoints,
+never to accept them.
 
-The test suite contains 146 tests and runs with \texttt{pytest} or with an
+The test suite contains 155 tests and runs with \texttt{pytest} or with an
 included minimal runner when \texttt{pytest} is unavailable. The tests that
 matter for the correctness of the certificate are the ones that compare the
 counts with dense diagonalization (both dimensions), the ones that assert

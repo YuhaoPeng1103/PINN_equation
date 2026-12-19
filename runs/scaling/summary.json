@@ -1,0 +1,172 @@
+{
+ "environment": {
+  "python": "3.11.9",
+  "machine": "Windows-10-10.0.22631-SP0"
+ },
+ "count_2d": [
+  {
+   "n": 41,
+   "unknowns": 1521,
+   "count": 0,
+   "seconds": 0.022872400004416704,
+   "seconds_min": 0.01385600000503473,
+   "seconds_max": 0.03080010000121547,
+   "fill": 118714
+  },
+  {
+   "n": 61,
+   "unknowns": 3481,
+   "count": 0,
+   "seconds": 0.04054790000373032,
+   "seconds_min": 0.04050789999746485,
+   "seconds_max": 0.0736960999929579,
+   "fill": 410874
+  },
+  {
+   "n": 81,
+   "unknowns": 6241,
+   "count": 0,
+   "seconds": 0.11221530000329949,
+   "seconds_min": 0.08782569999311818,
+   "seconds_max": 0.15726100000028964,
+   "fill": 986234
+  },
+  {
+   "n": 101,
+   "unknowns": 9801,
+   "count": 0,
+   "seconds": 0.21482799999648705,
+   "seconds_min": 0.21126799999910872,
+   "seconds_max": 0.7276205000016489,
+   "fill": 1940794
+  },
+  {
+   "n": 121,
+   "unknowns": 14161,
+   "count": 0,
+   "seconds": 0.7885322000001906,
+   "seconds_min": 0.6685413000013796,
+   "seconds_max": 0.8185002000027453,
+   "fill": 3370554
+  }
+ ],
+ "count_3d": [
+  {
+   "n": 15,
+   "unknowns": 2197,
+   "count": 0,
+   "seconds": 0.052720900006534066,
+   "seconds_min": 0.0455558999965433,
+   "seconds_max": 0.05509170000004815,
+   "fill": 426504
+  },
+  {
+   "n": 21,
+   "unknowns": 6859,
+   "count": 0,
+   "seconds": 0.6762200000011944,
+   "seconds_min": 0.6487821000046097,
+   "seconds_max": 0.71424929999921,
+   "fill": 2797712
+  },
+  {
+   "n": 25,
+   "unknowns": 12167,
+   "count": 0,
+   "seconds": 2.1523192999957246,
+   "seconds_min": 1.9285002999968128,
+   "seconds_max": 2.2219324999969103,
+   "fill": 7231798
+  },
+  {
+   "n": 31,
+   "unknowns": 24389,
+   "count": 0,
+   "seconds": 11.79512160000013,
+   "seconds_min": 10.838755999997375,
+   "seconds_max": 12.619752200000221,
+   "fill": 22928096
+  },
+  {
+   "n": 41,
+   "unknowns": 59319,
+   "count": 0,
+   "seconds": 97.46596149999823,
+   "seconds_min": 97.46596149999823,
+   "seconds_max": 97.46596149999823,
+   "fill": 100384830
+  }
+ ],
+ "reorder_3d": {
+  "n": 25,
+  "unknowns": 12167,
+  "natural_seconds": 5.0173394000012195,
+  "natural_fill": 12360658,
+  "rcm_seconds": 2.095108400004392,
+  "rcm_fill": 7231798
+ },
+ "slope_2d": 1.523567681725666,
+ "slope_3d": 2.2773282807885145,
+ "certificates": [
+  {
+   "dimension": 3,
+   "potential": "harmonic",
+   "n": 31,
+   "unknowns": 24389,
+   "energy": 1.4974636566408777,
+   "residual": 3.5684842044407793e-14,
+   "valid": true,
+   "reason": "Temple interval verified by 3D inertia counting",
+   "width": 0.0,
+   "angle_bound": 3.9623978362194304e-14,
+   "state_index": 0,
+   "reference": 1.497463656640908,
+   "reference_source": "Kronecker sum of three 1-D discrete eigenvalues",
+   "abs_error": 3.042011087472929e-14,
+   "contains_reference": true,
+   "solve_seconds": 3.8930288000046858,
+   "certificate_seconds": 14.96843269999954,
+   "ratio_certificate_to_solve": 3.844932434093866,
+   "perturbed": {
+    "relative_size": 0.001,
+    "valid": true,
+    "reason": "Temple interval verified by 3D inertia counting",
+    "width": 4.665910104950655e-06,
+    "angle_bound": 0.0016513113448702675,
+    "abs_error": 5.119303374545581e-07,
+    "width_over_error": 9.114345768509622,
+    "certificate_seconds": 14.432735199996387
+   }
+  },
+  {
+   "dimension": 3,
+   "potential": "anharmonic",
+   "n": 21,
+   "unknowns": 6859,
+   "energy": 1.5879089467380494,
+   "residual": 1.5438020546707298e-14,
+   "valid": true,
+   "reason": "Temple interval verified by 3D inertia counting",
+   "width": 0.0,
+   "angle_bound": 1.7252214897814503e-14,
+   "state_index": 0,
+   "reference": 1.5879089467379668,
+   "reference_source": "dense LAPACK (eigvalsh) of the same matrix",
+   "abs_error": 8.260059303211165e-14,
+   "contains_reference": true,
+   "solve_seconds": 0.28463010000268696,
+   "certificate_seconds": 0.8809344999972382,
+   "ratio_certificate_to_solve": 3.0950152495780383,
+   "perturbed": {
+    "relative_size": 0.001,
+    "valid": true,
+    "reason": "Temple interval verified by 3D inertia counting",
+    "width": 9.373854626737455e-06,
+    "angle_bound": 0.002351255929969426,
+    "abs_error": 8.026366744573465e-07,
+    "width_over_error": 11.678826703346205,
+    "certificate_seconds": 0.8678887999994913
+   }
+  }
+ ]
+}

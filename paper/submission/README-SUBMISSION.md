@@ -9,11 +9,11 @@ Target: *Journal of Computational Physics* (Elsevier), Editorial Manager
 | File | Purpose |
 |---|---|
 | `paper/main.tex`, `paper/sections/*.tex`, `paper/tables/*.tex`, `paper/figures/`, `paper/refs.bib` | Editable LaTeX source |
-| `paper/main.pdf` | Compiled manuscript, 55 pages |
+| `paper/main.pdf` | Compiled manuscript, 60 pages |
 | `paper/cover_letter.pdf` (and `.docx` if asked) | Cover letter, 2 pages, addressed to the Editors of JCP |
 | `paper/highlights.docx` (and `.txt`) | 5 highlights, each ≤ 85 characters (JCP accepts highlights; not mandatory) |
 | `paper/declaration-of-interests.docx` | Elsevier "Declaration of interests" one-pager |
-| `paper/submission/nn-schrodinger-certify.zip` | Program archive: source, 146-test suite, drivers, `runs/` evidence, README, MIT licence |
+| `paper/submission/nn-schrodinger-certify.zip` | Program archive: source, 155-test suite, drivers, `runs/` evidence, README, MIT licence |
 
 Rebuild the archive after any change with
 `python scripts/make_submission_archive.py`
@@ -25,7 +25,7 @@ Rebuild the archive after any change with
 |---|---|
 | Journal name | `\journal{Journal of Computational Physics}` in `main.tex` |
 | Method-first title, application second | `main.tex` |
-| Abstract 199 words (JCP asks for about 200 max); keywords 5 (JCP 4–6) | `main.tex` |
+| Abstract 243 words (JCP limit 250); keywords 5 (JCP allows 1–7); highlights 5, longest 76 chars (limit 85) | `main.tex`, `highlights.txt` |
 | Software statement instead of a program summary; a release snapshot is archived with a DOI on acceptance | `main.tex`, *Code availability* |
 
 The paper is positioned as a verification protocol, not as a machine-learning
@@ -55,6 +55,25 @@ Test count 143 → 146. The exact-pair row of the subspace table changed from
 $\Theta\le8.2\times10^{-13}$ to $3.4\times10^{-12}$ because the reference
 basis is now dense; the network rows are unchanged ($5.6$--$6.3\times10^{-3}$).
 
+### Revision of 2026-11-30 (after the first editorial read)
+
+Three additions, each with a driver and a stored record, plus a structural cut.
+
+| Addition | Where | Evidence |
+|---|---|---|
+| Three-dimensional certificate: seven-point stencil, Sylvester inertia of a no-pivot sparse LU after a symmetric RCM pre-permutation (inertia is invariant under congruence) | §4.1, §5.4 | `scripts/scaling_study.py`, `runs/scaling/summary.json`; one count 50 ms at 2197 unknowns to 97 s at 59319 |
+| A trained 3D network certified raw and filtered | §5.4 | `scripts/exp10_training_3d.py` + `summarize_training3d.py`, `runs/training3d/harmonic_n21_seed0/summary.json` |
+| Certified count for a non-separable potential by Weyl's inequality (matrix-free) | §4.2 | `scripts/perturbation_count_study.py`, `runs/perturbation/summary.json`; certified to lambda=0.35, refused at 0.40 |
+| Tunnel splitting of a symmetric double well, certified over 3.4 orders | §5.3 | `scripts/exp11_double_well.py`, `runs/double_well/summary.json` |
+
+Structure: 36 numbered subsections collapsed to 22 (6 sections, no
+subsubsections), by demoting the second half of a topic to a run-in paragraph
+rather than by deleting evidence. The manuscript grew 55 → 60 pages.
+
+Three guide constraints were re-checked against the current Guide for Authors:
+no page limit for regular articles (only short notes are capped at 4 pages),
+abstract ≤ 250 words, highlights 3–5 of ≤ 85 characters.
+
 ### Restructuring for this submission (2026-11-29)
 
 The manuscript was cut from nine numbered sections to six by merging rather
@@ -83,7 +102,7 @@ verified eigensolver on the same matrix (`scripts/compare_verified_solver.py`,
 ### The program archive
 
 JCP's guide asks authors to make software available so that published results
-can be reproduced. Upload `nn-schrodinger-certify.zip` — 828 files, 12.2 MB —
+can be reproduced. Upload `nn-schrodinger-certify.zip` — 847 files, 11.9 MB —
 built from the repository root by `scripts/make_submission_archive.py`:
 
 - `src/` — the certificate (`certify/`), the directed-rounding counter, the

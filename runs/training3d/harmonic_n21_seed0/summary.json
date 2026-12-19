@@ -1,0 +1,42 @@
+{
+ "run": "runs\\training3d\\harmonic_n21_seed0",
+ "n": 21,
+ "unknowns": 6859,
+ "epochs": 8000,
+ "train_seconds": 133.6940643787384,
+ "reference": 1.4927977575460125,
+ "reference_source": "Kronecker sum of three 1-D discrete eigenvalues",
+ "raw": {
+  "valid": true,
+  "energy": 1.4928269795046207,
+  "width": 0.0006994142301217643,
+  "angle_bound": 0.020311900470239144,
+  "state_index": 0,
+  "residual": 0.018174114891703893,
+  "abs_error": 2.9221958608216525e-05,
+  "contains_reference": true,
+  "efficiency": 23.934543180315966
+ },
+ "filtered": {
+  "valid": true,
+  "energy": 1.492814732344054,
+  "width": 0.0003785962848796842,
+  "angle_bound": 0.014943494585090573,
+  "state_index": 0,
+  "residual": 0.013371327432776012,
+  "abs_error": 1.6974798041413663e-05,
+  "contains_reference": true,
+  "efficiency": 22.30343382913996
+ },
+ "filter": {
+  "cutoff": 7,
+  "valid": true,
+  "width": 0.0003785962848796842,
+  "state_index": 0,
+  "same_state": true,
+  "residual": 0.013371327432776012,
+  "energy": 1.492814732344054,
+  "angle": 0.014943494585089001,
+  "rel_change": 0.001159816282251035
+ }
+}

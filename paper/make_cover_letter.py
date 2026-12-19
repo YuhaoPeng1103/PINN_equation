@@ -91,30 +91,85 @@ def build_docx(blocks: list[str]) -> None:
     doc.save(str(DOCX))
 
 
+def _escape(text: str) -> str:
+    """Escape the LaTeX specials that appear in the letter."""
+    replacements = {
+        "\\": r"\textbackslash{}",
+        "&": r"\&",
+        "%": r"\%",
+        "$": r"\$",
+        "#": r"\#",
+        "_": r"\_",
+        "{": r"\{",
+        "}": r"\}",
+        "~": r"\textasciitilde{}",
+        "^": r"\textasciicircum{}",
+    }
+    return "".join(replacements.get(ch, ch) for ch in text)
+
+
+def _smart_quotes(text: str) -> str:
+    """Straight quotes to typographic ones (the letter quotes a title)."""
+    out = []
+    opening = True
+    for ch in text:
+        if ch == '"':
+            out.append("\u201c" if opening else "\u201d")
+            opening = not opening
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _to_latex(line: str) -> str:
+    """Markdown-lite to LaTeX: **bold**, *italic*, bare URLs."""
+    out = []
+    for token in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|https?://\S+)", line):
+        if not token:
+            continue
+        if token.startswith("**") and token.endswith("**"):
+            out.append(r"\textbf{" + _escape(_smart_quotes(token[2:-2])) + "}")
+        elif token.startswith("*") and token.endswith("*") and len(token) > 2:
+            out.append(r"\emph{" + _escape(_smart_quotes(token[1:-1])) + "}")
+        elif token.startswith("http"):
+            out.append(r"\url{" + token + "}")
+        else:
+            out.append(_escape(_smart_quotes(token)))
+    return "".join(out)
+
+
 def build_pdf(blocks: list[str]) -> None:
-    pandoc = shutil.which("pandoc") or r"D:/Anaconda/Library/bin/pandoc"
+    """Compile the letter with xelatex (no pandoc dependency)."""
     salutation, body = blocks[0], blocks[1:]
     sig_at = next(i for i, b in enumerate(body) if b == SIGNATURE)
-    # a trailing backslash is pandoc's hard line break: keeps the signature
-    # lines on consecutive lines inside one paragraph
-    md = "\n\n".join([salutation] + body[:sig_at] + [SIGNATURE]) + "\n\n"
-    md += "\\\n".join(body[sig_at + 1:]) + "\n"
+    paragraphs = [salutation] + body[:sig_at]
+    signature = body[sig_at + 1:]
+
+    tex = [
+        r"\documentclass[11pt]{article}",
+        r"\usepackage[a4paper,margin=1in]{geometry}",
+        r"\usepackage{fontspec}",
+        r"\setmainfont{Times New Roman}",
+        r"\usepackage[colorlinks=true,urlcolor=black,linkcolor=black]{hyperref}",
+        r"\usepackage{microtype}",
+        r"\setlength{\parindent}{0pt}",
+        r"\setlength{\parskip}{0.8em}",
+        r"\begin{document}",
+    ]
+    tex += [_to_latex(p) + "\n" for p in paragraphs]
+    tex.append(r"\vspace{0.5em}")
+    tex += [_to_latex(line) + r"\\" for line in signature]
+    tex.append(r"\end{document}")
 
     with tempfile.TemporaryDirectory() as tmp:
-        src = Path(tmp) / "cover_letter.md"
-        src.write_text(md, encoding="utf-8", newline="\n")
-        cmd = [
-            pandoc, str(src), "-o", str(PDF),
-            "--pdf-engine=xelatex",
-            "-V", "geometry:margin=1in",
-            "-V", "fontsize=11pt",
-            "-V", "mainfont=Times New Roman",
-            "-V", "lang=en-US",      # enables hyphenation; without it the
-                                     # justified lines open large gaps
-            "-V", "colorlinks=true",
-            "-V", 'urlcolor=black',
-        ]
-        subprocess.run(cmd, check=True)
+        src = Path(tmp) / "cover_letter.tex"
+        src.write_text("\n".join(tex), encoding="utf-8", newline="\n")
+        subprocess.run(
+            ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
+             f"-output-directory={tmp}", str(src)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+        )
+        shutil.copyfile(Path(tmp) / "cover_letter.pdf", PDF)
 
 
 def main() -> None:
