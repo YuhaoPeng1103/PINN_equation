@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Component / Method & Median time (s) & Share (\%)\\
+\midrule
+Schur: basis \& matrix assembly & 0.034 & 4.1 \\
+Schur: envelope construction & 0.088 & 10.5 \\
+Schur: Gershgorin partition & 0.048 & 5.7 \\
+Schur: sparse float LU solve & 0.128 & 15.3 \\
+Schur: interval residual \& error & 0.525 & 62.6 \\
+Schur: reduced LDL inertia & 0.016 & 1.9 \\
+\midrule
+Weighted Schur total ($M=6$, 10 shifts) & 0.846 & 100.0 \\
+Zimmermann--Mertins total ($M=6$, $\beta=68$) & 0.119 & -- \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,225 @@
+{
+  "lam2_lo_ref": 31.133390594374543,
+  "lam2_hi_ref": 31.133390594394207,
+  "unified_1d_well": [
+    {
+      "cutoff": 32,
+      "near_cutoff": 32,
+      "n_p": 16,
+      "n_near": 0,
+      "lower": -49.95757499,
+      "upper": -48.92456671,
+      "width": 1.03300828,
+      "contains_ref": true,
+      "elapsed_s": 0.57
+    },
+    {
+      "cutoff": 32,
+      "near_cutoff": 64,
+      "n_p": 16,
+      "n_near": 16,
+      "lower": -49.00440289,
+      "upper": -48.97325195,
+      "width": 0.03115094,
+      "contains_ref": true,
+      "elapsed_s": 0.15
+    },
+    {
+      "cutoff": 32,
+      "near_cutoff": 128,
+      "n_p": 16,
+      "n_near": 48,
+      "lower": -48.98356105,
+      "upper": -48.97991536,
+      "width": 0.00364569,
+      "contains_ref": true,
+      "elapsed_s": 0.19
+    },
+    {
+      "cutoff": 32,
+      "near_cutoff": 256,
+      "n_p": 16,
+      "n_near": 112,
+      "lower": -48.98135642,
+      "upper": -48.98089694,
+      "width": 0.00045948,
+      "contains_ref": true,
+      "elapsed_s": 0.64
+    },
+    {
+      "cutoff": 32,
+      "near_cutoff": 384,
+      "n_p": 16,
+      "n_near": 176,
+      "lower": -48.98113927,
+      "upper": -48.98100261,
+      "width": 0.00013667,
+      "contains_ref": true,
+      "elapsed_s": 1.35
+    },
+    {
+      "cutoff": 32,
+      "near_cutoff": 512,
+      "n_p": 16,
+      "n_near": 240,
+      "lower": -48.9810865,
+      "upper": -48.98102873,
+      "width": 5.7763e-05,
+      "contains_ref": true,
+      "elapsed_s": 2.43
+    }
+  ],
+  "unified_3d_dot": [
+    {
+      "cutoff": 6,
+      "near_cutoff": 6,
+      "n_p": 216,
+      "n_near": 0,
+      "lower": -10.03993,
+      "upper": -9.535995,
+      "width": 0.503935,
+      "elapsed_s": 3.85
+    },
+    {
+      "cutoff": 6,
+      "near_cutoff": 8,
+      "n_p": 216,
+      "n_near": 296,
+      "lower": -9.867686,
+      "upper": -9.688663,
+      "width": 0.179023,
+      "elapsed_s": 49.63
+    },
+    {
+      "cutoff": 6,
+      "near_cutoff": 10,
+      "n_p": 216,
+      "n_near": 784,
+      "lower": -9.812362,
+      "upper": -9.705056,
+      "width": 0.107306,
+      "elapsed_s": 121.03
+    }
+  ],
+  "difficult_shifts": [
+    {
+      "dist": 0.0001,
+      "shift": 31.133290594374543,
+      "per_order": {
+        "0": {
+          "min": 1,
+          "max": 1,
+          "exact": 1
+        }
+      },
+      "elapsed_s": 0.10262510000029579
+    },
+    {
+      "dist": 1e-05,
+      "shift": 31.133380594374543,
+      "per_order": {
+        "0": {
+          "min": 1,
+          "max": 1,
+          "exact": 1
+        }
+      },
+      "elapsed_s": 0.0819833000023209
+    },
+    {
+      "dist": 1e-06,
+      "shift": 31.133389594374542,
+      "per_order": {
+        "0": {
+          "min": 1,
+          "max": 2,
+          "exact": null
+        },
+        "1": {
+          "min": 1,
+          "max": 1,
+          "exact": 1
+        }
+      },
+      "elapsed_s": 0.6289729999989504
+    },
+    {
+      "dist": 1e-07,
+      "shift": 31.13339049437454,
+      "per_order": {
+        "0": {
+          "min": 1,
+          "max": 2,
+          "exact": null
+        },
+        "1": {
+          "min": 1,
+          "max": 1,
+          "exact": 1
+        }
+      },
+      "elapsed_s": 0.7099722999992082
+    },
+    {
+      "dist": 1e-08,
+      "shift": 31.133390584374542,
+      "per_order": {
+        "0": {
+          "min": 1,
+          "max": 2,
+          "exact": null
+        },
+        "1": {
+          "min": 1,
+          "max": 1,
+          "exact": 1
+        }
+      },
+      "elapsed_s": 0.5914531999987958
+    },
+    {
+      "dist": 1e-09,
+      "shift": 31.133390593374543,
+      "per_order": {
+        "0": {
+          "min": 1,
+          "max": 2,
+          "exact": null
+        },
+        "1": {
+          "min": 1,
+          "max": 2,
+          "exact": null
+        },
+        "2": {
+          "min": 1,
+          "max": 1,
+          "exact": 1
+        }
+      },
+      "elapsed_s": 3.4721860000026936
+    },
+    {
+      "dist": 1e-10,
+      "shift": 31.133390594274545,
+      "per_order": {
+        "0": {
+          "min": 1,
+          "max": 2,
+          "exact": null
+        },
+        "1": {
+          "min": 1,
+          "max": 2,
+          "exact": null
+        },
+        "2": {
+          "min": 1,
+          "max": 1,
+          "exact": 1
+        }
+      },
+      "elapsed_s": 3.829456899999059
+    }
+  ]
+}

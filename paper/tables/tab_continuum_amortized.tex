@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Problem & Method & Setup (s) & Per shift (ms) & Speedup & Exact / agreed & Width \\
+\midrule
+1D well ($M\!=\!32, M_{\rm near}\!\!=\!256$) & Amortized ($r\!=\!16$) & 0.192 & 4.64 & -- & 20/20 & $4.59\times10^{-4}$ \\
+1D well ($M\!=\!32, M_{\rm near}\!\!=\!256$) & Unamortized Thm.~4 & -- & 91.10 & 19.7$\times$ & 20/20 & $4.59\times10^{-4}$ \\
+1D well ($M\!=\!256$) & Full-space Gram & 0.077 & 501.58 & 108.2$\times$ & 20/20 & $4.60\times10^{-4}$ \\
+\midrule
+3D dot ($M\!=\!6, M_{\rm near}\!\!=\!8$) & Amortized ($r\!=\!16$) & 2.10 & 890 & -- & 10/10 & -- \\
+3D dot ($M\!=\!6, M_{\rm near}\!\!=\!8$) & Unamortized Thm.~4 & -- & 6498 & 7.30$\times$ & 4/4 & -- \\
+\bottomrule
+\end{tabular}

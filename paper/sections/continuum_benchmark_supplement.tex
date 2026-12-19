@@ -1,0 +1,151 @@
+\section{Certified three-dimensional performance tests}
+
+\subsection{Finite inertia with a verified positive block}
+
+For larger single-block problems we use a second Schur step on the
+finite envelope. Write it as \(\bigl(\begin{smallmatrix}L&E^{\mathsf T}\\
+E&D\end{smallmatrix}\bigr)\). The indices assigned to \(D\) have interval
+Gershgorin row lower bounds greater than one in the full matrix.
+Removing couplings to \(L\) preserves these bounds. Their minimum
+lower endpoint gives \(D\succeq\delta I\) with \(\delta>0\).
+Sparse pivoted floating-point LU proposes \(X\) approximating
+\(D^{-1}E\). The stored entries of \(X\) are interpreted as exact
+binary numbers and \(R=E-DX\) is enclosed in ball arithmetic.
+Expanding the square gives
+\[
+ L-E^{\mathsf T}D^{-1}E
+ = L-E^{\mathsf T}X-X^{\mathsf T}R-R^{\mathsf T}D^{-1}R .
+\]
+The first three terms on the right form a symmetric matrix \(F\).
+The eliminated correction is positive semidefinite and at most
+\(\|R\|_{\mathrm F}^2/\delta\) times the identity. Signed interval
+pivots are applied to \(F\) and
+\(F-\|R\|_{\mathrm F}^2 I/\delta\) using an outward upper bound for
+the scalar correction. If their inertias agree, they give the
+negative inertia of the original finite envelope. This verification
+uses no assumption about the pivot signs of the floating-point solve.
+When all rows enter \(L\), we apply interval elimination directly.
+
+\subsection{Zimmermann--Mertins baseline}
+
+Let \(U\) have four conforming trial columns, obtained by a
+shift-invert solve in the same full tensor sine space as the Schur
+trials. Put \(\beta=42\), \(Y=(H-\beta)U\),
+\(Q=U^{\mathsf T}Y\), and \(G=Y^{\mathsf T}Y\), where transposes
+denote \(L^2\) inner products of the columns. We evaluate \(G\) from
+both the retained and omitted sine coefficients of \(Y\).
+The shift has a verified count of four using a separate \(M=4\)
+coarse calculation for the full-strength asymmetric cube. That
+calculation compares the Ritz inertia with the inertia after
+subtracting the tail Gram matrix divided by
+\(\tau_Q+v_- -\beta\). It does not use mode-specific weights.
+
+The generalized eigenvalues of \((Q,G)\) are the Ritz values of
+\((H-\beta)^{-1}\) on the span of \(Y\)
+\citep{zimmermann1995variational}. Interval elimination verifies
+that \(G\) is positive definite and bounds these four inverse Ritz
+values from above by negative numbers \(b_1\leq\cdots\leq b_4<0\).
+The negative spectrum of \((H-\beta)^{-1}\), in ascending order,
+starts with \((\lambda_4-\beta)^{-1},\ldots,(\lambda_1-\beta)^{-1}\).
+Min--max therefore gives the verified lower endpoints
+\(\beta+1/b_{5-k}\) for \(k=1,\ldots,4\). Upper endpoints come from
+the Rayleigh--Ritz pencil on \(U\), verified by interval pivots.
+The recorded lower bounds use the full residual and one proven
+spectral count. The timing includes the coarse verification.
+
+\subsection{Timing protocol and independent checks}
+
+For each method, a fresh process tests increasing integer tensor
+cutoffs starting at \(M=6\). It stops upon meeting the tightest
+tested width \(10^{-10}\) or reaching \(M=12\).
+The criterion for any intermediate target is that the largest of
+the widths of the three indexed intervals, for \(k=2,3,4\), be at
+most that target. Tables use the first passing cutoff and cumulative
+wall-clock time measured from before assembly to the end of
+verification at that cutoff, including the preceding cutoffs.
+Peak resident memory is the operating-system high-water mark for
+the worker process up to that point, including imports and
+compiled numerical libraries. We use three serial repeats per
+method, alternating the order, with one BLAS thread and 128-bit
+Arb precision. Python startup, the independent collocation
+cross-check, and file output are outside the timing window.
+
+The scale tests use a separate worker per cutoff and include
+the certified counts at four shifts in addition to the three
+brackets. This added verification is included in the scale timing.
+The floating-point proposals use one fixed starting seed for
+reproducibility. The independent sine collocation calculation
+uses 20 interior points per axis and multiplies a sampled
+potential in physical coordinates. Its values are checked against
+the enclosures with an absolute tolerance \(10^{-10}\) for the
+comparison. The independently certified Lehmann and Schur
+intervals for both the full-strength and the weakly perturbed cube are checked for
+nonempty intersections. The overlap test uses their stored
+endpoints with no numerical tolerance.
+We additionally recomputed the complementary pencils in the same
+8000-mode space as the largest Schur example. All three pairs of
+certified intervals again intersected. This check uses
+\texttt{--worker lehmann --cutoffs 20} and is outside the
+performance table.
+
+\begin{table}[tb]
+\centering
+\caption{Attained maximum certified width across \(\lambda_2,\lambda_3,\lambda_4\)
+at the first passing cutoff for each target. Entries are medians of three runs.
+The methods solve to a common width threshold and can overshoot it by
+different amounts.}
+\label{tab:attained-widths}
+\input{tables/tab_continuum_attained}
+\end{table}
+
+\begin{table}[tb]
+\centering
+\caption{Verified near-triplet in the full 4096-mode block, with
+all asymmetric cosine terms scaled by \(1/128\).
+Decimal endpoints are rounded outwards.}
+\label{tab:near-triplet}
+\input{tables/tab_continuum_near_triplet}
+\end{table}
+
+Tables~\ref{tab:attained-widths} and \ref{tab:near-triplet}
+give the attained widths and the near-triplet endpoints,
+respectively. The full comparison ran on a Windows 11
+machine with an Intel Core i5-1340P and about \(15.7\) GiB of
+physical memory, using Python 3.11.7, NumPy 2.2.6, SciPy 1.15.3
+and python-flint 0.9.0.
+
+\subsection{Applicability of the composite projection estimate}
+
+For the Dirichlet counterpart of Liu's composite estimate
+\citep[Theorem~4.12 and Remark~4.15]{liu2026spectral}, write
+\(g_\tau(z)=z/(1+z/\tau)\) and let \(r_{k,N}\) be the standard
+Ritz value at sine cutoff \(N\) for the full asymmetric potential.
+For a bandlimited under-approximation \(W\leq V\) and nonnegative
+shift \(s\), the weighted projection is contractive in its
+weighted norm. Hence the composite Ritz value is at most
+\(r_{k,N}+s\). The lower endpoint produced by the estimate
+is at most \(g_{\tau_N}(r_{k,N}+s)-s\), which decreases with
+\(s\geq0\) for \(r_{k,N}>0\). This grants the optimistic
+upper limit \(g_{\tau_N}(r_{k,N})\) on the lower endpoint.
+Here \(\tau_N=\pi^2[(N+1)^2+2]/2\) is the first omitted
+kinetic energy.
+
+For \(6\leq N\leq20\), the verified Rayleigh--Ritz upper
+endpoint for \(\lambda_4\) at \(N=6\) bounds \(r_{4,N}\)
+from above. Using that endpoint and \(\tau_{20}\) simultaneously
+gives an optimistic composite lower endpoint of at most
+\(31.048424\), rounded up. Subtracting it from the verified
+Schur lower endpoint at \(M=20\) gives a minimum possible
+width greater than \(0.447\) for that projection formula
+over these cutoffs. This bound concerns the attainable
+interval at the tested cutoffs. It does not measure the
+time or memory of a composite implementation at larger cutoffs.
+
+To reproduce the measurements, run the following command from the
+repository root.
+\begin{quote}\ttfamily
+python scripts/benchmark\_continuum.py
+\end{quote}
+The record at \path{runs/continuum_spectral/benchmark.json} includes
+per-repeat trials, failed checks, endpoints, elapsed times, and
+memory. The manuscript tables report summaries of these measurements.

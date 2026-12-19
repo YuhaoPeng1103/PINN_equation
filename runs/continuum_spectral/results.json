@@ -1,0 +1,716 @@
+{
+  "precision_bits": 128,
+  "step": {
+    "rows": [
+      {
+        "cutoff": 32,
+        "index": 1,
+        "lower": -49.95720053623509,
+        "upper": -48.92456671145967,
+        "width": 1.0326338247754236,
+        "count_at_lower_at_most": 0,
+        "count_at_upper_at_least": 1,
+        "ritz_proposal": -48.92456671147967,
+        "elapsed_seconds": 0.11057230000000118
+      },
+      {
+        "cutoff": 64,
+        "index": 1,
+        "lower": -49.00537740189153,
+        "upper": -48.97325773548581,
+        "width": 0.03211966640571973,
+        "count_at_lower_at_most": 0,
+        "count_at_upper_at_least": 1,
+        "ritz_proposal": -48.97325773550581,
+        "elapsed_seconds": 0.023809799999980896
+      },
+      {
+        "cutoff": 128,
+        "index": 1,
+        "lower": -48.98358315235326,
+        "upper": -48.97991623041377,
+        "width": 0.003666921939490919,
+        "count_at_lower_at_most": 0,
+        "count_at_upper_at_least": 1,
+        "ritz_proposal": -48.97991623043377,
+        "elapsed_seconds": 0.18216979999999694
+      },
+      {
+        "cutoff": 256,
+        "index": 1,
+        "lower": -48.98135660296375,
+        "upper": -48.98089705473717,
+        "width": 0.0004595482265798978,
+        "count_at_lower_at_most": 0,
+        "count_at_upper_at_least": 1,
+        "ritz_proposal": -48.98089705475717,
+        "elapsed_seconds": 1.003666399999986
+      }
+    ],
+    "matching_reference": [
+      -48.981047959474026,
+      -48.98104795947202
+    ],
+    "fd_4001": {
+      "exclude_interface": -48.97737542282895,
+      "include_interface": -48.98477863529914
+    },
+    "neural_trials": [
+      {
+        "seed": 0,
+        "file": "runs/seeds/certs5_rayleigh/finite_well_0/seed0/wavefunction.npz",
+        "shift": -48.980545339513185,
+        "window": [
+          -49.7,
+          -46.5
+        ],
+        "counts": [
+          0,
+          1
+        ],
+        "residual_upper": 0.7758375877212542,
+        "sin_angle_upper": 0.31276896066472015,
+        "energy_upper": -48.98054533951318,
+        "energy_sin_angle_upper": 0.01808157944796842
+      },
+      {
+        "seed": 1,
+        "file": "runs/seeds/certs5_rayleigh/finite_well_0/seed1/wavefunction.npz",
+        "shift": -48.98000330710897,
+        "window": [
+          -49.7,
+          -46.5
+        ],
+        "counts": [
+          0,
+          1
+        ],
+        "residual_upper": 0.8312520632547549,
+        "sin_angle_upper": 0.33518183660157075,
+        "energy_upper": -48.980003307108966,
+        "energy_sin_angle_upper": 0.02335348961305773
+      },
+      {
+        "seed": 2,
+        "file": "runs/seeds/certs5_rayleigh/finite_well_0/seed2/wavefunction.npz",
+        "shift": -48.98001743315616,
+        "window": [
+          -49.7,
+          -46.5
+        ],
+        "counts": [
+          0,
+          1
+        ],
+        "residual_upper": 0.8409607734985408,
+        "sin_angle_upper": 0.33909470242243517,
+        "energy_upper": -48.980017433156156,
+        "energy_sin_angle_upper": 0.023231285036237215
+      }
+    ]
+  },
+  "cube": [
+    {
+      "split": 0,
+      "rows": [
+        {
+          "cutoff": 4,
+          "dimension": 64,
+          "max_block_dimension": 8,
+          "enclosures": [
+            {
+              "index": 1,
+              "lower": 21.017164567316858,
+              "upper": 21.028954050025778,
+              "width": 0.011789482708920218,
+              "count_at_lower_at_most": 0,
+              "count_at_upper_at_least": 1,
+              "ritz_proposal": 21.055266251939607,
+              "ritz_upper": 21.055266251959605,
+              "projection_baselines": {
+                "range_lower": 8.552387806512215,
+                "tail_refined_lower": 14.251677333311175,
+                "tail_gram_quotient_upper": 1.4761603995414476
+              }
+            },
+            {
+              "index": 2,
+              "lower": 31.405810867145984,
+              "upper": 31.40813324234911,
+              "width": 0.002322375203124949,
+              "count_at_lower_at_most": 1,
+              "count_at_upper_at_least": 4,
+              "ritz_proposal": 31.41474802420292,
+              "ritz_upper": 31.414748024222916,
+              "projection_baselines": {
+                "range_lower": 12.132771525320413,
+                "tail_refined_lower": 20.38962294963426,
+                "tail_gram_quotient_upper": 1.4761603995414476
+              },
+              "sector_projection_baselines": {
+                "range_lower": 14.840923974037706,
+                "tail_refined_lower": 21.39879977736201,
+                "tail_gram_quotient_upper": 0.9821079512721664
+              },
+              "sector_temple": {
+                "lower": 31.365414560322453,
+                "upper": 31.414748024202908,
+                "next_sector_level_lower": 57.0872308076255
+              }
+            }
+          ],
+          "elapsed_seconds": 0.16348529999999073
+        },
+        {
+          "cutoff": 6,
+          "dimension": 216,
+          "max_block_dimension": 27,
+          "enclosures": [
+            {
+              "index": 1,
+              "lower": 21.022929487943696,
+              "upper": 21.022945875100305,
+              "width": 1.6387156609454223e-05,
+              "count_at_lower_at_most": 0,
+              "count_at_upper_at_least": 1,
+              "ritz_proposal": 21.02302525275829,
+              "ritz_upper": 21.02302525277829,
+              "projection_baselines": {
+                "range_lower": 12.980819072451657,
+                "tail_refined_lower": 17.122701235573924,
+                "tail_gram_quotient_upper": 0.6831099281795647
+              }
+            },
+            {
+              "index": 2,
+              "lower": 31.40685996014824,
+              "upper": 31.40686197611641,
+              "width": 2.0159681710651967e-06,
+              "count_at_lower_at_most": 1,
+              "count_at_upper_at_least": 4,
+              "ritz_proposal": 31.406873600563713,
+              "ritz_upper": 31.40687360058371,
+              "projection_baselines": {
+                "range_lower": 18.5002305066271,
+                "tail_refined_lower": 24.909360000962863,
+                "tail_gram_quotient_upper": 0.6831099281795647
+              },
+              "sector_projection_baselines": {
+                "range_lower": 20.320425750571914,
+                "tail_refined_lower": 25.26477406819978,
+                "tail_gram_quotient_upper": 0.51510205845239
+              },
+              "sector_temple": {
+                "lower": 31.406724192096085,
+                "upper": 31.406873600563728,
+                "next_sector_level_lower": 57.0872308076255
+              }
+            }
+          ],
+          "elapsed_seconds": 0.4846195999999736
+        },
+        {
+          "cutoff": 8,
+          "dimension": 512,
+          "max_block_dimension": 64,
+          "enclosures": [
+            {
+              "index": 1,
+              "lower": 21.02293696687002,
+              "upper": 21.02293697625904,
+              "width": 9.389019339778315e-09,
+              "count_at_lower_at_most": 0,
+              "count_at_upper_at_least": 1,
+              "ritz_proposal": 21.022937053519442,
+              "ritz_upper": 21.02293705353944,
+              "projection_baselines": {
+                "range_lower": 15.569303694359206,
+                "tail_refined_lower": 18.53205239856368,
+                "tail_gram_quotient_upper": 0.39237031037210435
+              }
+            },
+            {
+              "index": 2,
+              "lower": 31.406860820567804,
+              "upper": 31.406860821391078,
+              "width": 8.232738935021189e-10,
+              "count_at_lower_at_most": 1,
+              "count_at_upper_at_least": 4,
+              "ritz_proposal": 31.40686082878605,
+              "ritz_upper": 31.40686082880605,
+              "projection_baselines": {
+                "range_lower": 22.449407089726176,
+                "tail_refined_lower": 27.202901447983823,
+                "tail_gram_quotient_upper": 0.39237031037210435
+              },
+              "sector_projection_baselines": {
+                "range_lower": 23.714565287759143,
+                "tail_refined_lower": 27.352678010594502,
+                "tail_gram_quotient_upper": 0.31485906775030925
+              },
+              "sector_temple": {
+                "lower": 31.406860682154974,
+                "upper": 31.406860828786062,
+                "next_sector_level_lower": 57.0872308076255
+              }
+            }
+          ],
+          "elapsed_seconds": 2.1857530999999994
+        }
+      ],
+      "collocation_reference": [
+        21.02293697113836,
+        31.406860820923015,
+        31.40686082092432,
+        31.406860820924805,
+        43.89127965077647
+      ],
+      "cluster_edges": [
+        25.0,
+        40.0
+      ],
+      "cluster_counts": [
+        1,
+        4
+      ],
+      "sector_counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "count_at_31_2": 1,
+      "sector_counts_at_31_2": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sector_signs": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "cluster_trial_angles": [
+        {
+          "window": [
+            25.0,
+            40.0
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "residual_upper": 0.0019405000273563144,
+          "sin_angle_upper": 0.00022581969041729908
+        },
+        {
+          "window": [
+            25.0,
+            40.0
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "residual_upper": 0.001940500027356277,
+          "sin_angle_upper": 0.00022581969041729583
+        },
+        {
+          "window": [
+            25.0,
+            40.0
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "residual_upper": 0.0019405000273562906,
+          "sin_angle_upper": 0.00022581969041729808
+        }
+      ],
+      "cluster_sin_angle_upper": 0.00022581969041729908
+    },
+    {
+      "split": 1,
+      "rows": [
+        {
+          "cutoff": 4,
+          "dimension": 64,
+          "max_block_dimension": 8,
+          "enclosures": [
+            {
+              "index": 1,
+              "lower": 20.644917690023913,
+              "upper": 20.656381817319662,
+              "width": 0.011464127295749194,
+              "count_at_lower_at_most": 0,
+              "count_at_upper_at_least": 1,
+              "ritz_proposal": 20.680862886832323,
+              "ritz_upper": 20.68086288685232
+            },
+            {
+              "index": 2,
+              "lower": 30.96190492016012,
+              "upper": 30.96415731491164,
+              "width": 0.002252394751518949,
+              "count_at_lower_at_most": 1,
+              "count_at_upper_at_least": 3,
+              "ritz_proposal": 30.97037146922137,
+              "ritz_upper": 30.970371469241368
+            },
+            {
+              "index": 4,
+              "lower": 31.488476294550086,
+              "upper": 31.490687587655216,
+              "width": 0.002211293105130352,
+              "count_at_lower_at_most": 3,
+              "count_at_upper_at_least": 4,
+              "ritz_proposal": 31.496609198024913,
+              "ritz_upper": 31.49660919804491
+            }
+          ],
+          "elapsed_seconds": 0.1429984000000104
+        },
+        {
+          "cutoff": 6,
+          "dimension": 216,
+          "max_block_dimension": 27,
+          "enclosures": [
+            {
+              "index": 1,
+              "lower": 20.65049938825414,
+              "upper": 20.650515009560866,
+              "width": 1.562130672638773e-05,
+              "count_at_lower_at_most": 0,
+              "count_at_upper_at_least": 1,
+              "ritz_proposal": 20.650587564477814,
+              "ritz_upper": 20.650587564497812
+            },
+            {
+              "index": 2,
+              "lower": 30.962917464334957,
+              "upper": 30.9629193984663,
+              "width": 1.9341313439724672e-06,
+              "count_at_lower_at_most": 1,
+              "count_at_upper_at_least": 3,
+              "ritz_proposal": 30.962930205424534,
+              "ritz_upper": 30.962930205444533
+            },
+            {
+              "index": 4,
+              "lower": 31.48948096310789,
+              "upper": 31.489482803590505,
+              "width": 1.8404826143125774e-06,
+              "count_at_lower_at_most": 3,
+              "count_at_upper_at_least": 4,
+              "ritz_proposal": 31.489492821030016,
+              "ritz_upper": 31.489492821050014
+            }
+          ],
+          "elapsed_seconds": 0.5455799999999726
+        },
+        {
+          "cutoff": 8,
+          "dimension": 512,
+          "max_block_dimension": 64,
+          "enclosures": [
+            {
+              "index": 1,
+              "lower": 20.650506422280333,
+              "upper": 20.650506431069452,
+              "width": 8.789118766117099e-09,
+              "count_at_lower_at_most": 0,
+              "count_at_upper_at_least": 1,
+              "ritz_proposal": 20.650506500431355,
+              "ritz_upper": 20.650506500451353
+            },
+            {
+              "index": 2,
+              "lower": 30.962918281488676,
+              "upper": 30.962918282274057,
+              "width": 7.853806494040327e-10,
+              "count_at_lower_at_most": 1,
+              "count_at_upper_at_least": 3,
+              "ritz_proposal": 30.962918289084726,
+              "ritz_upper": 30.962918289104724
+            },
+            {
+              "index": 4,
+              "lower": 31.489481741907706,
+              "upper": 31.48948174263381,
+              "width": 7.261036216732464e-10,
+              "count_at_lower_at_most": 3,
+              "count_at_upper_at_least": 4,
+              "ritz_proposal": 31.489481748748318,
+              "ritz_upper": 31.489481748768316
+            }
+          ],
+          "elapsed_seconds": 2.462557899999979
+        }
+      ],
+      "collocation_reference": [
+        20.65050642620204,
+        30.962918281824397,
+        30.96291828182469,
+        31.48948174221857,
+        43.37628630164985
+      ],
+      "cluster_edges": [
+        25.0,
+        40.0
+      ],
+      "cluster_counts": [
+        1,
+        4
+      ],
+      "sector_counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "count_at_31_2": 3,
+      "sector_counts_at_31_2": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sector_signs": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "cluster_trial_angles": [
+        {
+          "window": [
+            25.0,
+            40.0
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "residual_upper": 0.001872762303581887,
+          "sin_angle_upper": 0.0002072308698193943
+        },
+        {
+          "window": [
+            25.0,
+            40.0
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "residual_upper": 0.0018727623035818984,
+          "sin_angle_upper": 0.00020723086981939555
+        },
+        {
+          "window": [
+            25.0,
+            40.0
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "residual_upper": 0.0017565733998758,
+          "sin_angle_upper": 0.00020640028586008222
+        }
+      ],
+      "cluster_sin_angle_upper": 0.00020723086981939555
+    }
+  ],
+  "cube_no_reflection": {
+    "cutoff": 6,
+    "dimension": 216,
+    "shifts": [
+      25.0,
+      31.192451278141878,
+      31.37361778491002,
+      40.0
+    ],
+    "counts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "enclosures": [
+      {
+        "index": 2,
+        "lower": 31.133387658794817,
+        "upper": 31.13339218614671,
+        "width": 4.527351894267895e-06,
+        "count_at_lower_at_most": 1,
+        "count_at_upper_at_least": 2,
+        "ritz_proposal": 31.13340503895311
+      },
+      {
+        "index": 3,
+        "lower": 31.251510370137044,
+        "upper": 31.251516493127554,
+        "width": 6.1229905092829995e-06,
+        "count_at_lower_at_most": 2,
+        "count_at_upper_at_least": 3,
+        "ritz_proposal": 31.251532940637038
+      },
+      {
+        "index": 4,
+        "lower": 31.495719076692488,
+        "upper": 31.495725579077472,
+        "width": 6.502384984230503e-06,
+        "count_at_lower_at_most": 3,
+        "count_at_upper_at_least": 4,
+        "ritz_proposal": 31.495742821819803
+      }
+    ],
+    "collocation_reference": [
+      20.603729989616546,
+      31.13339059438826,
+      31.251514365139816,
+      31.49572333485009,
+      43.788169873553954
+    ]
+  }
+}

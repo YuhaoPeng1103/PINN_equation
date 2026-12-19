@@ -1,0 +1,104 @@
+{
+  "environment": {
+    "python": "3.11.7",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "flint": "0.9.0",
+    "psutil": "5.9.0",
+    "precision_bits": 128
+  },
+  "separable_3d_well": {
+    "reference_3d_1d_matching": {
+      "lower": -146.9431438756386,
+      "upper": -146.94314387563847
+    },
+    "cutoffs": [
+      {
+        "cutoff": 10,
+        "sector_dim": 125,
+        "elapsed_s": 5.890331100001276,
+        "lower": -147.5211170976568,
+        "upper": -146.83745956341448,
+        "width": 0.6836575342423147,
+        "count_at_lower": 0,
+        "count_at_upper": 1
+      },
+      {
+        "cutoff": 12,
+        "sector_dim": 216,
+        "elapsed_s": 12.230988799999977,
+        "lower": -147.12233122540337,
+        "upper": -146.89794711107845,
+        "width": 0.22438411432491992,
+        "count_at_lower": 0,
+        "count_at_upper": 1
+      },
+      {
+        "cutoff": 14,
+        "sector_dim": 343,
+        "elapsed_s": 36.615084099999876,
+        "lower": -147.0597549039891,
+        "upper": -146.8995268730265,
+        "width": 0.16022803096259966,
+        "count_at_lower": 0,
+        "count_at_upper": 1
+      }
+    ]
+  },
+  "nonseparable_3d_dot": {
+    "cutoffs": [
+      {
+        "cutoff": 6,
+        "dimension": 216,
+        "assembly_s": 0.4621009000002232,
+        "schur_total_s": 1.312533500000427,
+        "peak_rss_mib": 124.12109375,
+        "schur": {
+          "lower": -10.040489913968488,
+          "upper": -9.535995458151726,
+          "width": 0.5044944558167616,
+          "count_at_lower": 0,
+          "count_at_upper": 1
+        },
+        "zm": {
+          "beta": 1.5028416287576398,
+          "count_at_beta": 1,
+          "lower": -19.574767887118938,
+          "upper": -9.535995458152746,
+          "width": 10.038772428966194
+        },
+        "intersection": [
+          -10.040489913968488,
+          -9.535995458152746
+        ]
+      },
+      {
+        "cutoff": 8,
+        "dimension": 512,
+        "assembly_s": 3.4250949999986915,
+        "schur_total_s": 10.728778799999418,
+        "peak_rss_mib": 184.4765625,
+        "schur": {
+          "lower": -9.867816098855176,
+          "upper": -9.688716822887477,
+          "width": 0.17909927596769928,
+          "count_at_lower": 0,
+          "count_at_upper": 1
+        },
+        "zm": {
+          "beta": 1.344816806798013,
+          "count_at_beta": 1,
+          "lower": -15.82958095095604,
+          "upper": -9.6887168228885,
+          "width": 6.14086412806754
+        },
+        "intersection": [
+          -9.867816098855176,
+          -9.6887168228885
+        ]
+      }
+    ]
+  }
+}

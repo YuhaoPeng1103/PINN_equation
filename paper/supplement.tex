@@ -1,0 +1,69 @@
+% !TeX program = pdflatex
+\documentclass[preprint,12pt,number]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,multirow,tikz,pgfplots,subcaption,hyperref,microtype}
+\hypersetup{pdfauthor={Yuhao Peng, Chunyang Chen}}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\pgfplotsset{compat=1.17}
+\graphicspath{{figures/}}
+\newcommand{\Hh}{H_h}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\spec}{\sigma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary material for the verified spectral counts study
+of Dirichlet Schr\"odinger operators on boxes}
+\author[inst1]{Yuhao Peng\fnref{equal}\corref{cor1}}
+\ead{pngyuo@cug.edu.cn}
+\ead[url]{https://orcid.org/0009-0004-3302-9050}
+\author[inst1]{Chunyang Chen\fnref{equal}}
+\fntext[equal]{These authors contributed equally to this work.}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={School of Mathematics and Physics,
+China University of Geosciences (Wuhan)}, city={Wuhan}, state={Hubei}, postcode={430074},
+country={China}}
+\end{frontmatter}
+
+\section{Scope of the finite-difference study}
+\label{sec:intro}
+This supplement records the prior grid-based study of neural
+eigenfunctions and degenerate subspaces. Its residual and inertia
+certificates concern the finite-difference Hamiltonian \(\Hh\).
+The supplementary variational experiment studies what a conforming
+interpolant can establish about the continuum without a tail estimate.
+The companion article develops the continuous two-sided count and
+the three-dimensional Galerkin experiments.
+
+\input{sections/02_certificate}
+\input{sections/03_protocol}
+\input{sections/05_certified}
+\input{sections/05_results}
+
+\section{Interpreting the grid certificates}
+\label{sec:discussion}
+The width of the discrete certificate depends on the trial residual and
+the available gaps. Small gaps limit state identification and can turn
+the cluster into the natural object of certification. In the
+finite-depth well, the discretization error can dominate the discrete
+residual or the width of its enclosure. The alignment experiment in
+Section~\ref{sec:discretization} identifies this effect independently
+of the training procedure.
+
+\appendix
+\input{sections/08_appendix}
+\input{sections/continuum_benchmark_supplement}
+\bibliographystyle{elsarticle-num}
+{\small
+\bibliography{refs}
+}
+\end{document}

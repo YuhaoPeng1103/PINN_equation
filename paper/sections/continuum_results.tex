@@ -1,0 +1,560 @@
+\section{Verified enclosures on a line segment and a cube}
+\label{sec:continuum-results}
+
+\subsection{Finite-depth well with discontinuous interfaces}
+
+The well has depth \(50\) on \((-1,1)\) and zero potential elsewhere on
+\((-8,8)\), with Dirichlet conditions at \(\pm8\). The sine space is
+partitioned into the even and odd reflection sectors. An independent
+reference follows from matching the even solution in the well to the
+Dirichlet solution outside:
+\[
+ k\tan k=\kappa\coth(7\kappa),\qquad
+ k=\sqrt{2(E+50)},\quad \kappa=\sqrt{-2E}.
+\]
+The root on the branch \(0<k<\pi/2\) is the ground state because the
+matched solution has no interior zeros. The signs of the matching
+function are verified by ball arithmetic at two energies spaced by
+approximately \(2.0\times10^{-12}\) around \(-48.981047959473\).
+This reference uses the same Dirichlet walls as the certificate.
+
+\begin{table}[t]
+\centering
+\caption{Continuous ground-state enclosure for the finite-depth well.
+\(M\) is the total sine dimension before reflection reduction.
+Decimal endpoints are rounded outwards. Width refers to the
+unrounded computed bracket.}
+\label{tab:conforming-step}
+\input{tables/tab_continuum_step}
+\end{table}
+
+The verified width falls from \(1.03\) at \(M=32\) to
+\(4.60\times10^{-4}\) at \(M=256\)
+(Table~\ref{tab:conforming-step}). At each left endpoint the upper
+count bound is zero, and at each right endpoint the lower count bound
+is at least one. On the same domain, the three-point finite-difference
+problem with 4001 nodes gives \(-48.97737542\) when the interface
+nodes are outside the well and \(-48.98477864\) when they are inside.
+The two finite-difference values lie on opposite sides of the
+matching reference. Both lie outside the tightest continuous bracket.
+The step occupies the same interval in the Galerkin calculation
+regardless of the point values assigned at its interfaces.
+
+We also reconstructed three previously trained neural ground-state
+outputs using the first 256 discrete sine coefficients of their
+1999 interior samples. The verified counts below \(-49.7\) and
+\(-46.5\) are zero and one, respectively. With the continuous lower
+endpoint \(\ell\) from Table~\ref{tab:conforming-step}, the three sine
+reconstructions give \(\sin\angle\) bounds of
+\(0.0181\), \(0.0234\), and \(0.0233\) by \eqref{eq:angle-energy}.
+The full \(L^2\) residual gives bounds of \(0.313\), \(0.336\), and
+\(0.340\) for the same reconstructions and window, rounded up here.
+The energy-gap estimate is substantially tighter on this discontinuous
+problem. The certified outputs are the conforming reconstructions;
+an error bound for a neural function between sample points would also
+require bounding its distance to its reconstruction.
+
+\subsection{A three-dimensional nonseparable triplet}
+
+On \((0,1)^3\) take
+\begin{equation}
+\label{eq:cube-v}
+ V_s(x,y,z)=12(c_xc_y+c_xc_z+c_yc_z)+s\,c_x,\qquad
+ c_\alpha=\cos(2\pi\alpha),\qquad s\in\{0,1\}.
+\end{equation}
+The products couple the coordinates. The potential preserves each
+midplane reflection for both \(s\). At \(s=0\) it also preserves all
+coordinate permutations. The potential ranges used are
+\([-12,36]\) for \(s=0\) and \([-13,37]\) for \(s=1\).
+The finite compression retains all
+\(M^3\) modes with indices at most \(M\) in each coordinate.
+For even \(M\) the eight reflection sectors have dimension
+\((M/2)^3\) each. Within a sector the first omitted kinetic energy is
+the minimum obtained by raising one index to its next admissible
+value above \(M\) and setting the other indices to their smallest
+admissible values.
+
+\begin{table}[t]
+\centering
+\caption{Verified continuous levels on the nonseparable cube at \(M=8\),
+using both weighted Schur corrections. Indices list levels in ascending
+order with multiplicity. Decimal endpoints are rounded outwards.}
+\label{tab:conforming-cube}
+\resizebox{\textwidth}{!}{\input{tables/tab_continuum_cube}}
+\end{table}
+
+At \(s=0\), the endpoint counts for \((25,40)\) are 1 and 4,
+with both shifts excluded from the spectrum.
+The three levels inside the window lie in the three sectors with one
+odd reflection parity and two even parities. The count in each of those
+sectors increases by one, while the other five sectors contribute no
+eigenvalues to the window. Coordinate permutations unitarily identify
+these three sector operators, so the multiplicity is exactly three.
+This multiplicity statement uses the symmetry and the counts.
+Numerical equality of Ritz values is unnecessary.
+
+At \(s=1\) the outer counts are still 1 and 4. The exact count at
+the nonspectral shift \(31.2\) increases from 1 for \(s=0\) to 3
+for \(s=1\). In the latter case the two states in \((25,31.2)\)
+belong to the sector odd in \(y\) and the sector odd in \(z\),
+both even in the other coordinates. The \(y\)-\(z\) exchange
+symmetry makes their energies equal.
+Thus the perturbed cluster consists of a doublet and a singlet,
+separated by approximately \(0.52656\)
+(Table~\ref{tab:conforming-cube}). A trial span providing only one
+or two directions for the full window cannot have the verified
+dimension of the target cluster. At \(M=8\), taking one Ritz vector
+from each of the three contributing sectors yields a largest
+principal-angle sine below \(2.26\times10^{-4}\) at \(s=0\) and
+\(2.08\times10^{-4}\) at \(s=1\).
+
+\begin{table}[t]
+\centering
+\caption{Continuous enclosure widths for the triplet at \(s=0\).
+Sector Temple uses the Ritz trial and the analytic next-level bound
+\(7\pi^2-12\) in a single one-odd reflection sector.
+Schur + Ritz uses the same weighted lower endpoint as the two-sided
+Schur bracket and substitutes a conforming Ritz upper endpoint.}
+\label{tab:continuum-width-comparison}
+\input{tables/tab_continuum_comparison}
+\end{table}
+
+Table~\ref{tab:continuum-width-comparison} measures the effect of the
+upper correction at fixed cutoff. It also compares with a Temple
+bound using the full residual in one constituent reflection sector.
+In the sector odd in \(x\) and even in \(y,z\), the lowest kinetic
+energy is \(3\pi^2\) and the second, counting multiplicity, is
+\(7\pi^2\). The potential is bounded below by \(-12\), so the
+second eigenvalue of the sector is at least \(7\pi^2-12\). The
+Ritz trial is below that threshold. We enclose its quotient and
+residual in ball arithmetic and apply Temple's inequality in this
+sector. The Schur count also verifies the global indices and
+resolves the placement of the split levels across sectors.
+
+A second baseline uses the standard Galerkin projection estimate of
+Liu~\citep[Theorem~4.9]{liu2026spectral}. After shifting \(H\) by \(-v_-\),
+the potential is nonnegative and bounded by \(v_+-v_-\). If
+\(r_j\) are the shifted Ritz values, this estimate bounds
+\(\lambda_k(H)-v_-\) from below by \(r_k/(1+C^2 r_k)\), with
+\(C^2=(1+\min(X^2,X))/\tau_Q\) and \(X=(v_+-v_-)/r_1\).
+We evaluate this expression with proved lower endpoints for the Ritz
+values and omitted kinetic energy. We also evaluate the tail refinement
+in Liu's Lemma~4.5. It replaces \(\min(X^2,X)\) with \(g'^2\), where
+\(g'^2\) is the largest generalized eigenvalue of
+\((B^*B,A-v_- I)\) divided by \(r_1\). An interval positive-definiteness
+test verifies the upper endpoint of that generalized eigenvalue.
+At \(M=8\) the lower bounds for the triplet are about \(22.4494\)
+with the range constant and \(27.2029\) with the tail refinement.
+Restricting the projection calculation to the same sector as Temple
+gives \(23.7146\) and \(27.3527\), respectively. The weighted Schur
+lower endpoint is \(31.406860820567\) rounded outwards.
+This comparison uses Liu's standard Galerkin compression. The
+composite discretization uses a different compression.
+
+As a separate numerical check, an
+18-point-per-axis sine collocation eigensolver applies the potential
+by pointwise multiplication and the kinetic term by discrete sine
+transforms. The computed ordered values agree with the verified
+brackets in Table~\ref{tab:conforming-cube}. Certification uses the
+analytic integrals and interval counts.
+
+\subsection{Three-dimensional count without reflection reduction}
+
+Adding \(\cos(\pi x)+2\cos(\pi y)+3\cos(\pi z)\) to \(V_0\)
+breaks all three coordinate reflections and the permutation symmetry.
+Summing the absolute cosine coefficients bounds the potential by
+\([-42,42]\).
+At \(M=6\) the computation verifies one block of dimension 216.
+The counts below the four shifts \(25\), approximately \(31.19245\)
+and \(31.37362\), and \(40\) are \(1,2,3,4\), respectively.
+The counts apply to the full-precision shifts stored with the data.
+The three levels in \((25,40)\) have individual enclosures of width
+\(4.53\times10^{-6}\), \(6.12\times10^{-6}\), and
+\(6.50\times10^{-6}\), respectively. Their centers are approximately
+\(31.13339\), \(31.25151\), and \(31.49572\), and the independent
+collocation values fall inside all three enclosures. This test
+checks the two-sided count with a single verification block.
+
+\subsection{Time and memory at matched certified widths}
+
+On the same asymmetric cube we compare the cost of enclosing all
+three indexed levels \(\lambda_2,\lambda_3,\lambda_4\). A run
+reaches a target once each of the three verified intervals has
+width at most that target. Both methods use the full tensor sine
+space and increase the cutoff in the same order. The alternative
+uses Zimmermann--Mertins lower endpoints from a verified four-vector
+inverse Ritz pencil \citep{zimmermann1995variational}, and
+conforming Rayleigh--Ritz upper endpoints. It verifies the required
+index count at its inverse shift by a coarse scalar tail estimate
+before solving the small pencils. This setup cost is included.
+For the Schur method, a residual-verified elimination of a positive
+part of each finite envelope reduces the inertia factorization.
+Supplementary Appendix~B gives the finite elimination proof and
+the benchmark protocol.
+
+\begin{table}[t]
+\centering
+\caption{Time to reach the same certified width target for all
+three levels on the asymmetric cube. \(M\) is the first successful
+tensor cutoff. Time is cumulative over tested cutoffs and memory is
+peak resident memory of the worker. Both are medians of three
+serial runs on an Intel Core i5-1340P with one BLAS thread.}
+\label{tab:continuum-timing}
+\input{tables/tab_continuum_timing}
+\end{table}
+
+Both implementations reach all four targets in
+Table~\ref{tab:continuum-timing}. The Schur method usually
+uses a smaller cutoff, while the Zimmermann--Mertins calculation
+takes less time at every target on this machine. It verifies two
+small pencils once the coarse shift has been classified, whereas
+the Schur method verifies two finite envelopes for each indexed
+bracket. At \(10^{-10}\), the Schur method uses \(1000\) modes
+and \(88.9\) MiB, compared with \(1728\) modes and \(92.6\) MiB
+for the baseline. The respective median times are \(3.57\) and
+\(1.09\) s.
+The intervals from the two certified methods intersect for each
+of the three indices. The attained widths, which can lie below
+the common target, are reported in Supplementary Appendix~B.
+
+\begin{table}[t]
+\centering
+\caption{Full-block Schur verification on the asymmetric cube.
+Each row uses a separate worker and includes three energy brackets
+and the four shift-count checks. Timing excludes process startup
+and the independent spectral cross-check.}
+\label{tab:continuum-scaling}
+\input{tables/tab_continuum_scaling}
+\end{table}
+
+The scale test in Table~\ref{tab:continuum-scaling} also rechecks
+the counts \(1,2,3,4\) at the four shift locations from the
+216-mode calculation. The largest run verifies a single block of
+\(8000\) modes in \(54.6\) s with \(321\) MiB peak resident memory.
+All scaled levels retain their global
+indices and their brackets intersect the independent verified
+baseline. The approximately \(4\times 10^{-12}\) width at the
+largest cutoffs reflects the two \(2\times 10^{-12}\) margins
+used in proposing certified endpoints.
+
+As a separate near-degeneracy check we scale all three asymmetric
+cosine terms by \(1/128\). This perturbed potential still breaks
+the three reflections. At \(M=16\), the three indexed Schur
+intervals are disjoint, their nearest gap exceeds
+\(7.33\times10^{-6}\), and each intersects a verified
+Zimmermann--Mertins interval. The exact counts again increase
+one at a time at shifts separating the levels. Supplementary
+Appendix~B gives the outward-rounded endpoints.
+
+We also tested a uniform ten-shift spectral-slicing task
+(\(t_j = 15, 20, \dots, 60\)) on the full-strength asymmetric cube
+(Table~\ref{tab:continuum-slicing}). Both methods resolve all ten
+shifts at \(M=6\) with zero undecided shifts and identical cumulative
+counts \(0,0,1,1,4,4,7,7,9,10\) (revealing two three-state clusters
+in \((30,35]\) and \((40,45]\)). Zimmermann--Mertins remains faster
+on this smooth cosine problem (\(0.119\text{ s}\) vs.\ \(0.846\text{ s}\)),
+and stage-level instrumentation shows that \(62.6\%\) of the summed
+Schur stage time is spent in the Python-loop interval residual check
+rather than the sparse linear solve (\(15.3\%\)).
+
+\begin{table}[t]
+\centering
+\caption{Stage-level Schur timing breakdown and baseline comparison for
+the ten-shift spectral-slicing task on the asymmetric cosine cube
+(\(M=6\), \(216\) modes).}
+\label{tab:continuum-slicing}
+\input{tables/tab_continuum_slicing}
+\end{table}
+
+\subsection{Three-dimensional discontinuous box potentials}
+
+To test a second potential family outside the trigonometric class, we
+evaluate discontinuous piecewise-constant box potentials using exact
+analytic overlap integrals and the full tail Gram matrix
+\(G = P V^2 P - (PVP)^2\). First, a separable three-dimensional
+cross-well of depth \(50\) on \((0,4)^3\) (wells of width \(2\) centered
+in each coordinate) has exact ground-state energy \(3 E_0\), where
+\(E_0 \in (-48.9811, -48.9810)\) is the 1D ball-arithmetic matching root
+of \(k\tan k = \kappa\coth\kappa\). All seven remaining reflection
+sectors are proved empty below \(-146.0\), and the weighted Schur
+enclosure contains \(3E_0\) at every tested cutoff
+(Table~\ref{tab:continuum-step-box}).
+
+Second, on \((0,1)^3\) we combine a centered cubic well of depth
+\(-40\) on \([1/4,3/4]^3\) with an asymmetric repulsive barrier of height
+\(+20\) on \([1/2,7/8]\times[1/4,5/8]\times[1/8,1/2]\), breaking all
+reflection and permutation symmetries. At \(M=6\) (\(216\) modes) and
+\(M=8\) (\(512\) modes), the weighted Schur brackets intersect the
+independent Zimmermann--Mertins intervals while remaining \(20\times\)
+and \(34\times\) narrower, respectively, because the discontinuous jump
+slows the decay of the unweighted \(L^2\) residual used in the
+complementary pencil.
+
+\begin{table}[t]
+\centering
+\caption{Certified ground-state enclosures for three-dimensional
+discontinuous box potentials using the scalar Gram bound
+\eqref{eq:gram-envelopes}. Decimal endpoints are rounded outwards.}
+\label{tab:continuum-step-box}
+\resizebox{\textwidth}{!}{\input{tables/tab_continuum_step_box}}
+\end{table}
+
+\subsection{Residual-corrected hierarchy at fixed retained dimension}
+\label{sec:hierarchy-results}
+
+We evaluate Theorem~\ref{thm:residual-hierarchy} on the full-strength
+asymmetric cube at a \emph{fixed} retained cutoff \(M=6\)
+(\(\dim(P)=216\) modes, zero symmetry reduction). At shift \(t=32\)
+the verified contraction factor is \(q\approx 0.1912<1\). Table~\ref{tab:continuum-hierarchy}
+shows that raising the correction order \(j\) from \(0\) to \(1\) and
+\(2\) drives the Frobenius envelope separation from \(4.37\) to
+\(3.53\times10^{-3}\) and \(9.27\times10^{-6}\), and compresses the
+actual certified eigenvalue width \(w(\lambda_2)\) from
+\(4.53\times10^{-6}\) to \(4.72\times10^{-9}\) and
+\(1.97\times10^{-11}\) (a \(2.3\times10^5\times\) reduction on the exact
+same \(216\times216\) inertia matrix). All three orders yield mutually overlapping brackets across
+\(\lambda_2,\lambda_3,\lambda_4\). Compared against the strongest
+zeroth-order run reaching a comparable width in
+Table~\ref{tab:continuum-scaling} (\(M=10\), \(1000\) modes, maximum
+width \(4.82\times10^{-12}\) in \(1.67\text{ s}\)), order \(j=2\) at
+\(M=6\) uses a \(4.63\times\) smaller inertia matrix (\(216\) vs.\
+\(1000\)), though the current Python residual recursion is slower in
+wall-clock time (\(29.35\text{ s}\)) because the active omitted set
+grows to \(1432\) modes. (The larger \(M=20\) run with \(8000\) modes
+took \(54.60\text{ s}\) to reach \(4.00\times10^{-12}\).)
+
+\begin{table}[t]
+\centering
+\caption{Fixed-cutoff (\(M=6\), \(216\) retained modes) residual-corrected
+Schur hierarchy on the asymmetric 3D cosine cube. \(|Q_j|\) is the
+number of active omitted modes in \(R_j\). All brackets intersect across
+\(j=0,1,2\).}
+\label{tab:continuum-hierarchy}
+\input{tables/tab_continuum_hierarchy}
+\end{table}
+
+To verify cutoff scaling, Table~\ref{tab:continuum-hierarchy-scaling}
+reports the Frobenius envelope separation at \(t=32\) for the
+one-odd reflection sector of the symmetric cube \(V_0\) across
+\(M=4,6,8\) and \(j=0,1,2\). The empirical log-log slopes of the Frobenius separation from \(M=6\)
+to \(M=8\) jump from \(1.13\) (\(j=0\)) to \(4.36\) (\(j=1\)) and
+\(7.67\) (\(j=2\)), increasing by more than \(3.2\) per correction
+order as driven by the \(q^{2j}\) factor in \eqref{eq:hierarchy-width}.
+Because the Frobenius norm grows with matrix dimension (for finite-band
+potentials the boundary coupling rank scales as \(O(M^{d-1})\)), these
+two-point Frobenius slopes lie below the operator-norm exponents
+\(4(j+1)\); operator-norm verification requires larger cutoffs.
+
+To exercise genuine adaptive escalation, Table~\ref{tab:continuum-adaptive-shifts}
+evaluates shifts approaching the certified lower endpoint
+\(\lambda_{2,\rm lo}\) from below (where the exact count is \(1\)) at
+fixed \(M=6\). Shifts at distance \(10^{-4}\) and \(10^{-5}\) resolve
+at \(j=0\); distances \(10^{-6},10^{-7},10^{-8}\) are unresolved
+(\([1,2]\)) at \(j=0\) and resolve at \(j=1\); distances \(10^{-9}\)
+and \(10^{-10}\) require and resolve at \(j=2\).
+
+\begin{table}[t]
+\centering
+\caption{Adaptive order escalation (Algorithm~\ref{alg:continuum}) on
+the asymmetric 3D cube at fixed \(M=6\) (\(216\) retained modes) for
+shifts approaching the order-\(2\) certified lower endpoint
+\(\lambda_{2,\rm lo}=31.133390594375\) from below.}
+\label{tab:continuum-adaptive-shifts}
+\input{tables/tab_continuum_adaptive_shifts}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sisc_hierarchy.pdf}
+\caption{Residual-corrected Schur hierarchy on the asymmetric 3D cosine
+cube at fixed \(M=6\) (\(n_P=216\) retained modes). (a) Frobenius
+envelope separation at \(t=32\) and certified eigenvalue widths
+\(w(\lambda_2),w(\lambda_4)\) versus correction order \(j\). (b)
+Adaptive order escalation (Algorithm~\ref{alg:continuum}) for shifts
+approaching \(\lambda_{2,\rm lo}=31.133390594375\) from below.}
+\label{fig:sisc-hierarchy}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Envelope separation bound \(\|S_{\rm hi}^{X_j}-S_{\rm lo}^{X_j}\|_F\)
+at \(t=32\) on the symmetric 3D triplet sector across cutoff \(M\) and
+correction order \(j\).}
+\label{tab:continuum-hierarchy-scaling}
+\input{tables/tab_continuum_hierarchy_scaling}
+\end{table}
+
+\subsection{Unified residual-corrected Gram tails for discontinuous wells}
+\label{sec:near-far-results}
+
+We evaluate both Theorem~\ref{thm:near-far} (zeroth-order near/far
+weighting) and Theorem~\ref{thm:unified-step} (unified residual-corrected
+near/far method) at strictly fixed retained cutoff \(M\) on the 1D
+finite well (\(M=32\), \(16\) modes per reflection sector) and the
+nonseparable 3D quantum dot with off-center barrier (\(M=6\), \(216\)
+modes). With tight midpoint bracketing, the scalar-Gram baseline at
+\(M_{\rm near}=M\) gives width \(1.033\) on the 1D well (matching
+Table~\ref{tab:conforming-step}) and \(0.5039\) on the 3D dot.
+Zeroth-order near/far weighting (Table~\ref{tab:continuum-near-far})
+reduces the 1D width to \(0.111\) at \(M_{\rm near}=256\) (an order of
+magnitude narrower than \(1.033\)) before plateauing at the fixed-\(M\)
+zeroth-order envelope separation.
+
+\begin{table}[t]
+\centering
+\caption{Zeroth-order near/far weighted Gram-tail enclosures
+(Theorem~\ref{thm:near-far}) at fixed retained cutoff \(M\).}
+\label{tab:continuum-near-far}
+\input{tables/tab_continuum_near_far}
+\end{table}
+
+Theorem~\ref{thm:unified-step} eliminates this plateau completely
+(Table~\ref{tab:continuum-unified-step}). On the 1D finite well at
+fixed \(M=32\), enlarging \(M_{\rm near}\) from \(32\) to \(512\)
+compresses the certified bracket from \(1.033\) to
+\(5.78\times10^{-5}\) (a \(1.79\times10^4\times\) reduction on the same
+\(16\times16\) inertia matrix), strictly containing the independent
+matching root \(-48.981048\). Across matched total cutoffs
+\(M_{\rm near}=64,128,256\), the compressed widths
+(\(3.12\times10^{-2}, 3.65\times10^{-3}, 4.59\times10^{-4}\)) match or
+slightly improve upon the full-space scalar-Gram widths from
+Table~\ref{tab:conforming-step}
+(\(3.21\times10^{-2}, 3.67\times10^{-3}, 4.60\times10^{-4}\)), directly
+illustrating the dominance guarantee of Theorem~\ref{thm:dominance}.
+Doubling \(M_{\rm near}\) from \(256\) to \(512\) narrows the width by
+a factor of \(7.95\approx 2^3\) (\(N^3 w\approx 7.76\times10^3\) for
+\(N=384,512\)), consistent with the regularity-dependent
+\(O(M_{\rm near}^{-3})\) upper bound of Theorem~\ref{thm:cubic-rate}.
+On the 3D quantum dot at fixed \(M=6\) (\(216\) retained modes),
+\(M_{\rm near}=8\) attains width \(0.1790\) (matching full-space scalar
+Gram at \(M=8\) with \(512\) modes), and \(M_{\rm near}=10\) attains
+\(0.1073\) (\(4.70\times\) narrower than scalar Gram at \(M=6\) and
+\(93.6\times\) narrower than the Zimmermann--Mertins interval \(10.04\)
+at the same \emph{retained} dimension \(\dim(P)=216\), though the
+auxiliary space reaches \(\dim(W)=1000\) modes).
+
+\begin{table}[t]
+\centering
+\caption{Unified residual-corrected near/far Gram-tail enclosures
+(Theorem~\ref{thm:unified-step}) at fixed retained cutoff \(M\). Every
+1D bracket strictly contains the matching root \(-48.981048\).}
+\label{tab:continuum-unified-step}
+\resizebox{\textwidth}{!}{\input{tables/tab_continuum_unified_step}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sisc_discontinuous.pdf}
+\caption{Certified ground-state widths for discontinuous box potentials
+at fixed retained dimension. (a) 1D finite well (\(M=32\)):
+zeroth-order near/far weighting (Theorem~\ref{thm:near-far}) plateaus
+near \(0.111\), whereas unified residual correction
+(Theorem~\ref{thm:unified-step}) tracks full-space scalar Gram
+(Theorem~\ref{thm:dominance}) and decays consistently with the
+\(O(N^{-3})\) bound of Theorem~\ref{thm:cubic-rate}. (b) Nonseparable
+3D quantum dot (\(M=6\), \(n_P=216\)) compared against full-space
+scalar Gram at \(M=8\) (\(512\) modes).}
+\label{fig:sisc-discontinuous}
+\end{figure}
+
+\subsection{Amortized multi-shift certification and total-work speedup}
+\label{sec:amortized-results}
+
+To turn retained-dimension compression into end-to-end wall-clock
+speedups across multiple shifts, we evaluate
+Theorem~\ref{thm:amortized} with a single float64 anchor solve
+compressed to rank \(r=16\) (Table~\ref{tab:continuum-amortized}).
+Both comparison baselines reuse their shift-independent matrices
+(\(H_W,G_W\) for full-space scalar Gram; \(V_W,V_W^2\) for unamortized
+Theorem~\ref{thm:unified-step}); anchors are chosen near the ground
+state from a coarse estimate (exact correctness is independent of the
+anchor). On the 1D finite well (\(M=32\), \(M_{\rm near}=256\), \(20\)
+shifts spanning \([-49.5,-45.0]\)), the amortized certificate matches
+the exact count on all \(20/20\) shifts and attains the identical
+certified ground-state width \(4.59\times10^{-4}\) (strictly containing
+\(-48.981048\)). Including the one-time \(0.192\text{ s}\) setup, total
+wall-clock time is \(0.285\text{ s}\) versus \(1.822\text{ s}\) for
+unamortized Theorem~\ref{thm:unified-step} (\(6.40\times\) end-to-end;
+\(19.6\times\) online, break-even at \(3\) shifts) and
+\(10.032\text{ s}\) for full-space scalar Gram at \(M=256\)
+(\(35.2\times\) end-to-end; \(108.1\times\) online, break-even at \(1\)
+shift). On the nonseparable 3D quantum dot (\(M=6\), \(M_{\rm near}=8\),
+\(\dim(W)=512\), \(10\) shifts spanning \([-10.5,10.0]\)), the amortized
+method resolves all \(10/10\) shifts (exact counts
+\(0,0,0,1,1,1,1,1,1,1\); \(4/4\) sample checks against unamortized
+Theorem~\ref{thm:unified-step}) in \(11.00\text{ s}\) total (including
+\(2.10\text{ s}\) setup) versus \(64.98\text{ s}\) estimated from the
+unamortized per-shift rate (\(5.91\times\) end-to-end; \(7.30\times\)
+online, break-even on the first shift). Theorem~\ref{thm:rank-complexity}
+explains why modest reduced rank suffices uniformly across the window.
+
+\begin{table}[t]
+\centering
+\caption{Amortized multi-shift residual certification
+(Theorem~\ref{thm:amortized}, rank \(r=16\)) versus unamortized
+Theorem~\ref{thm:unified-step} and full-space scalar Gram at matched
+enclosure width. Speedups are per-shift online ratios relative to the
+amortized method.}
+\label{tab:continuum-amortized}
+\resizebox{\textwidth}{!}{\input{tables/tab_continuum_amortized}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sisc_amortized.pdf}
+\caption{Setup-inclusive cumulative wall-clock time versus the number
+of evaluated shifts \(K\) for amortized multi-shift residual
+certification (Theorem~\ref{thm:amortized}, rank \(r=16\)). (a) 1D
+finite well (\(M=32,M_{\rm near}=256\)): break-even occurs at \(K=3\)
+versus unamortized Theorem~\ref{thm:unified-step} and \(K=1\) versus
+full-space scalar Gram. (b) 3D quantum dot (\(M=6,M_{\rm near}=8\),
+sampled unamortized rate): break-even occurs at \(K=1\).}
+\label{fig:sisc-amortized}
+\end{figure}
+
+\section{Discussion}
+
+The unified residual-corrected framework of
+Theorems~\ref{thm:residual-hierarchy}--\ref{thm:cubic-rate} advances
+verified continuous spectral counting from a single zeroth-order
+operator bound into an arbitrarily refinable certification hierarchy
+covering both finite-band smooth potentials and discontinuous box
+potentials. Three structural conclusions govern its scope. First,
+Theorem~\ref{thm:dominance} proves that compressing an enlarged
+Galerkin space \(W=P\oplus Q_{\rm near}\) into the fixed retained
+inertia dimension \(\dim(P)\) loses no spectral-count sharpness
+relative to full-space scalar-Gram certification, while
+Theorem~\ref{thm:cubic-rate} establishes the \(O(N^{-3})\)
+regularity-dependent convergence rate observed on discontinuous wells.
+Second, Proposition~\ref{prop:neumann} makes explicit that fixed-\(M\)
+convergence arises from an odd-degree truncated Neumann approximation
+coupled with residual-based Loewner envelopes; the computational
+distinction is decoupling the dimension of the \emph{rigorous inertia
+test} from the requested accuracy via a posteriori residual
+certification.
+Third, Theorem~\ref{thm:amortized} converts retained-dimension
+compression into genuine end-to-end wall-clock speedups for multi-shift
+spectral counting: a single low-rank anchor basis (\(r=16\)) achieves
+\(19.7\times\)--\(108.2\times\) (1D) and \(7.30\times\) (3D) per-shift
+speedups at matched certified width, breaking even within \(1\)--\(3\)
+shifts while retaining full ball-arithmetic rigor for arbitrary reduced
+bases. Combining boundary coupling rank with adaptive enrichment
+of \(U\) on unresolved shifts is a natural next step for large-scale
+3D spectral slicing.
+
+The finite computations require verified potential matrix elements
+and a bound on the omitted couplings. Those inputs are available
+analytically for the two classes treated here. A sampled black-box
+potential would need additional verified approximation data.
+The weighted count also requires a positive tail at the chosen
+shift. Higher targets can require larger truncations, and uncertain
+interval pivots or unequal envelope counts can leave a shift
+unresolved. Scaling to general geometries remains open.
+
+The earlier finite-difference study accompanies this article as
+Supplementary Material. It retains the test of independently
+trained outputs that collapse onto one representative of a discrete
+degenerate level, the discrete count safeguards and the training
+ablations. The continuous experiments use conforming functions and
+an operator-level count in place of that study's finite-difference
+count.

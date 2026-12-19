@@ -1,0 +1,832 @@
+\section{Continuous spectral counts from a finite compression}
+\label{sec:continuum-method}
+
+Consider \(H=T+V\), where \(T=-\tfrac12\Delta_D\) on a bounded
+rectangular box \(\Omega=\prod_{i=1}^d(0,L_i)\) and \(V\) is real and
+essentially bounded. The operator is self-adjoint on \(D(T)\) and has
+compact resolvent. Its form domain is \(H^1_0(\Omega)\). Write \(N_H(t)\)
+for the number of eigenvalues strictly below \(t\), counted with
+multiplicity, and number the eigenvalues from 1. The orthonormal
+Dirichlet sine functions are
+\[
+ e_{\boldsymbol m}(x)
+ =\prod_{i=1}^d \sqrt{2/L_i}\,\sin(\pi m_i x_i/L_i),\qquad
+ T e_{\boldsymbol m}=\tau_{\boldsymbol m}e_{\boldsymbol m},\qquad
+ \tau_{\boldsymbol m}=\frac{\pi^2}{2}\sum_{i=1}^d \frac{m_i^2}{L_i^2}.
+\]
+Let \(P\) project onto a finite collection of these functions and let \(Q=I-P\).
+The finite compression is \(A=PHP\) and the coupling is \(B=QVP\).
+Since \(P\) reduces \(T\), \(QTP=0\). Each compression acts on the
+range of its projector. On \(QL^2\), the tail compression of \(H\)
+is self-adjoint on \(QD(T)\) by bounded perturbation.
+All formulas below also apply within a reducing
+reflection sector. Summing the sector counts gives the total count.
+
+\subsection{Schur bounds and spectral classification}
+
+\begin{theorem}
+\label{thm:continuous-count}
+Let \(v_-\leq V\leq v_+\) almost everywhere and let \(\tau_Q\) be a lower
+bound on the kinetic energies in \(Q\). If \(t<\tau_Q+v_-\), set
+\begin{align*}
+ D_\pm(t)&=Q(T+v_\pm-t)Q,\\
+ S_{\rm lo}(t)&=A-tI-B^*D_-(t)^{-1}B,\\
+ S_{\rm hi}(t)&=A-tI-B^*D_+(t)^{-1}B .
+\end{align*}
+Then
+\begin{equation}
+ \label{eq:continuum-count}
+ n_-(S_{\rm hi}(t))\ \leq\ N_H(t)\ \leq\ n_-(S_{\rm lo}(t)).
+\end{equation}
+If both matrices are nonsingular and their negative inertias agree, the
+common value is the exact count and \(t\notin\sigma(H)\).
+For arbitrary bounded \(V\), a second pair of matrices satisfying the same
+conclusions is
+\begin{equation}
+ \label{eq:gram-envelopes}
+ S_{\rm lo}^{\rm G}(t)=A-tI-\frac{G}{\tau_Q+v_--t},
+ \qquad S_{\rm hi}^{\rm G}(t)=A-tI,\qquad
+ G=PV^2P-(PVP)^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The tail operator \(C=Q(H-t)Q\) is strictly positive. Completing the
+square in the quadratic form of \(H-t\), for \(p\in P L^2\) and
+\(q\in QH^1_0\), gives
+\[
+ \langle p,(A-tI-B^*C^{-1}B)p\rangle
+ +\|C^{1/2}(q+C^{-1}Bp)\|^2 .
+\]
+The change of variables is invertible on the form domain because
+\(C^{-1}Bp\in D(C)\). The variational characterization of negative
+inertia therefore gives \(N_H(t)=n_-(S(t))\), where
+\(S(t)=A-tI-B^*C^{-1}B\). The polarized form identity maps
+\(p\in\ker S(t)\) to \(p-C^{-1}Bp\in\ker(H-t)\), with inverse given by \(P\).
+The form inequalities \(D_-\leq C\leq D_+\) give
+\(D_+^{-1}\leq C^{-1}\leq D_-^{-1}\) and hence
+\(S_{\rm lo}\leq S\leq S_{\rm hi}\). Ordered eigenvalues preserve these
+inequalities. When the nonsingular envelopes have the same count, the
+sign of every ordered eigenvalue of \(S\) is fixed.
+Finally, \(0<C^{-1}\leq (\tau_Q+v_--t)^{-1}I\) and \(B^*B=G\) give
+\eqref{eq:gram-envelopes}.
+\end{proof}
+
+These inequalities invert the roles of the two finite envelopes for an
+indexed eigenvalue. If the upper count bound is at most \(k-1\) at \(a\)
+and the lower count bound is at least \(k\) at \(b\), then
+\(a\leq\lambda_k(H)<b\). Exact counts \(i\) and \(i+r\) at the endpoints
+identify eigenvalues \(i+1,\ldots,i+r\) in \([a,b)\).
+The same conclusion applies to \((a,b)\) once both endpoints are
+excluded from the spectrum. This cluster test requires no internal gap. An equal
+count for a reducing sector and the full space has different meanings:
+the sector count indexes its own spectrum, while the sum over all
+sectors supplies the global indices.
+
+\paragraph{Width of the two-sided Schur bracket}
+The Schur upper matrix is below the Ritz matrix in form order. The
+difference \(S_{\rm hi}-S_{\rm lo}\) is the Gram matrix of the omitted
+couplings weighted by
+\[
+ \frac{v_+-v_-}
+ {(\tau_{\boldsymbol m}+v_--t)(\tau_{\boldsymbol m}+v_+-t)} .
+\]
+Let \(r_k\) be the \(k\)-th Ritz value of \(A\) and suppose
+\(r_k<\tau_Q+v_-\). Denote the zeros of the \(k\)-th ordered eigenvalues
+of \(S_{\rm lo}(t)\) and \(S_{\rm hi}(t)\) by \(\ell_k\) and \(u_k\).
+They exist below the tail threshold: the matrices are positive for
+sufficiently negative \(t\), and their \(k\)-th eigenvalues are nonpositive
+at \(r_k\). For \(t_2>t_1\) below the threshold, each matrix decreases
+by at least \((t_2-t_1)I\) in form order. The zeros are therefore unique
+and the count inequality gives \(\ell_k\leq\lambda_k(H)\leq u_k\leq r_k\).
+At \(t=\ell_k\), the \(k\)-th eigenvalue of \(S_{\rm hi}(\ell_k)\)
+is at most \(\|S_{\rm hi}(\ell_k)-S_{\rm lo}(\ell_k)\|\). The same
+monotonicity bounds the distance to its zero, so
+\begin{equation}
+\label{eq:continuum-width}
+ u_k-\ell_k
+ \leq
+ \frac{(v_+-v_-)\|B\|^2}
+ {(\tau_Q+v_--r_k)(\tau_Q+v_+-r_k)} .
+\end{equation}
+For fixed \(k\) on a fixed box, nested tensor cutoffs give bounded
+Ritz values and the first omitted kinetic energy grows quadratically
+in the cutoff. Since \(B=Q(V-cI)P\) for \(c=(v_-+v_+)/2\), the
+shift-invariant bound \(\|B\|\leq(v_+-v_-)/2\) holds; hence
+\eqref{eq:continuum-width} gives an \(O(M^{-4})\) width bound.
+Computed brackets also include the endpoint search margins. The
+Ritz-to-lower comparison has the coarser uniform bound \(O(M^{-2})\),
+obtained by applying the same argument to \(A-tI\). The actual widths
+can be smaller when a target state couples weakly to the omitted modes.
+
+\subsection{Residual-corrected two-sided Schur hierarchy}
+\label{sec:residual-hierarchy}
+
+Theorem~\ref{thm:continuous-count} bounds the entire inverse \(C(t)^{-1}\)
+directly between \(D_+(t)^{-1}\) and \(D_-(t)^{-1}\). We can instead
+approximate the action of \(C(t)^{-1}\) on \(B\) by any computable
+operator \(X\) with columns in \(D(C)\) and certify only the remaining
+residual.
+
+\begin{theorem}[Residual-corrected Schur hierarchy]
+\label{thm:residual-hierarchy}
+Under the hypotheses of Theorem~\ref{thm:continuous-count}, let
+\(t<\tau_Q+v_-\) and let \(X:PL^2\to D(C)\) be any bounded operator.
+Define the residual \(R=B-CX\) and the symmetric form
+\(K_X=B^*X+X^*B-X^*CX\). Then
+\begin{equation}
+\label{eq:residual-identity}
+ B^*C(t)^{-1}B = K_X + R^*C(t)^{-1}R,
+\end{equation}
+and the finite-dimensional matrices
+\begin{equation}
+\label{eq:residual-envelopes}
+ S_{\rm lo}^{X}(t) = A-tI-K_X-R^*D_-(t)^{-1}R,
+ \qquad
+ S_{\rm hi}^{X}(t) = A-tI-K_X-R^*D_+(t)^{-1}R
+\end{equation}
+satisfy \(S_{\rm lo}^{X}(t)\preceq S(t)\preceq S_{\rm hi}^{X}(t)\), so
+that \(n_-(S_{\rm hi}^{X}(t))\leq N_H(t)\leq n_-(S_{\rm lo}^{X}(t))\).
+When \(V\) is a finite-band cosine polynomial and \(X\) has finite mode
+support, all matrices in \eqref{eq:residual-envelopes} are finitely
+computable in ball arithmetic.
+Moreover, set \(c=(v_-+v_+)/2\), \(r=(v_+-v_-)/2\),
+\(D_0=Q(T+c-t)Q\), and \(E=Q(V-cI)Q\). Define the defect-correction
+sequence \(X_0=0\), \(R_0=B\), and for \(k\geq 0\),
+\[
+ Z_k = D_0^{-1}R_k, \qquad X_{k+1} = X_k + Z_k, \qquad R_{k+1} = -EZ_k.
+\]
+Then \(R_k = B - CX_k\), the symmetric update satisfies
+\begin{equation}
+\label{eq:k-telescope}
+ K_{X_{k+1}} = K_{X_k} + R_k^*Z_k + Z_k^*R_{k+1},
+\end{equation}
+and with \(q = r/(\tau_Q + c - t) < 1\) we have \(\|R_j\|\leq q^j\|B\|\)
+and the certified matrix-envelope separation bound
+\begin{equation}
+\label{eq:hierarchy-width}
+ \|S_{\rm hi}^{X_j}(t) - S_{\rm lo}^{X_j}(t)\|
+ \ \leq\
+ \frac{(v_+-v_-)\,q^{2j}\,\|B\|^2}{(\tau_Q+v_--t)(\tau_Q+v_+-t)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Expanding \(R^*C^{-1}R = (B-CX)^*C^{-1}(B-CX)\) yields
+\(B^*C^{-1}B - B^*X - X^*B + X^*CX = B^*C^{-1}B - K_X\), proving
+\eqref{eq:residual-identity}. The domain assumption
+\(\operatorname{ran}(X)\subset D(C)\) ensures that \(CX\) and
+\(X^*CX\) are well defined. Since \(D_-\preceq C\preceq D_+\) are strictly positive (understood in
+the quadratic-form sense), operator inverse monotonicity gives
+\(D_+^{-1}\preceq C^{-1}\preceq D_-^{-1}\), so
+\(R^*D_+^{-1}R \preceq R^*C^{-1}R \preceq R^*D_-^{-1}R\). Subtracting
+from \(A-tI-K_X\) establishes \eqref{eq:residual-envelopes} and the
+inertia bounds follow from Theorem~\ref{thm:continuous-count}. For the
+defect-correction recursion, because \(E\) is bounded and
+\(D(C)=D(D_0)\), the operator \(D_0^{-1}\) maps the tail Hilbert space
+into \(D(C)\); hence every iterate preserves
+\(\operatorname{ran}(X_k)\subset D(C)\). Writing \(C=D_0+E\) gives
+\(B-CX_{k+1}=R_k-(D_0+E)D_0^{-1}R_k=-EZ_k=R_{k+1}\). Subtracting
+\eqref{eq:residual-identity} at steps \(k\) and \(k+1\) yields
+\(K_{X_{k+1}}-K_{X_k}=R_k^*C^{-1}R_k-R_{k+1}^*C^{-1}R_{k+1}
+=R_k^*Z_k+Z_k^*R_k-Z_k^*(D_0+E)Z_k=R_k^*Z_k+Z_k^*R_{k+1}\),
+and both summands \(R_k^*D_0^{-1}R_k\) and \(-Z_k^*EZ_k\) are
+self-adjoint. Finally, \(\|E\|\leq\|V-cI\|_\infty\leq r\) and
+\(\|D_0^{-1}\|\leq(\tau_Q+c-t)^{-1}\) yield
+\(\|R_{k+1}\|\leq q\|R_k\|\) with \(q<1\) since
+\(t<\tau_Q+v_-=\tau_Q+c-r\). Applying
+\(D_-^{-1}-D_+^{-1}=(v_+-v_-)(D_-D_+)^{-1}\) to \(R_j\) yields
+\eqref{eq:hierarchy-width}.
+\end{proof}
+
+\begin{proposition}[Neumann equivalence and monotonicity of \(K_{X_j}\)]
+\label{prop:neumann}
+Let \(F=D_0^{-1/2}ED_0^{-1/2}\) and \(g=D_0^{-1/2}B\), so that
+\(\|F\|\leq q<1\) and \(C^{-1}=D_0^{-1/2}(I+F)^{-1}D_0^{-1/2}\).
+Induction on the defect-correction recursion starting from \(X_0=0\)
+yields \(D_0^{1/2}X_j=\sum_{m=0}^{j-1}(-F)^mg\) and
+\(D_0^{-1/2}R_j=(-F)^jg\) (with the empty-sum convention \(K_{X_0}=0\)
+for \(j=0\)). Substituting into
+\eqref{eq:residual-identity} gives, for every \(j\geq 1\),
+\[
+ K_{X_j} = g^*\bigl(I - F^{2j}\bigr)(I+F)^{-1}g
+         = g^*\sum_{m=0}^{2j-1}(-F)^mg,
+\]
+showing that \(K_{X_j}\) is precisely the odd-degree \((2j-1)\)
+truncated Neumann approximation to the effective Feshbach--Schur
+interaction studied by Dusson, Sigal, and Stamm
+\citep{dusson2023feshbach}. Moreover,
+\(K_{X_{k+1}}-K_{X_k}=Z_k^*(D_0-E)Z_k\succeq 0\) because \(D_0-E\succ 0\)
+under \(q<1\). Theorem~\ref{thm:residual-hierarchy} wraps this
+odd-degree Neumann approximation in the computable residual-based
+Loewner envelopes \eqref{eq:residual-envelopes}, certifying continuous
+spectral inertia directly.
+\end{proposition}
+
+\begin{corollary}[Eventual exact classification and bracket width]
+\label{cor:convergence}
+Let \(\bigl(S_{\rm lo}^{(m)}(t),S_{\rm hi}^{(m)}(t)\bigr)\) be any
+sequence of certified envelopes satisfying
+\(S_{\rm lo}^{(m)}(t)\preceq S(t)\preceq S_{\rm hi}^{(m)}(t)\) with
+separation \(\varepsilon_m(t)=\|S_{\rm hi}^{(m)}(t)-S_{\rm lo}^{(m)}(t)\|\)
+(in particular, Theorem~\ref{thm:residual-hierarchy} as \(j\to\infty\)
+or Theorem~\ref{thm:unified-step} as \(M_{\rm near}\to\infty\)).
+\begin{enumerate}
+\item[(a)] \emph{Exact classification.} For a fixed shift
+\(t\notin\sigma(H)\) below the tail threshold, set
+\(g(t)=\operatorname{dist}(0,\sigma(S(t)))>0\). Whenever
+\(\varepsilon_m(t)<g(t)\), Weyl's inequality guarantees identical
+nonzero sign patterns for both envelopes and hence exact count recovery
+in exact arithmetic. (In finite precision, ball inertia must also
+resolve the pivot signs.)
+\item[(b)] \emph{Eigenvalue-bracket width.} Let
+\([a,b]\subset(-\infty,\tau_Q+v_-)\) be a compact window containing
+\(\lambda_k(H)\) (possibly of multiplicity greater than one), and
+suppose \(\sup_{t\in[a,b]}\varepsilon_m(t)\leq\delta_m\). Since the
+exact Schur complement satisfies strong monotonicity
+\(S(t_2)\preceq S(t_1)-(t_2-t_1)I\) for \(t_2>t_1\), for any endpoint
+proposal margin \(\eta>0\) such that
+\([\lambda_k-\delta_m-\eta,\lambda_k+\delta_m+\eta]\subseteq[a,b]\)
+(or after clipping against an already certified bracket \([a,b]\)),
+the shifts \(t_{\rm lo}=\lambda_k-\delta_m-\eta\) and
+\(t_{\rm hi}=\lambda_k+\delta_m+\eta\) satisfy
+\(n_-(S_{\rm lo}^{(m)}(t_{\rm lo}))\leq k-1\) and
+\(n_-(S_{\rm hi}^{(m)}(t_{\rm hi}))\geq k\), yielding a certified
+enclosure of width at most \(2\delta_m+2\eta\) without requiring
+monotonicity of the \(t\)-dependent envelopes. (Guaranteed termination
+of finite-precision bisection additionally requires resolved numerical
+pivot signs.)
+\end{enumerate}
+\end{corollary}
+
+Two consequences distinguish Theorem~\ref{thm:residual-hierarchy} from
+Theorem~\ref{thm:continuous-count}. First, for fixed \(j\) and growing
+tensor cutoff \(M\), \(q=O(M^{-2})\) implies an \(O(M^{-4(j+1)})\)
+operator-norm separation bound. Second, for any \emph{fixed} retained
+cutoff \(M\) satisfying \(\tau_Q+v_->t\), the certified envelope
+separation converges geometrically as \(O(q^{2j})\) while the inertia
+matrix dimension \(\dim(P)=M^d\) remains independent of the requested
+tolerance (though the active omitted mode set \(Q_j\) grows with \(j\)).
+
+\subsection{Near/far Gram tails and unified residual correction for discontinuous potentials}
+\label{sec:near-far}
+
+For discontinuous potentials the rows of \(B\) do not terminate. The
+scalar Gram bound \eqref{eq:gram-envelopes} drops all kinetic weighting
+on the lower side and reverts to the Ritz matrix on the upper side. We
+recover genuine two-sided kinetic weighting by splitting the omitted
+space into a finite near tail and the remaining infinite far tail,
+\(Q = Q_{\rm near} + Q_{\rm far}\).
+
+\begin{theorem}[Near/far weighted Gram-tail envelopes]
+\label{thm:near-far}
+Let \(Q = Q_{\rm near} + Q_{\rm far}\) be an orthogonal splitting of the
+omitted sine modes, with \(Q_{\rm near}\) finite-dimensional,
+\(B_{\rm near}=Q_{\rm near}VP\), and exact far-tail Gram matrix
+\(G_{\rm far}=G-B_{\rm near}^*B_{\rm near}=B_{\rm far}^*B_{\rm far}\succeq 0\).
+Let \(\tau_{\rm far}\geq\tau_Q\) be a lower bound on the kinetic
+energies in \(Q_{\rm far}\). If \(t<\tau_Q+v_-\) (so that
+\(\tau_{\rm far}+v_--t>0\)), then
+\begin{align}
+\label{eq:near-far-lo}
+ S_{\rm lo}^{\rm nf}(t) &= A - tI
+   - \sum_{\boldsymbol m\in Q_{\rm near}}
+     \frac{b_{\boldsymbol m}^*b_{\boldsymbol m}}{\tau_{\boldsymbol m}+v_--t}
+   - \frac{G_{\rm far}}{\tau_{\rm far}+v_--t},\\
+\label{eq:near-far-hi}
+ S_{\rm hi}^{\rm nf}(t) &= A - tI
+   - \sum_{\boldsymbol m\in Q_{\rm near}}
+     \frac{b_{\boldsymbol m}^*b_{\boldsymbol m}}{\tau_{\boldsymbol m}+v_+-t}
+\end{align}
+satisfy \(S_{\rm lo}^{\rm nf}(t)\preceq S(t)\preceq S_{\rm hi}^{\rm nf}(t)\)
+and \(n_-(S_{\rm hi}^{\rm nf}(t))\leq N_H(t)\leq n_-(S_{\rm lo}^{\rm nf}(t))\).
+\end{theorem}
+
+\begin{proof}
+Because \(D_\pm(t)=Q(T+v_\pm-t)Q\) are diagonal in the sine basis, they
+are block-diagonal across \(Q_{\rm near}\oplus Q_{\rm far}\), even though
+\(C(t)\) couples the two subspaces through \(V\). By inverse
+monotonicity,
+\(B^*D_+(t)^{-1}B \preceq B^*C(t)^{-1}B \preceq B^*D_-(t)^{-1}B\).
+On the upper side,
+\(B_{\rm far}^*D_{\rm far,-}(t)^{-1}B_{\rm far}\preceq
+(\tau_{\rm far}+v_--t)^{-1}G_{\rm far}\) gives \eqref{eq:near-far-lo}.
+On the lower side, dropping the positive operator
+\(B_{\rm far}^*D_{\rm far,+}(t)^{-1}B_{\rm far}\succeq 0\) gives
+\eqref{eq:near-far-hi}.
+\end{proof}
+
+When \(Q_{\rm near}=\emptyset\), Theorem~\ref{thm:near-far} reduces to
+\eqref{eq:gram-envelopes}. For nested near-tail spaces with
+nondecreasing lower bounds \(\tau_{\rm far}\), the lower envelope is
+nondecreasing and the upper envelope is nonincreasing in Loewner order,
+so exact indexed brackets cannot widen (strict improvement requires
+nonvanishing relevant couplings). However, as \(Q_{\rm near}\) exhausts
+\(Q\), Theorem~\ref{thm:near-far} plateaus at the zeroth-order
+envelopes \(S_{\rm lo}^{(0)}(t),S_{\rm hi}^{(0)}(t)\).
+
+We remove this plateau by unifying Theorems~\ref{thm:residual-hierarchy}
+and~\ref{thm:near-far}.
+
+\begin{theorem}[Unified residual-corrected near/far Gram-tail method]
+\label{thm:unified-step}
+Let \(W=P\oplus Q_{\rm near}\) be finite-dimensional, let
+\(Q_{\rm far}=I-W\) have kinetic lower bound \(\tau_{\rm far}\geq\tau_Q\),
+and suppose \(t<\tau_Q+v_-\). For any matrix
+\(X_N:PL^2\to Q_{\rm near}L^2\) (for example, an inexact floating-point
+solution of \((Q_{\rm near}C(t)Q_{\rm near})X_N\approx Q_{\rm near}B\)),
+embed \(u_P=\bigl[\begin{smallmatrix}I_P\\ -X_N\end{smallmatrix}\bigr]:PL^2\to WL^2\).
+Set
+\[
+ M_0 = u_P^*\bigl(W(H-t)W\bigr)u_P, \qquad
+ R_N = Q_{\rm near}(H-t)u_P,
+\]
+and define the exact infinite far-tail Gram matrix
+\begin{equation}
+\label{eq:unified-gfar}
+ G_{\rm far}(X_N)
+ = R_{\rm far}^*R_{\rm far}
+ = u_P^*\bigl(WV^2W - (WVW)^2\bigr)u_P \succeq 0.
+\end{equation}
+Then the \(\dim(P)\times\dim(P)\) matrices
+\begin{align}
+\label{eq:unified-lo}
+ S_{\rm lo}^{\rm unf}(t) &= M_0 - R_N^*D_{\rm near,-}(t)^{-1}R_N
+   - \frac{G_{\rm far}(X_N)}{\tau_{\rm far}+v_--t},\\
+\label{eq:unified-hi}
+ S_{\rm hi}^{\rm unf}(t) &= M_0 - R_N^*D_{\rm near,+}(t)^{-1}R_N
+\end{align}
+satisfy \(S_{\rm lo}^{\rm unf}(t)\preceq S(t)\preceq S_{\rm hi}^{\rm unf}(t)\).
+Moreover, for the exact coercive Galerkin solution
+\((Q_{\rm near}CQ_{\rm near})X_N=Q_{\rm near}B\), one has \(R_N=0\) and
+\begin{equation}
+\label{eq:unified-width}
+ 0 \preceq S_{\rm hi}^{\rm unf}(t) - S_{\rm lo}^{\rm unf}(t)
+   = \frac{G_{\rm far}(X_N)}{\tau_{\rm far}+v_--t}
+   \preceq \frac{\|R_{\rm far}\|^2}{\tau_{\rm far}+v_--t}\,I,
+\end{equation}
+which vanishes as \(\tau_{\rm far}\to\infty\) at \emph{fixed}
+retained dimension \(\dim(P)\) because coercivity of \(C(t)\) keeps
+\(\|X_N\|\) and hence \(\|R_{\rm far}\|\) uniformly bounded.
+\end{theorem}
+
+\begin{proof}
+Direct block multiplication gives \(M_0=A-tI-K_{X_N}\) and
+\(R_N=Q_{\rm near}(B-CX_N)\). Because \(T\) preserves the orthogonal
+decomposition \(P\oplus Q_{\rm near}\oplus Q_{\rm far}\),
+\(R_{\rm far}=Q_{\rm far}(B-CX_N)=Q_{\rm far}V(I_P-X_N)=Q_{\rm far}Vu_P\).
+Since \(Q_{\rm far}=I-W\) and \(Wu_P=u_P\),
+\(R_{\rm far}^*R_{\rm far}=u_P^*V(I-W)Vu_P=u_P^*(WV^2W-(WVW)^2)u_P\),
+proving \eqref{eq:unified-gfar}. Applying
+Theorem~\ref{thm:residual-hierarchy} and bounding the far-tail
+contribution exactly as in Theorem~\ref{thm:near-far} yields
+\eqref{eq:unified-lo}--\eqref{eq:unified-hi}. When \(R_N=0\),
+\eqref{eq:unified-width} follows immediately. Since
+\((\tau_Q+v_--t)\|X_N\|\leq\|Q_{\rm near}B\|\leq\|V\|_\infty\),
+\(\|R_{\rm far}\|\leq\|V\|_\infty(1+\|X_N\|)\) is uniformly bounded
+independently of \(Q_{\rm near}\), so the envelope separation tends to
+zero as \(\tau_{\rm far}\to\infty\).
+\end{proof}
+
+\begin{corollary}[Inexact near-tail convergence]
+\label{cor:inexact-unified}
+In Theorem~\ref{thm:unified-step}, let \(\alpha(t)=\tau_Q+v_--t>0\).
+For any (possibly inexact) near-tail matrix \(X_N\) with certified
+near-tail residual \(R_N=Q_{\rm near}(B-CX_N)\), the envelope
+separation satisfies
+\[
+ \|S_{\rm hi}^{\rm unf}(t) - S_{\rm lo}^{\rm unf}(t)\|
+ \ \leq\
+ \frac{(v_+-v_-)\|R_N\|^2}{(\tau_Q+v_--t)(\tau_Q+v_+-t)}
+ + \frac{\|R_{\rm far}\|^2}{\tau_{\rm far}+v_--t},
+\]
+and \(\|X_N\|\leq\alpha(t)^{-1}(\|B\|+\|R_N\|)\). In particular, if a
+sequence of computed near-tail solves satisfies
+\(\sup_{t\in[a,b]}\|R_N(t)\|\to 0\) on a compact admissible window
+\([a,b]\subset(-\infty,\tau_Q+v_-)\) as \(\tau_{\rm far}\to\infty\),
+then coercivity keeps \(\|X_N\|\) and hence \(\|R_{\rm far}\|\)
+uniformly bounded, so the envelope separation converges uniformly to
+zero on \([a,b]\) at fixed retained dimension \(\dim(P)\).
+\end{corollary}
+
+In our implementation, \(X_N\) is proposed in double precision and
+stored as a fixed dyadic point matrix with zero-radius entries; its
+actual nonzero residual \(R_N\) is enclosed in ball arithmetic and
+added explicitly in \eqref{eq:unified-lo}--\eqref{eq:unified-hi}
+without assuming \(R_N=0\).
+
+\begin{theorem}[Dominance over full-space scalar-Gram certification]
+\label{thm:dominance}
+Under the hypotheses of Theorem~\ref{thm:unified-step} (in particular,
+\(t<\tau_Q+v_-\)), let \(W=P+Q_{\rm near}\) be the orthogonal projector
+onto the enlarged finite space, and set \(A_W=W(H-t)W\),
+\(G_W=WV^2W-(WVW)^2\), and \(\beta=\tau_{\rm far}+v_--t>0\). The
+ordinary scalar-Gram envelopes on the full enlarged space \(W\) are
+\(L_W=A_W-\beta^{-1}G_W\) and \(U_W=A_W\). Under the exact coercive
+near-tail solve \(X_N=(Q_{\rm near}CQ_{\rm near})^{-1}Q_{\rm near}B\),
+we have \(S_{\rm lo}^{\rm unf}(t)=u_P^*L_Wu_P\),
+\(S_{\rm hi}^{\rm unf}(t)=u_P^*U_Wu_P=M_0\), and
+\begin{equation}
+\label{eq:dominance}
+ n_-(U_W)
+ \ =\ n_-(S_{\rm hi}^{\rm unf}(t))
+ \ \leq\ N_H(t)
+ \ \leq\ n_-(S_{\rm lo}^{\rm unf}(t))
+ \ \leq\ n_-(L_W).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since \(R_N=0\), \eqref{eq:unified-lo}--\eqref{eq:unified-hi} reduce
+directly to \(u_P^*L_Wu_P\) and \(u_P^*U_Wu_P=M_0\). Because
+\(C_N=Q_{\rm near}(H-t)Q_{\rm near}\succ 0\) and \(M_0\) is its Schur
+complement in \(U_W\), Haynsworth inertia additivity
+\citep{haynsworth1968} gives \(n_-(U_W)=n_-(M_0)+n_-(C_N)=n_-(M_0)\).
+On the lower side, \(u_P\) is injective; by the variational
+characterization of negative inertia, restricting the quadratic form
+\(L_W\) to the subspace \(\operatorname{ran}(u_P)\subset WL^2\) yields
+\(n_-(u_P^*L_Wu_P)\leq n_-(L_W)\). Moreover, letting \(J_N\) denote the
+injection from \(Q_{\rm near}L^2\) into \(WL^2\), set
+\(G_{PN}=u_P^*G_WJ_N\) and \(D_N=C_N-\beta^{-1}J_N^*G_WJ_N\). Whenever
+\(D_N\succ 0\), congruence and Schur complementation give
+\(n_-(L_W)=n_-(S_{\rm lo}^{\rm unf}(t)-\beta^{-2}G_{PN}D_N^{-1}G_{PN}^*)\).
+Because the extra term is negative semidefinite, the compressed method
+can yield a tighter upper bound on the eigenvalue count (and hence a
+potentially tighter lower endpoint of an eigenvalue enclosure) than
+\(n_-(L_W)\) whenever it alters the negative index.
+\end{proof}
+
+\begin{theorem}[Regularity-dependent \(O(N^{-3})\) rate for step potentials]
+\label{thm:cubic-rate}
+Let \(V\) be a bounded piecewise-constant potential on a box
+\(\Omega=\prod_{i=1}^d(0,L_i)\) whose discontinuities lie on finitely
+many coordinate-aligned hyperplanes. Fix a finite retained sine space
+\(P\) and a compact admissible shift window
+\([a,b]\subset(-\infty,\tau_Q+v_-)\). Let \(Q_{\rm near}\) contain all
+omitted sine modes up to uniform tensor cutoff \(N=M_{\rm near}\)
+(so \(\tau_{\rm far}\asymp N^2\)), and let \(X_N\) be the exact
+coercive near-tail solve. Then there exist constants \(C,C'>0\)
+independent of \(N\) and \(t\in[a,b]\) such that
+\begin{equation}
+\label{eq:cubic-rate}
+ \sup_{t\in[a,b]}\|R_{\rm far}(t)\|^2 \leq \frac{C}{N},
+ \qquad
+ \sup_{t\in[a,b]}\|S_{\rm hi}^{\rm unf}(t)-S_{\rm lo}^{\rm unf}(t)\|
+ \leq \frac{C'}{N^3}.
+\end{equation}
+By Corollary~\ref{cor:convergence}(b), the exact indexed enclosure
+width decays at least as \(O(N^{-3})\) at fixed retained dimension
+\(\dim(P)\).
+\end{theorem}
+
+\begin{proof}
+For any unit vector \(p\in PL^2\), set \(w=u_Pp=p-X_Np\in WL^2\).
+Tail coercivity gives \(\|X_Np\|_{L^2}\leq\alpha(b)^{-1}\|V\|_\infty\)
+uniformly in \(N\) and \(t\in[a,b]\). Because \(Q_{\rm near}\) commutes
+with \(T\), the projected equation rearranges directly to
+\(TX_Np=Q_{\rm near}Vp-Q_{\rm near}(V-t)X_Np\), giving
+\(\|TX_Np\|_{L^2}\leq\|V\|_\infty+(\|V\|_\infty+|t|)\|X_Np\|_{L^2}\).
+Since \(P\) is a fixed finite sine space, \(\|Tp\|_{L^2}\) is uniformly
+bounded over unit \(p\in P\), and the rectangular-domain sine-basis
+estimate \(\|w\|_{H^2(\Omega)}\leq C_\Omega(\|w\|_{L^2}+\|Tw\|_{L^2})\)
+bounds \(\|w\|_{H^2(\Omega)}\) (and hence \(\|w\|_{H^1(\Omega)}\))
+uniformly in \(N\), \(t\in[a,b]\), and unit \(p\in P\).
+
+Fix a coordinate \(i\in\{1,\dots,d\}\), write \(s=x_i\) and
+\(y=x_\perp\), and let \(0=s_0<s_1<\cdots<s_J=L_i\) partition \((0,L_i)\)
+at all discontinuity hyperplanes perpendicular to the \(i\)-th axis.
+Define the transverse-\(L^2\)-valued partial sine coefficient
+\[
+ f_m(y) = \sqrt{\frac{2}{L_i}}\int_0^{L_i}
+          \sin(\kappa_m s)\,V(s,y)\,w(s,y)\,{\rm d}s,
+ \qquad \kappa_m = \frac{\pi m}{L_i}.
+\]
+Integrating by parts separately on each subinterval \((s_j,s_{j+1})\)
+and using the vanishing Dirichlet traces of \(w\) at \(s=0,L_i\) yields
+\[
+ \|f_m\|_{L^2_y}
+ \ \leq\ \frac{\sqrt{2/L_i}}{\kappa_m}
+   \left(\sum_{j=1}^{J-1}\|[V]_j\,w(s_j,\cdot)\|_{L^2_y}
+   + \|V\|_\infty\sqrt{L_i}\,\|\partial_i w\|_{L^2(\Omega)}\right),
+\]
+where \([V]_j\) denotes the bounded jump of \(V\) across \(s=s_j\).
+By the trace theorem on each fixed hyperplane \(s=s_j\),
+\(\|w(s_j,\cdot)\|_{L^2_y}\leq C_j\|w\|_{H^1(\Omega)}\), so
+\(\|f_m\|_{L^2_y}\leq C_i/m\) uniformly in \(N\), \(t\in[a,b]\), and
+unit \(p\in P\). Applying Parseval's identity in the transverse
+variables gives
+\[
+ \sum_{m_i>N}\sum_{\boldsymbol m_\perp}
+ |\langle e_{\boldsymbol m},Vw\rangle|^2
+ \ =\ \sum_{m_i>N}\|f_{m_i}\|_{L^2_y}^2
+ \ \leq\ C_i^2\sum_{m_i>N}m_i^{-2}
+ \ \leq\ \frac{C_i^2}{N}.
+\]
+Because every mode in \(Q_{\rm far}\) satisfies \(m_i>N\) for at least
+one coordinate \(i\), summing over \(i=1,\dots,d\) and taking the
+supremum over unit \(p\in P\) proves
+\(\sup_{t\in[a,b]}\|R_{\rm far}(t)\|^2\leq C/N\). Multiplying by
+\((\tau_{\rm far}+v_--t)^{-1}=O(N^{-2})\) in \eqref{eq:unified-width}
+yields the second bound in \eqref{eq:cubic-rate}.
+\end{proof}
+
+Theorem~\ref{thm:cubic-rate} establishes an upper bound \(O(N^{-3})\);
+a sharp two-sided rate \(\Theta(N^{-3})\) requires nonvanishing jump
+traces on the target coupling. Combining it with
+Corollary~\ref{cor:inexact-unified} immediately yields the inexact
+near-tail estimate
+\[
+ \sup_{t\in[a,b]}\|S_{\rm hi}^{\rm unf}(t)-S_{\rm lo}^{\rm unf}(t)\|
+ \ =\ O\!\left(N^{-3}+\sup_{t\in[a,b]}\|R_N(t)\|^2\right)
+\]
+for uniformly bounded residuals \(R_N\); thus prescribing
+\(\sup_{t\in[a,b]}\|R_N(t)\|=O(N^{-3/2})\) preserves the full cubic
+envelope convergence rate without requiring exact auxiliary solves.
+
+\begin{theorem}[Amortized multi-shift residual certification]
+\label{thm:amortized}
+Under the hypotheses of Theorem~\ref{thm:unified-step} with nonempty
+\(Q_{\rm near}\), set \(H_W=WHW\), let
+\(U:\mathbb{R}^r\to Q_{\rm near}L^2\) be \emph{any} shift-independent
+finite-dimensional basis (stored as a fixed dyadic matrix with
+zero-radius entries), and define
+\(\Phi=\operatorname{diag}(I_P,U):\mathbb{R}^{n_P+r}\to WL^2\).
+Precompute once in ball arithmetic the \((n_P+r)\times(n_P+r)\)
+matrices
+\[
+ H_\Phi=\Phi^*H_W\Phi,\qquad
+ M_\Phi=\Phi^*\Phi,\qquad
+ G_{{\rm far},\Phi}=\Phi^*\bigl(WV^2W-(WVW)^2\bigr)\Phi,
+\]
+and the quadratic near-tail residual Gram coefficients
+\[
+ \mathcal{G}_0=F_0^*F_0,\qquad
+ \mathcal{G}_1=F_0^*F_1+F_1^*F_0,\qquad
+ \mathcal{G}_2=F_1^*F_1,
+\]
+where \(F_0=Q_{\rm near}H_W\Phi\) and \(F_1=Q_{\rm near}\Phi\).
+For any shift \(t<\tau_Q+v_-\) and any fixed dyadic matrix
+\(\alpha(t)\in\mathbb{R}^{r\times n_P}\) (e.g., an approximate solution
+of the positive definite reduced system
+\([U^*C_N(t)U]\alpha(t)\approx U^*Q_{\rm near}B\) when \(U\) has full
+column rank), set
+\(u_\alpha(t)=\bigl[\begin{smallmatrix}I_P\\ -\alpha(t)\end{smallmatrix}\bigr]\),
+\(M_0(t)=u_\alpha^*(H_\Phi-tM_\Phi)u_\alpha\),
+\(G_N(t)=u_\alpha^*(\mathcal{G}_0-t\mathcal{G}_1+t^2\mathcal{G}_2)u_\alpha\),
+and \(G_{\rm far}(t)=u_\alpha^*G_{{\rm far},\Phi}u_\alpha\).
+With \(\tau_{\max}=\max_{\boldsymbol m\in Q_{\rm near}}\tau_{\boldsymbol m}\),
+the \(\dim(P)\times\dim(P)\) matrices
+\begin{align}
+\label{eq:amortized-lo}
+ S_{\rm lo}^{\rm am}(t)
+   &= M_0(t) - \frac{G_N(t)}{\tau_Q+v_--t}
+             - \frac{G_{\rm far}(t)}{\tau_{\rm far}+v_--t},\\
+\label{eq:amortized-hi}
+ S_{\rm hi}^{\rm am}(t)
+   &= M_0(t) - \frac{G_N(t)}{\tau_{\max}+v_+-t}
+\end{align}
+satisfy the ordering chain
+\(S_{\rm lo}^{\rm am}(t)\preceq S_{\rm lo}^{\rm unf}(t)\preceq S(t)
+\preceq S_{\rm hi}^{\rm unf}(t)\preceq S_{\rm hi}^{\rm am}(t)\).
+(If \(Q_{\rm near}=\emptyset\), omit the \(G_N\) terms.) At fixed retained dimension \(n_P\) and reduced rank \(r\), the online
+arithmetic cost per shift is \(O\bigl((n_P+r)^3\bigr)\) with
+\(O\bigl((n_P+r)^2\bigr)\) precomputed matrix storage, independent of
+\(|Q_{\rm near}|\) and \(Q_{\rm far}\).
+\end{theorem}
+
+\begin{proof}
+Take \(X_N=U\alpha(t)\) in Theorem~\ref{thm:unified-step}, so that
+\(u_P=\Phi u_\alpha(t)\). Direct substitution gives \(M_0(t)=M_0\) and
+\(G_{\rm far}(t)=G_{\rm far}(X_N)\). Because
+\(R_N(t)=Q_{\rm near}(H_W-tI)\Phi u_\alpha(t)=(F_0-tF_1)u_\alpha(t)\),
+expanding \(R_N(t)^*R_N(t)\) yields \(G_N(t)\) (the inner kernel is
+quadratic in \(t\); \(G_N(t)\) itself depends on \(t\) also through
+\(u_\alpha(t)\)). Since
+\(\tau_Q\leq\tau_{\boldsymbol m}\leq\tau_{\max}\) for every
+\(\boldsymbol m\in Q_{\rm near}\), we have
+\((\tau_{\max}+v_+-t)^{-1}I\preceq D_{\rm near,+}(t)^{-1}\) and
+\(D_{\rm near,-}(t)^{-1}\preceq(\tau_Q+v_--t)^{-1}I\). Substituting
+these bounds into \eqref{eq:unified-lo}--\eqref{eq:unified-hi} proves
+the ordering chain with no trust placed in \(U\) or \(\alpha(t)\).
+Assembling the reduced system costs \(O(r^2)\), solving it for \(n_P\)
+right-hand sides costs \(O(r^3+r^2n_P)\), compressing the
+\((n_P+r)\times(n_P+r)\) Gram kernels costs
+\(O((n_P+r)^2n_P+(n_P+r)n_P^2)\), and dense inertia costs \(O(n_P^3)\).
+\end{proof}
+
+Offline/online precomputation of parameter-independent residual Gram
+matrices is classical in certified reduced-basis methods
+\citep{rozza2008}. The contribution of Theorem~\ref{thm:amortized} is
+integrating that offline/online mechanism with two-sided
+Schur-complement inertia bounds and exact infinite far-tail Gram
+matrices to certify continuous spectral counts repeatedly in ball arithmetic.
+(Shifting the polynomial expansion to the anchor \(t_0\) reduces
+cancellation at large shifts.)
+
+\begin{theorem}[A priori uniform rank--accuracy bound via block inverse-Krylov]
+\label{thm:rank-complexity}
+Under the hypotheses of Theorem~\ref{thm:cubic-rate} with nonempty
+\(Q_{\rm near}\), let \([a,b]\subset(-\infty,\tau_Q+v_-)\) be a compact
+shift interval with \(a<b\) and midpoint \(t_0=(a+b)/2\) (a singleton
+\(a=b\) is handled with \(j=1\)). Set \(C_0=C_N(t_0)\),
+\(B_N=Q_{\rm near}B\), and
+\[
+ \rho = \frac{(b-a)/2}{\tau_Q+v_--t_0} \in (0,1).
+\]
+For any integer \(j\geq 1\), define the shift-independent block
+inverse-Krylov subspace
+\(U_j=\operatorname{span}\{C_0^{-1}B_N,C_0^{-2}B_N,\dots,C_0^{-j}B_N\}\)
+of dimension \(r=\dim U_j\leq jn_P\), and the explicit truncated
+resolvent trial
+\[
+ X_j(t)=\sum_{\ell=0}^{j-1}(t-t_0)^\ell C_0^{-(\ell+1)}B_N
+ \in\operatorname{ran}(U_j).
+\]
+Then \(\sup_{t\in[a,b]}\|B_N-C_N(t)X_j(t)\|\leq\rho^j\|B_N\|\), and
+there exist constants \(C_1,C_2>0\) independent of \(N\) and \(j\)
+(with explicit choice \(C_2=(\tau_Q+v_--b)^{-1}\|B\|^2\)) such that
+the exact-arithmetic envelopes of Theorem~\ref{thm:amortized} evaluated
+with \(X_N=X_j(t)\) satisfy
+\begin{equation}
+\label{eq:rank-accuracy}
+ \sup_{t\in[a,b]}\|S_{\rm hi}^{\rm am}(t)-S_{\rm lo}^{\rm am}(t)\|
+ \ \leq\ C_1 N^{-3} + C_2 \rho^{2j}.
+\end{equation}
+In particular, the constructive choice
+\[
+ j(N) = \max\!\left\{1,\,\left\lceil\frac{3\log N}{2|\log\rho|}\right\rceil\right\}
+\]
+preserves the cubic \(O(N^{-3})\) uniform envelope convergence rate
+with \(j(N)=O(\log N)\), reduced rank \(r\leq j(N)n_P=O(n_P\log N)\),
+and online per-shift arithmetic cost \(O(\log^3 N)\) at fixed \(n_P\)
+(for the exact-arithmetic constructive trial; offline construction and
+bit complexity scale separately).
+\end{theorem}
+
+\begin{proof}
+The algebraic identities of Theorem~\ref{thm:amortized} hold for
+arbitrary exact real matrices (dyadic storage is solely a requirement of
+ball-arithmetic implementation). Because \(C_N(t)=C_0-(t-t_0)I\),
+telescoping gives
+\[
+ B_N-C_N(t)X_j(t)
+ = B_N - \sum_{\ell=0}^{j-1}(t-t_0)^\ell C_0^{-\ell}B_N
+       + \sum_{\ell=0}^{j-1}(t-t_0)^{\ell+1}C_0^{-(\ell+1)}B_N
+ = (t-t_0)^j C_0^{-j}B_N.
+\]
+Since \(\|C_0^{-1}\|\leq(\tau_Q+v_--t_0)^{-1}\) and
+\(|t-t_0|\leq(b-a)/2\) on \([a,b]\), we obtain
+\(\|R_N(t)\|=\|B_N-C_N(t)X_j(t)\|\leq\rho^j\|B_N\|\leq\|B\|\)
+uniformly on \([a,b]\). Subtracting \eqref{eq:amortized-lo} from
+\eqref{eq:amortized-hi} yields
+\[
+ \|S_{\rm hi}^{\rm am}(t)-S_{\rm lo}^{\rm am}(t)\|
+ \ \leq\ \left(\frac{1}{\tau_Q+v_--t}-\frac{1}{\tau_{\max}+v_+-t}\right)\|R_N(t)\|^2
+       + \frac{\|R_{\rm far}(t)\|^2}{\tau_{\rm far}+v_--t}.
+\]
+The first coefficient lies in \([0,(\tau_Q+v_--b)^{-1}]\), giving
+\(C_2\rho^{2j}\) with \(C_2=(\tau_Q+v_--b)^{-1}\|B\|^2\). Moreover,
+\[
+ \|X_j(t)\|
+ \leq \sum_{\ell=0}^{j-1}\rho^\ell\|C_0^{-1}\|\|B_N\|
+ \leq \frac{\|B\|}{(1-\rho)(\tau_Q+v_--t_0)}
+ = \frac{\|B\|}{\tau_Q+v_--b},
+\]
+and rearranging \(R_N(t)=B_N-Q_{\rm near}(T+V-t)X_j(t)\) gives
+\(TX_j(t)=B_N-R_N(t)-Q_{\rm near}(V-t)X_j(t)\), which is bounded
+uniformly in \(N,j,t\in[a,b]\). Hence the proof of
+Theorem~\ref{thm:cubic-rate} gives
+\(\sup_{t\in[a,b]}\|R_{\rm far}(t)\|^2/(\tau_{\rm far}+v_--t)\leq C_1 N^{-3}\),
+establishing \eqref{eq:rank-accuracy}. The ceiling formula \(j(N)\)
+ensures \(\rho^{2j(N)}\leq N^{-3}\) with \(j(N)=O(\log N)\) and
+\(r\leq j(N)n_P=O(n_P\log N)\). Representing each basis block in
+reduced coordinates as \(C_0^{-(\ell+1)}B_N=UA_\ell\), Horner
+evaluation of \(\alpha_j(t)=\sum_{\ell=0}^{j-1}(t-t_0)^\ell A_\ell\)
+costs \(O(jrn_P)=O(\log^2 N)\) operations at fixed \(n_P\) without
+reconstructing near-space vectors; Theorem~\ref{thm:amortized} then
+yields \(O((n_P+r)^3)=O(\log^3 N)\) online arithmetic cost per shift.
+\end{proof}
+
+\subsection{Two realizations of the coupling}
+
+For a finite cosine polynomial, the identity
+\(\sin a\cos b=[\sin(a+b)+\sin(a-b)]/2\) gives every entry of \(PVP\)
+and every nonzero row of \(B\). Negative sine indices fold with a minus
+sign and zero indices vanish. If \(b_{\boldsymbol m}\) is the row of \(B\)
+associated with an omitted mode, then
+\[
+ B^*D_\pm(t)^{-1}B
+ =\sum_{\boldsymbol m \notin P}
+  \frac{b_{\boldsymbol m}^* b_{\boldsymbol m}}
+       {\tau_{\boldsymbol m}+v_\pm-t}.
+\]
+This sum is finite even though the tail resolvent is infinite-dimensional.
+The neglected interactions among omitted modes enter the proof through
+\(v_-\) and \(v_+\). For the potentials in \eqref{eq:cube-v},
+extrema follow by evaluating a multi-affine function at the corners
+of \([-1,1]^d\). The test combining multiple frequencies per axis
+uses the sum of absolute coefficients as a potential magnitude bound.
+
+For a bounded step potential the rows of \(B\) need not terminate. In the
+well \(V=-U{\bf1}_{(a,b)}\), one has \(V^2=-UV\), so that the entire
+tail Gram matrix is \(G=-U(PVP)-(PVP)^2\). With \(a,b\) measured from the
+left endpoint of the box and \(y=x/L\), the entries of \(PVP\) are
+\[
+ -U\int_{a/L}^{b/L}
+ \bigl[\cos(\pi(j-k)y)-\cos(\pi(j+k)y)\bigr]\,{\rm d}y.
+\]
+Analytic sine antiderivatives enclose these entries without a grid
+convention at the jumps. The positive tail test and the Gram correction
+then give the lower enclosure in \eqref{eq:gram-envelopes}.
+
+\subsection{Verification in finite precision}
+
+The calculation uses Arb ball arithmetic \citep{johansson2017}.
+Rational coefficients, interval evaluations of \(\pi\) and sine, and
+ball operations enclose the exact Galerkin entries and tail corrections.
+The factorization works on the upper triangle of each real symmetric
+envelope. At elimination step \(j\), the current diagonal entry is the
+pivot \(d_j\). The trailing entries are updated by
+\(s_{kl}\gets s_{kl}-s_{jk}s_{jl}/d_j\). If every ball for \(d_j\)
+excludes zero, the signs give the inertia of the exact envelope by
+Sylvester's law. When a pivot sign is unresolved, that inertia is
+unavailable. At shifts above the tail threshold the implementation can
+still use the Ritz count for the lower count bound. In the absence of a
+verified upper count the procedure cannot use the shift as a lower
+energy endpoint.
+
+\begin{algorithm}[!b]
+\caption{Adaptive certified spectral count below a shift \(t\)}
+\label{alg:continuum}
+\begin{algorithmic}[1]
+\Require Sectors with \(A,\tau_Q,v_\pm\), finite-band or box-indicator
+potential data, and maximum correction order \(J_{\max}\) (or near-tail
+budget \(M_{\max}\))
+\Ensure Certified count bounds \([n_{\min},n_{\max}]\) (exact when equal,
+also certifying \(t\notin\sigma(H)\))
+\For{each sector}
+    \State Prove \(t<\tau_Q+v_-\) by ball arithmetic; if it fails, return Ritz lower count only
+    \State Initialize \(n_{\rm lo}\gets 0\), \(n_{\rm hi}\gets\text{unresolved}\)
+    \For{\(j=0,1,\dots,J_{\max}\) (or increasing \(M_{\rm near}\leq M_{\max}\))}
+        \State Form certified envelopes \(S_{\rm lo},S_{\rm hi}\) by Theorem~\ref{thm:residual-hierarchy} or~\ref{thm:unified-step}
+        \State Compute ball inertias via reduced positive-block elimination
+        \State Tighten \(n_{\rm lo}\gets\max(n_{\rm lo},n_{\rm hi}^{\rm cur})\) and \(n_{\rm hi}\gets\min(n_{\rm hi},n_{\rm lo}^{\rm cur})\) for resolved counts
+        \If{\(n_{\rm hi}\) is resolved and \(n_{\rm lo}=n_{\rm hi}\)} \textbf{break} \EndIf
+    \EndFor
+\EndFor
+\State Sum \(n_{\rm lo}\) across all sectors; report \(n_{\rm hi}\) only if every sector resolved (distinguishing unresolved envelopes from unresolved ball pivots)
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:continuum} uses no numerical eigensolver for its
+verification decisions. In the experiments, double-precision
+eigenvalues of the envelope midpoints propose candidate endpoints. Each
+accepted endpoint is checked independently with ball pivots.
+The code marks a count exact when its lower and upper bounds agree.
+Every upper count contribution then came from a nonsingular lower
+Schur envelope. If a lower count contribution was unresolved and
+replaced by zero, equality forces that sector's lower Schur envelope
+to be positive definite. Hence exact outputs also certify that the
+shift is outside the spectrum.
+For sector dimensions \(p_i\), dense elimination costs at most
+\(O(\sum_i p_i^3)\) arithmetic operations per shift with
+\(O(\sum_i p_i^2)\) storage. The implementation stores only populated
+entries before fill-in. It does not represent the infinite-dimensional
+Hamiltonian by a finite-difference matrix.
+
+\subsection{From certified counts to trial-state error}
+\label{sec:continuous-angle}
+
+For a finite sine polynomial \(u\) with real coefficient vector \(c\),
+orthogonality of \(P\) and \(Q\) gives the exact identity
+\[
+ \|(H-\eta)u\|^2=\|(A-\eta I)c\|^2+c^*Gc.
+\]
+The finite-coupling realization uses
+\(c^*Gc=\sum_{\boldsymbol m}|b_{\boldsymbol m}c|^2\). Both calculations
+include the full tail. If a certified window contains exactly one
+eigenvalue and \(\eta\) is inside it, let \(\delta\) be the minimum
+distance from \(\eta\) to a window edge with spectrum on that side.
+Spectral decomposition gives
+\(\sin\angle(u,\operatorname{ran}\Pi)\leq
+\|(H-\eta)u\|/(\delta\|u\|)\), where \(\Pi\) is the target projector.
+A side can be ignored when the count proves there is no spectrum there.
+When a cluster has one direction in each of several orthogonal reducing
+sectors, one trial vector per sector yields a largest principal-angle
+sine bounded by the maximum of the sector bounds. The relevant projector
+and the trial subspace both decompose into these orthogonal sectors.
+
+For the ground state, a conforming Rayleigh quotient can be more useful
+than the strong residual. If \(\ell\leq\lambda_1\), \(b\leq\lambda_2\)
+and \(b>\ell\), then
+\begin{equation}
+ \label{eq:angle-energy}
+ \sin^2\angle(u,\operatorname{ran}\Pi_1)
+ \ \leq\ \frac{\langle u,Hu\rangle/\|u\|^2-\ell}{b-\ell}.
+\end{equation}
+Expanding a normalized \(u\) in the eigenbasis bounds its Rayleigh
+quotient below by \(\ell\) times its ground-state weight plus \(b\)
+times the remaining weight. The coefficient vector can come from a
+numerical eigensolver or from a neural reconstruction. In either case,
+the mathematical trial function is the sine polynomial with the stored
+coefficients, interpreted as exact binary numbers.

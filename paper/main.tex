@@ -1,112 +1,158 @@
 % !TeX program = pdflatex
-% Journal of Computational Physics -- full length article draft.
-% Build:  latexmk -pdf main.tex      (or: pdflatex main; pdflatex main)
+% Research draft on verified continuous spectral counts.
 \documentclass[preprint,12pt,number]{elsarticle}
-
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
-\usepackage{subcaption}
-\usepackage{hyperref}
-\usepackage{xcolor}
-\usepackage{microtype}
-
-\graphicspath{{figures/}}
-\newcommand{\Hh}{H_h}
-\newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\abs}[1]{\lvert #1\rvert}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\spec}{\sigma}
-
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{algorithm,algpseudocode}
+\usepackage{hyperref,microtype}
+\hypersetup{pdfauthor={Yuhao Peng, Chunyang Chen}}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
-\newtheorem{definition}{Definition}
-\newtheorem{remark}{Remark}
-
-\journal{Journal of Computational Physics}
 
 \begin{document}
-
 \begin{frontmatter}
-
-\title{Verifying the hypotheses of \emph{a posteriori} eigenvalue bounds: a
-protocol for sampled eigenpairs and degenerate subspaces of the Schr\"odinger
-equation}
-
-\author[inst1]{Chunyang Chen\fnref{fn1}}
+\title{Residual-corrected Schur complements and near/far Gram tails
+for verified continuous spectral counts}
 \author[inst1]{Yuhao Peng\fnref{fn1}\corref{cor1}}
 \ead{pngyuo@cug.edu.cn}
+\ead[url]{https://orcid.org/0009-0004-3302-9050}
+\author[inst1]{Chunyang Chen\fnref{fn1}}
 \cortext[cor1]{Corresponding author.}
 \fntext[fn1]{These authors contributed equally to this work.}
 \affiliation[inst1]{organization={School of Mathematics and Physics,
-China University of Geosciences (Wuhan)}, city={Wuhan}, postcode={430074},
+China University of Geosciences (Wuhan)}, city={Wuhan}, state={Hubei}, postcode={430074},
 country={China}}
 
 \begin{abstract}
-An approximate eigenpair is judged against a reference solution that a new
-problem does not have. We present an \emph{a posteriori} certificate for
-eigenpairs of the discretized Schr\"odinger operator, agnostic to the source
-of the approximation: it returns a two-sided eigenvalue enclosure, an angle
-bound, and a verified state index; we apply it to neural solvers. The
-hypotheses of the
-Temple and Davis--Kahan bounds are \emph{verified} by counting
-the spectrum below a shift with Sturm sequences in one dimension and the
-Sylvester inertia of a sparse LU in two, guarded in the general case; the
-one-dimensional count, and the two-dimensional one for separable potentials,
-are re-derived in directed rounding---theorems about the stored matrix.
-A degenerate level has no single eigenfunction, so we extend the
-construction to invariant subspaces: the multiplicity is \emph{measured},
-cluster eigenvalues are bracketed, and a principal-angle bound certifies the
-subspace spanned by several outputs. On six potentials, all $39$
-enclosures contain an independently computed discrete eigenvalue, $27$ from
-leak-free training; an exact degenerate eigenvector (residual
-$4\times10^{-12}$) is refused individually yet certified as a two-dimensional
-subspace; trained pairs that span it separate from collapsed ones. A
-variational bound carries one side of the guarantee to the continuum.
+We present an adaptive, certified spectral-counting framework for
+continuous Dirichlet Schr\"odinger operators on boxes that decouples
+enclosure accuracy from the retained inertia dimension for both
+finite-band and discontinuous potentials. Eliminating the positive
+omitted-mode block \(C(t)=Q(H-t)Q\) yields a finite Schur complement
+\(S(t)=A-tI-B^*C(t)^{-1}B\). For any computable approximate tail solve
+\(X\approx C(t)^{-1}B\) with residual \(R=B-CX\), the exact identity
+\(B^*C^{-1}B=K_X+R^*C^{-1}R\) wraps mode-wise kinetic bounds on \(C(t)\)
+into certified two-sided Loewner envelopes verified by Arb ball
+inertia, without trusting \(X\). Centered defect correction realizes
+an odd-degree Neumann approximation with strict residual contraction,
+yielding exact-count recovery and arbitrary enclosure tightening at
+fixed retained cutoff \(M\) (though the active tail grows with the
+correction order). On an asymmetric 3D cosine cube at fixed \(M=6\)
+(\(216\) modes), orders \(j=0,1,2\) narrow \(\lambda_2\) from
+\(4.53\times10^{-6}\) to \(1.97\times10^{-11}\) on the same
+\(216\times216\) inertia matrix. For discontinuous box potentials with
+infinite coupling tails, applying the same residual identity to a
+finite near-tail solve with exact far-tail Gram matrix
+\(G_{\rm far}(X_N)\) achieves \(O(N^{-3})\) convergence at fixed
+retained dimension and dominates full-space scalar-Gram certification
+on the enlarged space, narrowing a 1D finite well at \(M=32\) from
+\(1.033\) to \(5.78\times10^{-5}\) and a 3D quantum dot at \(M=6\)
+from \(0.504\) to \(0.107\). Finally, precomputing a shift-independent
+reduced near-tail basis yields \(O((n_P+r)^3)\) online arithmetic
+cost per shift independent of the near-tail size (with constructive
+block inverse-Krylov rank \(r=O(n_P\log N)\) preserving the cubic
+rate uniformly over a compact shift window), achieving setup-inclusive
+end-to-end speedups of \(6.40\times\) (vs.\ unamortized) and
+\(35.2\times\) (vs.\ full-space scalar Gram) on 20 shifts in 1D
+(\(19.6\times\) and \(108.1\times\) online) at matched certified width,
+and an estimated \(5.91\times\) setup-inclusive (\(7.30\times\) online)
+speedup on 10 shifts in 3D based on sampled baseline timing.
 \end{abstract}
 
 \begin{keyword}
-Schr\"odinger equation \sep neural network eigen solver \sep a posteriori error
-bound \sep Sylvester inertia \sep invariant subspaces
+Schr\"odinger operator \sep rigorous eigenvalue enclosure \sep
+Schur complement \sep spectral Galerkin method \sep eigenvalue multiplicity
 \end{keyword}
-
 \end{frontmatter}
 
-\input{sections/01_intro}
-\input{sections/02_certificate}
-\input{sections/03_protocol}
-\input{sections/05_certified}
-\input{sections/05_results}
-\input{sections/06_discussion}
+\section{Introduction}
+
+An eigenvalue of a finite-difference Hamiltonian can be computed to
+machine precision and still give a misleading bound for the continuous
+energy. For a finite square well, changing only the treatment of the
+interface nodes can place two discrete energies on opposite sides of the
+same ground-state energy. A related problem occurs at a cluster. A small
+residual places a trial energy near the spectrum. Identifying which levels
+are present and how many belong to the cluster requires additional
+spectral information.
+
+Conforming Rayleigh--Ritz approximation supplies upper energy bounds.
+Classical lower-bound methods include Lehmann--Goerisch enclosures
+\citep{lehmann1949,lehmann1950,goerisch1985}. Modern alternatives
+include guaranteed lower bounds from stabilized nonconforming
+finite elements for piecewise potentials \citep{carstensen2026schrodinger}
+and conforming spectral projection estimates \citep{liu2026spectral}.
+For clusters, verified spectral separation supports guaranteed
+projector and eigenvalue estimates \citep{cances2020}. Dusson, Sigal and
+Stamm \citep{dusson2023feshbach} use the Feshbach--Schur map to derive a
+nonlinear spectral equation and Fourier approximation estimates.
+When the coupling tail is finite, our zeroth-order matrices reduce to
+their zeroth-order correction with two constant shifts giving opposite
+operator inequalities by inverse monotonicity, while the higher-order
+centered iteration reproduces their odd-degree truncated Neumann
+expansion (Proposition~\ref{prop:neumann}). Unlike resolvent
+expansions without residual-based inertia certification or block
+Gauss/Gauss--Radau quadrature bounds for matrix inverse quadratic
+forms \citep{zimmerling2025}, our framework couples any approximate tail
+solve with a residual-based Loewner envelope and Haynsworth-type
+inertia additivity \citep{haynsworth1968} to certify continuous
+spectral counts, global indices, and cluster multiplicities directly in
+ball arithmetic without trusting the solver that produced the
+approximation.
+Herbst, Levitt and Canc\`es \citep[\S~V]{herbst2020a}
+use Schur inertia at fixed shifts to verify spectral gaps in periodic
+plane-wave calculations. They eliminate the retained block and bound
+the omitted-space complement from below. In our box calculation,
+eliminating the positive omitted block leaves a finite complement.
+Mode-wise kinetic weights bound it on both sides, and signed interval
+pivots verify the resulting finite inertias. This gives both an upper
+and a lower count at the same shift and a quantitative width estimate
+for the resulting indexed brackets. The tail Gram identity also
+appears in Liu's projection estimates \citep[Lemma~4.5]{liu2026spectral}.
+Here it controls both the omitted-space correction for the
+discontinuous well and the full residual of each conforming trial.
+
+Two examples test distinct parts of the certificate. The discontinuous
+well tests an infinite coupling tail and compares with an independent
+matching equation. A nonseparable three-dimensional potential tests a
+cluster with known symmetry, its controlled splitting, and the
+improvement from the upper Schur correction at the same Galerkin
+dimension. The verified windows also convert residuals or Rayleigh
+quotients of conforming trial functions into continuous angle bounds.
+We illustrate this use with three saved neural outputs reconstructed
+in the sine space.
+
+\input{sections/continuum_method}
+\input{sections/continuum_results}
 
 \section*{CRediT authorship contribution statement}
+\textbf{Yuhao Peng:} Conceptualization, Methodology, Software, Validation,
+Formal analysis, Investigation, Writing -- review and editing, Supervision.
 \textbf{Chunyang Chen:} Conceptualization, Methodology, Software, Validation,
-Formal analysis, Investigation, Writing -- original draft. \textbf{Yuhao
-Peng:} Conceptualization, Methodology, Software, Validation, Formal analysis,
-Investigation, Writing -- review and editing, Supervision. Both authors
-contributed equally to this work and approved the final manuscript.
+Formal analysis, Investigation, Writing -- original draft.
 
 \section*{Code availability}
-The implementation, the experiment drivers and the scripts that regenerate
-every table and figure of this paper are part of the repository accompanying
-this article, \url{https://github.com/YuhaoPeng1103/PINN_equation} (MIT
-licence). A release snapshot of the repository will be archived with a DOI on
-acceptance.
+The manuscript is accompanied by the MIT-licensed
+\href{https://github.com/YuhaoPeng1103/PINN_equation}{PINN equation repository}.
+The following commands install the optional dependencies, recompute the
+certificates at 128-bit Arb working precision, and regenerate the tables.
+\begin{quote}\ttfamily
+python -m pip install -e ".[continuum]"\\
+python scripts/continuum\_spectral.py\\
+python scripts/benchmark\_continuum.py\\
+python paper/make\_tables.py
+\end{quote}
 
 \section*{Data availability}
-All data supporting this study are contained in the repository cited above:
-the measured artefacts behind every table and figure are stored under
-\texttt{runs/} as JSON, CSV and NumPy archives, and the drivers that
-regenerate them are in \texttt{scripts/} and \texttt{paper/}. No other data
-were generated or analysed.
+The continuous enclosure endpoints, counts, trial-state bounds and
+reference values are recorded in
+\texttt{runs/continuum\_spectral/results.json}. Performance measurements and
+matched-width certificates are in the same directory in
+\texttt{benchmark.json}. The neural wavefunction
+samples used in the reconstruction are stored in
+\texttt{runs/seeds/certs5\_rayleigh/finite\_well\_0/}.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or
@@ -117,18 +163,19 @@ reported in this paper.
 This research did not receive any specific grant from funding agencies in the
 public, commercial, or not-for-profit sectors.
 
-\section*{Declaration of generative AI and AI-assisted technologies in the
-manuscript preparation process}
-During the preparation of this work the authors used Claude (Anthropic) in
-order to assist with drafting and editing the manuscript text and with the
-implementation and testing of the software. After using this tool, the
-authors reviewed and edited the content as needed and take full
-responsibility for the content of the published article.
-
-\appendix
-\input{sections/08_appendix}
+\section*{Disclosure on AI use}
+In accordance with the SIAM Editorial Policy on Artificial Intelligence
+(Version 2.1, December 2026), the authors disclose that generative AI
+tools---specifically Claude (Anthropic), Codex (OpenAI), and ChatGPT
+(OpenAI)---assisted with software implementation and testing, manuscript
+drafting and editing, and iterative critical review of proof structure,
+experimental comparisons, and presentation during revision. All
+mathematical proofs, algorithms, source code, numerical data, and
+references were independently verified by the authors. The authors
+assume responsibility for all content.
 
 \bibliographystyle{elsarticle-num}
+{\small
 \bibliography{refs}
-
+}
 \end{document}

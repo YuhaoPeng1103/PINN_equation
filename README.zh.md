@@ -1,10 +1,13 @@
 # nnschrodinger — 定态薛定谔方程的神经网络本征对（中文版）
 
 本文是英文主 README（[`README.md`](README.md)）的中文版，内容对应同一份代码库。
-论文：*Certifying neural eigenpairs and degenerate eigenspaces of the Schrödinger
-equation: a self-verifying a posteriori protocol and its implementation*，
-陈春阳、彭宇豪（同等贡献），中国地质大学（武汉）数学与物理学院。
-编译稿：[`paper/main.pdf`](paper/main.pdf)（55 页）。
+论文 *Verified eigenvalue counts and two-sided enclosures for Dirichlet
+Schrödinger operators on boxes* 由彭宇豪、陈春阳（同等贡献）撰写，单位为
+中国地质大学（武汉）数学与物理学院。
+[正文](paper/main.pdf)给出连续算子的双侧谱界，涵盖间断有限深阱和三维非可分势。
+原有神经网络训练和有限差分证书移入[补充材料](paper/supplement.pdf)。
+[复现命令](paper/README.md#reproduce-the-continuous-results)和
+[区间数据](runs/continuum_spectral/results.json)均在仓库中。
 
 > 英文版是投稿随附的正式版本；两者若有出入，以英文版和 `runs/` 下的证据为准。
 

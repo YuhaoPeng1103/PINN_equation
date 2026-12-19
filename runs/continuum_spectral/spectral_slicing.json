@@ -1,0 +1,286 @@
+{
+  "shifts": [
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0,
+    55.0,
+    60.0
+  ],
+  "beta": 68.0,
+  "certified_counts": [
+    0,
+    0,
+    1,
+    1,
+    4,
+    4,
+    7,
+    7,
+    9,
+    10
+  ],
+  "windows": [
+    {
+      "left": 15.0,
+      "right": 20.0,
+      "count": 0
+    },
+    {
+      "left": 20.0,
+      "right": 25.0,
+      "count": 1
+    },
+    {
+      "left": 25.0,
+      "right": 30.0,
+      "count": 0
+    },
+    {
+      "left": 30.0,
+      "right": 35.0,
+      "count": 3
+    },
+    {
+      "left": 35.0,
+      "right": 40.0,
+      "count": 0
+    },
+    {
+      "left": 40.0,
+      "right": 45.0,
+      "count": 3
+    },
+    {
+      "left": 45.0,
+      "right": 50.0,
+      "count": 0
+    },
+    {
+      "left": 50.0,
+      "right": 55.0,
+      "count": 2
+    },
+    {
+      "left": 55.0,
+      "right": 60.0,
+      "count": 1
+    }
+  ],
+  "environment": {
+    "python": "3.11.7",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "flint": "0.9.0",
+    "psutil": "5.9.0",
+    "precision_bits": 128
+  },
+  "methods": {
+    "schur": {
+      "median_cumulative_s": 0.8456843999992998,
+      "median_peak_rss_mib": 78.05859375,
+      "all_cumulative_s": [
+        0.6567408999999316,
+        0.8456843999992998,
+        1.202349500001219
+      ],
+      "all_peak_rss_mib": [
+        78.046875,
+        78.05859375,
+        78.21484375
+      ],
+      "representative": {
+        "method": "schur",
+        "beta_cert": null,
+        "beta_time_s": 0.0,
+        "cumulative_s": 0.8456843999992998,
+        "total_wall_s": 0.8459517999999662,
+        "peak_rss_mib": 78.046875,
+        "attained_cutoff": 6,
+        "cutoffs": [
+          {
+            "cutoff": 6,
+            "dimension": 216,
+            "elapsed_s": 0.8456843999992998,
+            "peak_rss_mib": 78.046875,
+            "undecided": 0,
+            "shifts": [
+              {
+                "shift": 15.0,
+                "count": 0,
+                "lower_bound": 0,
+                "upper_bound": 0,
+                "reason": "certified"
+              },
+              {
+                "shift": 20.0,
+                "count": 0,
+                "lower_bound": 0,
+                "upper_bound": 0,
+                "reason": "certified"
+              },
+              {
+                "shift": 25.0,
+                "count": 1,
+                "lower_bound": 1,
+                "upper_bound": 1,
+                "reason": "certified"
+              },
+              {
+                "shift": 30.0,
+                "count": 1,
+                "lower_bound": 1,
+                "upper_bound": 1,
+                "reason": "certified"
+              },
+              {
+                "shift": 35.0,
+                "count": 4,
+                "lower_bound": 4,
+                "upper_bound": 4,
+                "reason": "certified"
+              },
+              {
+                "shift": 40.0,
+                "count": 4,
+                "lower_bound": 4,
+                "upper_bound": 4,
+                "reason": "certified"
+              },
+              {
+                "shift": 45.0,
+                "count": 7,
+                "lower_bound": 7,
+                "upper_bound": 7,
+                "reason": "certified"
+              },
+              {
+                "shift": 50.0,
+                "count": 7,
+                "lower_bound": 7,
+                "upper_bound": 7,
+                "reason": "certified"
+              },
+              {
+                "shift": 55.0,
+                "count": 9,
+                "lower_bound": 9,
+                "upper_bound": 9,
+                "reason": "certified"
+              },
+              {
+                "shift": 60.0,
+                "count": 10,
+                "lower_bound": 10,
+                "upper_bound": 10,
+                "reason": "certified"
+              }
+            ],
+            "stage_timings_s": {
+              "assembly": 0.03410020000046643,
+              "envelope": 0.08813840000220807,
+              "partition": 0.04771430000801047,
+              "sparse_solve": 0.1280614000006608,
+              "interval_residual": 0.5253760999985388,
+              "small_inertia": 0.0162030000010418
+            }
+          }
+        ]
+      }
+    },
+    "lehmann": {
+      "median_cumulative_s": 0.1187181999994209,
+      "median_peak_rss_mib": 77.015625,
+      "all_cumulative_s": [
+        0.11072919999969599,
+        0.1187181999994209,
+        0.443372099998669
+      ],
+      "all_peak_rss_mib": [
+        76.84375,
+        77.015625,
+        77.05078125
+      ],
+      "representative": {
+        "method": "lehmann",
+        "beta_cert": {
+          "shift": 68.0,
+          "cutoff": 4,
+          "count": 14
+        },
+        "beta_time_s": 0.0257872000001953,
+        "cumulative_s": 0.11072919999969599,
+        "total_wall_s": 0.11106950000066718,
+        "peak_rss_mib": 76.84375,
+        "attained_cutoff": 6,
+        "cutoffs": [
+          {
+            "cutoff": 6,
+            "dimension": 216,
+            "elapsed_s": 0.0849419999995007,
+            "peak_rss_mib": 76.84375,
+            "undecided": 0,
+            "shifts": [
+              {
+                "shift": 15.0,
+                "count": 0,
+                "reason": "certified"
+              },
+              {
+                "shift": 20.0,
+                "count": 0,
+                "reason": "certified"
+              },
+              {
+                "shift": 25.0,
+                "count": 1,
+                "reason": "certified"
+              },
+              {
+                "shift": 30.0,
+                "count": 1,
+                "reason": "certified"
+              },
+              {
+                "shift": 35.0,
+                "count": 4,
+                "reason": "certified"
+              },
+              {
+                "shift": 40.0,
+                "count": 4,
+                "reason": "certified"
+              },
+              {
+                "shift": 45.0,
+                "count": 7,
+                "reason": "certified"
+              },
+              {
+                "shift": 50.0,
+                "count": 7,
+                "reason": "certified"
+              },
+              {
+                "shift": 55.0,
+                "count": 9,
+                "reason": "certified"
+              },
+              {
+                "shift": 60.0,
+                "count": 10,
+                "reason": "certified"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

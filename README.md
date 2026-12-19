@@ -1,11 +1,18 @@
 # nnschrodinger — neural eigenpairs of the Schrödinger equation, certified
 
-**Paper.** *Certifying neural eigenpairs and degenerate eigenspaces of the
-Schrödinger equation: a self-verifying a posteriori protocol and its
-implementation* — Chunyang Chen and Yuhao Peng (equal contribution), School
-of Mathematics and Physics, China University of Geosciences (Wuhan).
-Compiled manuscript: [`paper/main.pdf`](paper/main.pdf) (55 pages).
+**Paper.** *Verified eigenvalue counts and two-sided enclosures for
+Dirichlet Schrödinger operators on boxes* by Yuhao Peng and Chunyang Chen
+(equal contribution), School of Mathematics and Physics, China University
+of Geosciences (Wuhan). [Manuscript](paper/main.pdf) and
+[supplementary finite-difference study](paper/supplement.pdf).
 Chinese version of this file: [`README.zh.md`](README.zh.md).
+
+The continuous solver combines a conforming sine basis with verified
+Schur-complement inertia bounds. The experiments enclose the ground state of
+a discontinuous well and verify clustered and split eigenvalues for
+nonseparable potentials in three dimensions. See [the reproduction
+commands](paper/README.md#reproduce-the-continuous-results) and the
+[recorded intervals](runs/continuum_spectral/results.json).
 
 Given an approximate eigenfunction of the finite-difference Schrödinger
 operator, the package returns a two-sided enclosure of the discrete
@@ -24,7 +31,7 @@ operator.
 
 ```bash
 pip install -r requirements.txt
-python tests/run_tests.py          # 146 tests
+python tests/run_tests.py
 python examples/certify_demo.py    # one certificate in ~4 s (NumPy/SciPy only)
 ```
 

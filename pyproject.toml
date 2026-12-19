@@ -17,6 +17,7 @@ dependencies = ["numpy>=1.24"]
 # 深度学习后端按需安装；numpy 核心（参考解、校验、数据格式）不需要它
 torch = ["torch>=2.1"]
 dev = ["pytest>=7", "matplotlib>=3.7"]
+continuum = ["python-flint>=0.8", "scipy>=1.10", "psutil>=5.9"]
 # 可选：真的去跑 HHL 量子线路（qiskit 与经典 DNN 不在同一环境时二选一）
 qiskit = ["qiskit>=1.0", "qiskit-aer>=0.14"]
 

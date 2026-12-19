@@ -1,0 +1,203 @@
+% Official SIAM Journal on Scientific Computing (SISC) submission manuscript
+% Class: siamart251216.cls (December 2025 official release)
+\documentclass[onefignum,onetabnum]{siam/siamart251216}
+
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{algorithm,algpseudocode}
+\usepackage{microtype}
+
+% Compatibility aliases for natbib-style commands used in section files
+\providecommand{\citep}[2][]{\ifx&#1&\cite{#2}\else\cite[#1]{#2}\fi}
+\providecommand{\citet}[2][]{\ifx&#1&\cite{#2}\else\cite[#1]{#2}\fi}
+
+\headers{Residual-Corrected Schur Complements for Spectral Counts}{Z. Song, C. Chen, and Y. Peng}
+
+\title{Residual-Corrected Schur Complements and Amortized Gram Tails for
+Verified Continuous Spectral Counts\thanks{Submitted to the editors.}}
+
+\author{Zhiwen Song\thanks{School of Mathematics and Physics,
+China University of Geosciences (Wuhan), Wuhan, Hubei 430074, China
+(\email{3365501473@qq.com}).}
+\and Chunyang Chen\thanks{School of Mathematics and Physics,
+China University of Geosciences (Wuhan), Wuhan, Hubei 430074, China.}
+\and Yuhao Peng\thanks{School of Mathematics and Physics,
+China University of Geosciences (Wuhan), Wuhan, Hubei 430074, China
+(\email{pngyuo@cug.edu.cn}, \url{https://orcid.org/0009-0004-3302-9050}).
+Corresponding author.}}
+
+\ifpdf
+\hypersetup{
+  pdftitle={Residual-Corrected Schur Complements and Amortized Gram Tails for Verified Continuous Spectral Counts},
+  pdfauthor={Zhiwen Song, Chunyang Chen, Yuhao Peng}
+}
+\fi
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an adaptive, certified spectral-counting framework for
+continuous Dirichlet Schr\"odinger operators on boxes that decouples
+enclosure accuracy from the retained inertia dimension for both
+finite-band and discontinuous potentials. Eliminating the positive
+omitted-mode block yields a finite Schur complement. Wrapping any
+approximate tail solve \(X\) in an exact residual identity produces
+computable two-sided Loewner envelopes verified by Arb ball inertia.
+For finite-band cosine potentials, centered defect correction realizes
+an odd-degree Neumann approximation with strict residual contraction. On
+an asymmetric three-dimensional cube at fixed cutoff \(M=6\) (\(216\)
+modes), correction orders \(j=0,1,2\) narrow \(\lambda_2\) from
+\(4.53\times10^{-6}\) to \(1.97\times10^{-11}\) on the same
+\(216\times216\) inertia matrix. For discontinuous box potentials with
+infinite coupling tails, combining a finite near-tail solve with an
+exact far-tail Gram matrix eliminates the zeroth-order plateau. This
+unified scheme provably dominates full-space scalar-Gram certification
+on the enlarged space and achieves \(O(N^{-3})\) convergence for
+coordinate-aligned step potentials, narrowing a one-dimensional finite
+well from \(1.033\) to \(5.78\times10^{-5}\) at fixed \(M=32\).
+Precomputing a shift-independent reduced near-tail basis further yields
+\(O((n_P+r)^3)\) online arithmetic cost per shift, with constructive
+block inverse-Krylov rank \(r=O(n_P\log N)\) preserving the cubic rate
+uniformly over compact shift windows. On \(20\) shifts in one
+dimension, setup-inclusive wall-clock speedups reach \(6.40\times\)
+over the unamortized scheme and \(35.2\times\) over full-space scalar
+Gram at matched certified width.
+\end{abstract}
+
+\begin{keywords}
+Schr\"odinger operator, rigorous eigenvalue enclosure, Schur complement,
+spectral Galerkin method, eigenvalue multiplicity, validated numerics
+\end{keywords}
+
+\begin{MSCcodes}
+65N25, 65G20, 47A75, 35P15, 65F15
+\end{MSCcodes}
+
+\section{Introduction}
+\label{sec:intro}
+
+An eigenvalue of a finite-difference Hamiltonian can be computed to
+machine precision and still give a misleading bound for the continuous
+energy. For a finite square well, changing only the treatment of the
+interface nodes can place two discrete energies on opposite sides of the
+same ground-state energy. A related problem occurs at a spectral
+cluster: a small residual places a trial energy near the spectrum, yet
+identifying which indexed levels are present and determining exact
+multiplicities requires certified counting information.
+
+Conforming Rayleigh--Ritz approximation supplies upper energy bounds
+\cite{babuska1991,boyd2001,kato1995book,parlett1998}, while residual-based
+a posteriori estimates such as Temple, Kato, and Weinstein inequalities
+\cite{temple1928,weinstein1934,kato1949,daviskahan1970,neymeyr2002}
+localize individual eigenvalues or subspaces once a spectral gap is
+known. Classical lower-bound theories include intermediate problems
+\cite{weinstein1972book} and Lehmann--Goerisch enclosures
+\cite{lehmann1949,lehmann1950,goerisch1985,behnke1991,behnke1994},
+along with homotopy-based inclusions for differential operators
+\cite{plum1990,plum1991}. Comprehensive accounts of validated PDE
+computations and interval linear algebra appear in
+\cite{rump1999,oishi2001,rump2010acta,nakao2019book}, with
+arbitrary-precision ball arithmetic implemented in Arb
+\cite{johansson2017}. Modern finite-element and spectral alternatives
+include verified Laplacian and self-adjoint operator bounds
+\cite{liu2013verified,carstensen2014biharmonic,liu2015framework},
+guaranteed lower bounds from stabilized nonconforming finite elements
+for piecewise potentials \cite{carstensen2026schrodinger}, and
+conforming spectral projection estimates \cite{liu2026spectral}. For
+clustered spectra, verified separation supports guaranteed projector
+and eigenvalue estimates \cite{cances2020}; see also
+\cite{lewinsere2010} for spectral characterization of self-adjoint
+operators with gaps and \cite{heuveline2001} for related a posteriori
+error analysis.
+
+In large-scale matrix computations, spectrum slicing and shift-based
+inertia counting are widely used with shifted block Lanczos
+\cite{grimes1994}, contour-integration eigensolvers \cite{polizzi2009feast},
+rational and polynomial filtering \cite{li2019evsl,xu2024chebyshev},
+eigenvalue-count estimators \cite{dinapoli2016}, and preconditioned
+iterative eigensolvers \cite{lehoucq1998,knyazev2001,golub2013}. Our
+floating-point proposals rely on NumPy and SciPy
+\cite{harris2020,virtanen2020}, while certification rests strictly on
+interval inertia. Dusson, Sigal, and Stamm \cite{dusson2023feshbach}
+use the Feshbach--Schur map to derive a nonlinear spectral equation and
+Fourier approximation estimates. When the coupling tail is finite, our
+zeroth-order matrices reduce to their zeroth-order correction with two
+constant shifts giving opposite operator inequalities by inverse
+monotonicity, while the higher-order centered iteration reproduces
+their odd-degree truncated Neumann expansion (\Cref{prop:neumann}).
+Unlike resolvent expansions without residual-based inertia
+certification, block Gauss and Gauss--Radau quadrature bounds for
+matrix inverse quadratic forms \cite{zimmerling2025}, block rational
+Krylov error formulas \cite{massei2026}, or offline/online
+reduced-basis residual estimators for coercive PDEs \cite{rozza2008},
+our framework couples any approximate tail solve with a residual-based
+Loewner envelope, exact infinite far-tail Gram identities, and
+Haynsworth-type inertia additivity \cite{haynsworth1968} to certify
+continuous spectral counts, global indices, and cluster multiplicities
+directly in ball arithmetic.
+
+Herbst, Levitt, and Canc\`es \citep[\S V]{herbst2020a} use Schur
+inertia at fixed shifts to verify spectral gaps in periodic plane-wave
+calculations by eliminating the retained block and bounding the
+omitted-space complement from below. Here we eliminate the positive
+omitted block instead, wrap mode-wise kinetic bounds around any
+approximate tail solve, and verify the resulting finite inertias with
+signed Arb balls. The tail Gram identity also appears in Liu's
+projection estimates \citep[Lemma~4.5]{liu2026spectral}; here it
+controls the exact infinite far-tail residual for discontinuous
+potentials.
+
+This article advances certified continuous spectral counting in four
+linked steps. We first introduce a residual-corrected two-sided Schur
+hierarchy (\Cref{thm:residual-hierarchy}) and establish its exact
+equivalence to an odd-degree Neumann expansion
+(\Cref{prop:neumann}), followed by eventual exact-count recovery and
+bracket-width guarantees (\Cref{cor:convergence}). For discontinuous
+potentials with infinite coupling tails, we unify residual correction
+with a finite near-tail solve and an exact far-tail Gram matrix
+(\Cref{thm:unified-step}), eliminating the zeroth-order plateau at
+fixed retained dimension and accounting explicitly for inexact
+auxiliary solves (\Cref{cor:inexact-unified}). We then prove that this
+compressed certificate dominates full-space scalar-Gram certification on
+the enlarged space (\Cref{thm:dominance}) and attains a
+regularity-dependent \(O(N^{-3})\) convergence rate for
+coordinate-aligned step potentials (\Cref{thm:cubic-rate}). Finally, we
+develop an amortized multi-shift certification scheme
+(\Cref{thm:amortized}) and prove a constructive block inverse-Krylov
+rank bound \(r=O(n_P\log N)\) (\Cref{thm:rank-complexity}) that yields
+setup-inclusive end-to-end speedups across multiple shifts.
+
+\Cref{sec:continuum-method} develops the continuous counting framework,
+the residual-corrected hierarchy, the unified near/far Gram-tail
+analysis, and the amortized multi-shift scheme.
+\Cref{sec:continuum-results} reports numerical experiments on smooth
+nonseparable 3D cosine cubes and discontinuous 1D and 3D box
+potentials, followed by a discussion of scope and open directions.
+
+\input{sections/continuum_method}
+\input{sections/continuum_results}
+
+\section*{Code and data availability}
+All source code, benchmark scripts, and numerical output data required
+to reproduce the tables and figures at 128-bit Arb working precision
+are openly available under the MIT license at
+\url{https://github.com/YuhaoPeng1103/PINN_equation}.
+
+\section*{Acknowledgments}
+This research did not receive any specific grant from funding agencies in
+the public, commercial, or not-for-profit sectors.
+
+\section*{Disclosure on AI use}
+In accordance with the SIAM Editorial Policy on Artificial Intelligence
+(Version 2.1, December 2026), the authors disclose that generative AI
+tools (specifically Claude by Anthropic, Codex by OpenAI, and ChatGPT
+by OpenAI) assisted with software implementation and testing, manuscript
+drafting and editing, and iterative critical review of proof structure,
+experimental comparisons, and presentation during revision. All
+mathematical proofs, algorithms, source code, numerical data, and
+references were independently verified by the authors. The authors
+assume responsibility for all content.
+
+\bibliographystyle{siam/siamplain}
+\bibliography{refs}
+\end{document}
